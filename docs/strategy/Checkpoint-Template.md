@@ -66,7 +66,7 @@ Reviewed `YYYY-MM-DD` against `main` at `commit-sha` (includes `#issue` / `#pr`)
 
 Verification, run from the repository root:
 
-- Markdown lint (`npx --yes markdownlint-cli2@0.24.2 "**/*.md"`): report exact scope, issue count, and whether repo lint config is present (note `MD013` line-length findings separately if no config exists yet).
+- Markdown lint (`npx --yes markdownlint-cli2@0.24.2 "**/*.md"`): run with the repo config (`.markdownlint-cli2.jsonc`) and report exact scope and issue count.
 - Link check (`lychee --offline --no-progress --include-fragments "**/*.md"` with tool version): report unique local links checked, error count, and excluded external URLs.
 - Secret and public-safety scan (`gitleaks dir --no-banner --redact .` or `gitleaks git --redact .` with tool version): report scan result plus manual review confirming no personal information, email addresses, local paths, credentials, private business details, or raw user writing.
 - Decision-state consistency: confirm every updated [Decision Journal](Decision-Journal.md) entry uses a valid lifecycle state, references real issues or evidence, and makes no unverified implementation claims.
