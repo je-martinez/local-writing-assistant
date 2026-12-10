@@ -32,7 +32,7 @@ Assignments are hypotheses, not measured vendor rankings; do not expose private 
 
 ## Workflow
 
-Claim a ready issue; read AGENTS.md, relevant strategy, vault and acceptance criteria; check dependencies; plan; create a branch/worktree per issue; implement bounded scope; run tests; open PR with evidence, limitations, knowledge impact and issue link. Independent reviewer plus CodeRabbit where available; documented local validation until CI is configured (#14), then applicable CI gates; human merge, or an agent merge on the maintainer's explicit instruction for that PR. Update vault and handoff. Never run competing hardware benchmarks concurrently. Avoid concurrent edits to same files; coordinate contracts before parallel work.
+Claim a ready issue; read AGENTS.md, relevant strategy, vault and acceptance criteria; check dependencies; plan; create a branch/worktree per issue; implement bounded scope; run tests; open PR with evidence, limitations, knowledge impact and issue link. Independent reviewer plus CodeRabbit where available; documented local validation until CI is configured (#14), then applicable CI gates; human merge, or an agent merge on the maintainer's explicit instruction for that PR. Update vault and handoff. Never run competing hardware benchmarks concurrently. Avoid concurrent edits to same files; coordinate contracts before parallel work. The operational protocol for claims, review, conflicts and Orca roles is in [Agent workflow](../../vault/06-Conventions/Agent-Workflow.md).
 
 ## Shared context
 
