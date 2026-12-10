@@ -1,0 +1,23 @@
+# Multi-agent engineering
+
+The maintainer owns decisions, scope, merge and releases. GitHub Issues are the execution source of truth. Start human-orchestrated, then scripts for semi-automation; defer autonomous orchestrator until evidence justifies it.
+
+## Roles (proposed, flexible)
+ChatGPT: strategic research, product planning, issue specifications and knowledge checkpoints.
+Claude Code: Rust architecture, native Swift/FFI, accessibility, complex integrations and independent review of Codex work.
+Codex: benchmarks, independent features, CI/CD, tests and review of Claude work.
+Cursor: supervised interactive debugging and UI adjustments.
+Antigravity: research, QA, documentation and design evaluation.
+CodeRabbit: automated PR review, advisory alongside human review and CI.
+Assignments are hypotheses, not measured vendor rankings; do not expose private subscription details.
+
+## Workflow
+Claim a ready issue; read AGENTS.md, relevant strategy, vault and acceptance criteria; check dependencies; plan; create a branch/worktree per issue; implement bounded scope; run tests; open PR with evidence, limitations, knowledge impact and issue link. Independent reviewer plus CodeRabbit; CI gate; human merge. Update vault and handoff. Never run competing hardware benchmarks concurrently. Avoid concurrent edits to same files; coordinate contracts before parallel work.
+
+## Shared context
+AGENTS.md canonical instructions; SPEC.md product entry point; CLAUDE.md and Cursor/Antigravity/Codex adapters reference canonical rules rather than duplicate them. Shared SKILL.md registry with progressive loading, versioned validation and sync only where needed. Candidate skills: implement issue, independent review, Rust/FFI, macOS AX, Apple models, local inference, benchmark/evaluation, privacy/security, UI/accessibility, testing, ADR, CI/CD, release and vault update.
+
+## Governance
+Agents may read, create branches, implement scoped code, run tests and propose PRs. Human approval for architecture changes, public contracts, privacy/licensing, CI permissions, merge and releases. No secrets or captured writing to external agents; synthetic fixtures only. Track status in GitHub (Backlog/Ready/In Progress/In Review/QA/Done), agent/reviewer via labels or project fields if available. Track first-pass CI, review iterations, acceptance pass, interventions and regressions; avoid inventing productivity results.
+
+Dependencies: #16, #65, agent coordination backlog. No vendor-specific workflow is installed yet.
