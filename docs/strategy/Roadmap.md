@@ -1,9 +1,10 @@
 # Roadmap and risk register
 
-Initial backlog at checkpoint start: 71 created issues (not implemented). GitHub Issues is authoritative for live status. Additional knowledge/agent tasks are planned separately; do not infer completion from issue creation.
+Initial backlog at checkpoint start: 71 created issues (not implemented). GitHub Issues is authoritative for live status. Knowledge, agent and design tasks were added later (#73–#95) and are tracked by milestone; do not infer completion from issue creation.
 
 | Phase | Issues | Outcome |
-|---|---|---|
+| --- | --- | --- |
+| Bootstrap (M00) | #73, #76, #78–#84, #88, #95 | Knowledge baseline, agent workflow, Orca and pen.dev tooling |
 | Research | #1–#10 | Evidence, architecture ADR |
 | Core | #11–#19 | Portable domain/provider contracts, CI |
 | Model management | #20–#28 | Registry, download, Apple/GGUF, routing |
@@ -14,9 +15,11 @@ Initial backlog at checkpoint start: 71 created issues (not implemented). GitHub
 | Automation | #58–#71 | Dependabot, security, CI/CD, releases |
 
 ## Execution
+
 Bootstrap documentation and minimal research harness before final UI choice; do not bypass existing dependency requirements for production architecture. Run #1–#9 independent research in isolated worktrees; #10 consolidates. Advance lightweight CI/review setup as prerequisites allow (#14, #15, #58–#65). MVP first; Windows/Linux UI, autocomplete and advanced writing deferred until validated. Release requires human approval.
 
 ## Risks
+
 - AX support and geometry differ by editor; mitigate with compatibility matrix and safe fallback.
 - GPUI maturity vs Tauri memory/overlay overhead; benchmark before selection.
 - Apple model availability/OS changes and generation constraints; runtime checks and local alternatives.
