@@ -1,9 +1,10 @@
 # Roadmap and risk register
 
-Initial backlog at checkpoint start: 71 created issues (not implemented). GitHub Issues is authoritative for live status. Additional knowledge/agent tasks are planned separately; do not infer completion from issue creation.
+Initial backlog at checkpoint start: 71 created issues (not implemented). GitHub Issues is authoritative for live status. Knowledge, agent and design tasks were added later (#73–#95) and are tracked by milestone; do not infer completion from issue creation.
 
 | Phase | Issues | Outcome |
 | --- | --- | --- |
+| Bootstrap (M00) | #73, #76, #78–#84, #88, #95 | Knowledge baseline, agent workflow, Orca and pen.dev tooling |
 | Research | #1–#10 | Evidence, architecture ADR |
 | Core | #11–#19 | Portable domain/provider contracts, CI |
 | Model management | #20–#28 | Registry, download, Apple/GGUF, routing |
