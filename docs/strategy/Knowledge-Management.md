@@ -10,7 +10,7 @@ GitHub Issues/PRs: execution status, scoped requirements and review evidence. Co
 
 ## Knowledge Checkpoint
 
-At the end of meaningful planning sessions, record discoveries, approved decisions, open questions, changed/superseded decisions, action items, risks and document updates. Summarize rather than transcribe. Link issue IDs and evidence. Review before merging strategic changes. Keep personal information, credentials, private business details and raw user writing out of public docs. No guarantee of automatic capture of future conversations; request a checkpoint explicitly.
+At the end of meaningful planning sessions, record discoveries, approved decisions, open questions, changed/superseded decisions, action items, risks and document updates. Summarize rather than transcribe. Link issue IDs and evidence. Review before merging strategic changes. Keep personal information, credentials, private business details and raw user writing out of public docs. No guarantee of automatic capture of future conversations; request a checkpoint explicitly. Follow [Checkpoint Template](Checkpoint-Template.md) for the repeatable workflow, section structure, decision-journal promotion rules and verification record.
 
 ## Decision lifecycle
 
