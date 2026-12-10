@@ -9,8 +9,19 @@ This note turns the [multi-agent strategy](../../docs/strategy/Agent-Strategy.md
 
 ## 1. Claim and release
 
-- **Claim** an issue with one comment before work starts. Name the author agent, the independent reviewer, the branch/worktree with its base commit, and the scope, including the files that will change. Examples: [#73](https://github.com/je-martinez/local-writing-assistant/issues/73#issuecomment-7601099758), [#76](https://github.com/je-martinez/local-writing-assistant/issues/76#issuecomment-7601636781), [#78](https://github.com/je-martinez/local-writing-assistant/issues/78#issuecomment-7602163049).
-- **Release or hand off** with a comment that gives the state (in progress, PR open or blocked), the branch and its last pushed commit, and the next step with its owner. A merged PR that closes the issue releases the claim. A partial PR (`Refs #76`) keeps the claim for the remaining part.
+- **Claim** an issue with one comment before work starts. Name the author agent, the independent reviewer, the branch/worktree with its base commit, and the scope, including the files that will change:
+
+  ```text
+  Claimed for <milestone or wave> (maintainer-approved plan).
+
+  - Author: <agent and version>, <Orca worker or supervised session>
+  - Independent reviewer: <agent from another vendor>
+  - Branch/worktree: `<branch>` (<Orca worktree or plain Git>), base `origin/main` @ `<commit>`
+  - Scope: <deliverable and files that will change>; out of scope: <items>
+  ```
+
+  The pilot claims are partial evidence. [#73](https://github.com/je-martinez/local-writing-assistant/issues/73#issuecomment-7601099758) has all four fields, but its scope lists activities and its reviewer line mentions Manual permissions, which #97 superseded. [#76](https://github.com/je-martinez/local-writing-assistant/issues/76#issuecomment-7601636781) and [#78](https://github.com/je-martinez/local-writing-assistant/issues/78#issuecomment-7602163049) omit the branch/worktree and base.
+- **Release or hand off** with a comment that gives the state (in progress, PR open or blocked), the branch and its last pushed commit, and the next step with its owner. A merged PR that closes the issue releases the claim. A partial PR (`Refs #76`) keeps the claim for the remaining part. Exercised so far: #96 closed #73 through "Closes #73", and #98 uses "Refs #76", so #76 stays open. No manual release or handoff comment exists yet.
 - **Stale claims:** a claim is stale when its worker stopped without `worker_done`, or when the issue, branch and PR show no activity for 7 days. Ask on the issue first. Only the claimant or the maintainer releases a claim. A new claimant says in its claim whether it continues the pushed branch or starts over.
 - **Proposed labels**, to be created only after this note merges: `status:ready`, `status:in-progress`, `status:in-review`, and one label per author agent: `agent:claude-code`, `agent:codex`, `agent:cursor`, `agent:antigravity`. An open issue with no status label is Backlog, and a closed issue is Done. Labels mirror the claim comment, which stays the record.
 
@@ -50,19 +61,25 @@ With [Orca orchestration](https://orca.dev/docs/cli/orchestration):
 - A **worker** does only its spec. It asks with `orca orchestration ask` when it needs a decision and finishes with exactly one `worker_done`: what it did, what it found and what is left, with the PR URL and check results.
 - GitHub stays the record. Claims, reviews and decisions go on the issue or PR, not only in Orca mail.
 - **Fallback:** if orchestration is unavailable, the maintainer runs supervised sessions, one per agent and issue, relays specs and results by hand, and uses plain Git with one `git worktree add` per issue. Every other rule in this note still applies.
-- **Observation, no convention chosen:** Orca names worker branches `<github-user>/<name>` (#98 and this PR), while branches named by hand used `docs/` (#96, #97). Branch naming stays open for #95 and #84.
+- **Observation, no convention chosen:** the Orca worktrees for #98 and #99 have `je-martinez/` branch heads, and #96 and #97 have `docs/` heads. The naming rule is left to #95 and #84.
 
 ## 7. Blocking CLI updates
 
-If an update prompt blocks a Codex, Cursor or Antigravity worker, the coordinator does not answer the prompt or retry blindly. It reads the output with `orca orchestration worker-read --dispatch <dispatch_id>` and tells the maintainer the agent, its version and the prompt. The maintainer runs `codex update`, `cursor-agent update` or `agy update`. The coordinator then retries with `orca orchestration worker-start --retry-of <dispatch_id>` and records the before and after versions on #95.
+If an update prompt blocks a Codex, Cursor or Antigravity worker, the coordinator does not answer the prompt or retry blindly. It reads the output with `orca orchestration worker-read --dispatch <dispatch_id>` and tells the maintainer the agent, its version and the prompt. The maintainer runs `codex update`, `cursor-agent update` or `agy update`. The coordinator then retries with `orca orchestration worker-start --task <task_id> --retry-of <dispatch_id>`, which reuses the failed dispatch's workspace and agent by default, and records the before and after versions on #95. This procedure has not been exercised yet.
 
 ## 8. Verification and limitations
+
+Before a PR goes to the maintainer, the reviewer or coordinator runs these steps:
+
+1. **Claim against PR:** compare the claim's branch, base and file scope with `gh pr view <n> --json headRefName,headRefOid,baseRefOid,files`.
+2. **Review:** with `gh api repos/je-martinez/local-writing-assistant/pulls/<n>/reviews`, confirm that a review from another vendor exists. Every blocking finding needs a follow-up review on a later commit that verifies it.
+3. **Checks:** record each check's result and limitations against the reviewed commit SHA. The reviewer says whether it reran the checks or is reporting the author's results.
 
 Exercised in the first M00 run:
 
 | Practice | Evidence |
 | --- | --- |
-| Claim with author, reviewer, branch and scope | Claims on #73, #76 and #78 (linked in section 1) |
+| Claim with author, reviewer, branch and scope | Partial: claims on #73, #76 and #78 (see section 1) |
 | Cross-vendor review posted as a comment | Codex on Claude Code: [#96](https://github.com/je-martinez/local-writing-assistant/pull/96#pullrequestreview-6288959598), [#97](https://github.com/je-martinez/local-writing-assistant/pull/97#pullrequestreview-6288960517). Claude Code on Antigravity: [#98](https://github.com/je-martinez/local-writing-assistant/pull/98#pullrequestreview-6288966944) |
 | Findings fixed by the author, re-verified by the reviewer | [#97 follow-up](https://github.com/je-martinez/local-writing-assistant/pull/97#pullrequestreview-6289004589), [#98 follow-up](https://github.com/je-martinez/local-writing-assistant/pull/98#pullrequestreview-6289209188) |
 | Later PR rebased after an earlier merge | #97 and #98 rebased on #96, confirmed in both follow-up reviews |
@@ -71,12 +88,14 @@ Exercised in the first M00 run:
 | Orca workers from three vendors | Antigravity authored #98; Codex reviewed #96 and #97 via Orca; Claude Code authored this PR as a worker |
 | Local documentation checks | markdownlint, lychee and gitleaks results in each PR body and review of #96–#98 |
 
+The #98 follow-up review reports the author's check results and says it did not rerun them. The #97 follow-up verified the original fixes and flagged a deviation in the merge rule. The [amendment on #95](https://github.com/je-martinez/local-writing-assistant/issues/95#issuecomment-7602121885) and commit `876ef5b` on #97 resolved it.
+
 Not yet verified:
 
 - Cursor as an Orca worker: not run.
 - The #95 pilot: Orca setup, the full-access configuration and the vendor controls that still apply.
 - Labels: proposed only.
-- CI (#14): all checks are local, so nothing gates a merge yet. The `main` ruleset requires 0 approvals, so the review and merge rules are policy, not enforcement.
+- CI (#14): all checks are local. An active ruleset gates `main`: it requires a pull request, resolved review threads and linear history, and it blocks force pushes and deletion. It has no required CI status checks and requires 0 approving reviews, so independent review and the maintainer's explicit merge instruction are policy.
 - Stale-claim handling and the CLI update procedure: not exercised; #95 has no recorded versions yet. No benchmarks or `.pen` files exist yet.
 
 Next actions: create the labels after this note merges, add #95 pilot results, and revise sections 4 and 8 when #14 or #15 changes the review gates.
