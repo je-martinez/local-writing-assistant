@@ -2,7 +2,7 @@
 
 - Date: 2026-12-10
 - Issue: [#84](https://github.com/je-martinez/local-writing-assistant/issues/84), based on `origin/main` at `827b7c9`
-- Environment: local macOS arm64, Git 2.54.0 (Apple Git-157), Orca 1.4.304, Codex CLI 0.176.0 for #84 and Claude Code 2.1.345 for #79
+- Environment: local macOS arm64, Git 2.54.0 (Apple Git-157), Orca 1.4.304, Codex CLI 0.176.0 and Antigravity (agy 1.5.28) for #84, Claude Code 2.1.345 for #79
 
 Follow the [Agent workflow](../06-Conventions/Agent-Workflow.md) for claims, ownership, reviews, and permissions. Orca provides the checkout, issue mapping, and handoff commands. Git provides the branch and file checks below.
 
@@ -62,7 +62,46 @@ agent claude working, 0m ago
 branch refs/heads/je-martinez/ai02-skills-adapters · issue #79
 ```
 
-After each branch has commits, identify the pushed head with `gh pr list --head <branch>` and fetch it. Compare paths with `git diff --name-only origin/main...<branch>` for each branch. Check for overlap before reviews start.
+After `git fetch origin`, #79 had pushed `bcef74b` ([PR #100](https://github.com/je-martinez/local-writing-assistant/pull/100)) and #84 had commit `327b3c9`. Relevant lines from `git worktree list`, with paths replaced by placeholders:
+
+```text
+<repo-root>                                827b7c9 [main]
+<orca-workspaces>/ai02-skills-adapters     bcef74b [je-martinez/ai02-skills-adapters]
+<orca-workspaces>/ai07-worktrees-handoffs  327b3c9 [je-martinez/ai07-worktrees-handoffs]
+```
+
+Updated `orca worktree ps` snapshot for the same two worktrees, with handles and terminal previews omitted:
+
+```text
+ai07-worktrees-handoffs · local-writing-assistant · host=local · active 0m ago
+agent antigravity working, 0m ago
+branch refs/heads/je-martinez/ai07-worktrees-handoffs · issue #84
+
+ai02-skills-adapters · local-writing-assistant · host=local · active 10m ago
+agent claude idle, 10m ago
+branch refs/heads/je-martinez/ai02-skills-adapters · PR #100 open "feat: shared skills registry and agent adapters", checks success · issue #79
+```
+
+`git diff --name-only origin/main...origin/je-martinez/ai02-skills-adapters` (head `bcef74b`):
+
+```text
+.agents/skills/implement-issue/SKILL.md
+.agents/skills/independent-review/SKILL.md
+.claude/skills/implement-issue
+.claude/skills/independent-review
+AGENTS.md
+docs/strategy/Agent-Strategy.md
+vault/06-Conventions/Agent-Adapters.md
+```
+
+`git diff --name-only origin/main...HEAD` (branch `je-martinez/ai07-worktrees-handoffs`, commit `327b3c9`; unchanged file set after this update):
+
+```text
+vault/06-Conventions/Agent-Workflow.md
+vault/12-DevOps/Worktrees-and-Handoffs.md
+```
+
+The two file lists do not overlap (0 shared paths). For future parallel waves, identify each pushed head with `gh pr list --head <branch>`, fetch it, and compare paths with `git diff --name-only origin/main...<branch>` before reviews start.
 
 Earlier work also used separate worktrees for [PR #96](https://github.com/je-martinez/local-writing-assistant/pull/96), [PR #97](https://github.com/je-martinez/local-writing-assistant/pull/97), [PR #98](https://github.com/je-martinez/local-writing-assistant/pull/98), and [PR #99](https://github.com/je-martinez/local-writing-assistant/pull/99). Orca named worker branches `<github-user>/<name>`, observed as `je-martinez/…`. The hand-made branches for #96 and #97 used `docs/`.
 
@@ -97,4 +136,5 @@ The coordinator assigns one hardware benchmark at a time per host. Before starti
 - Worktrees isolate checkout files and share Git refs and host resources. Check scopes during dispatch and compare branch file lists again after changes, since later commits can introduce overlap.
 - The cleanup test covers a clean checkout with one unpushed commit. Dirty checkouts, submodules, and archive hooks were outside the test.
 - There are no benchmarks yet. Apply the issue-comment protocol to the first run and revisit a lock if manual scheduling proves insufficient.
+- The author changed mid-task because Codex hit its usage limit; the task was retried on Antigravity with `orca orchestration worker-start --task <task_id> --retry-of <dispatch_id>`, which exercises the retry flow documented in [Agent workflow section 7](../06-Conventions/Agent-Workflow.md#7-blocking-cli-updates) with a usage limit as the cause.
 - Claude Code independently reviews the evidence before the maintainer decides whether to merge. The maintainer owns any Orca default-base setting change.
