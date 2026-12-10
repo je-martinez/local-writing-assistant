@@ -9,6 +9,7 @@ This directory is the canonical strategic documentation. GitHub Wiki is a planne
 - [Architecture and platform strategy](Architecture.md)
 - [Local AI and model management](Local-AI.md)
 - [Multi-agent engineering](Agent-Strategy.md)
+- [Design strategy](Design-Strategy.md)
 - [DevSecOps and distribution](DevSecOps.md)
 - [Roadmap and risks](Roadmap.md)
 - [Knowledge governance](Knowledge-Management.md)
