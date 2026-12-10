@@ -2,6 +2,15 @@
 
 The maintainer owns decisions, scope, merge and releases. GitHub Issues are the execution source of truth. Start human-orchestrated, then scripts for semi-automation; defer autonomous orchestrator until evidence justifies it.
 
+## Orca — primary agent entry point
+Use Orca (https://orca.dev/docs) as the default local execution environment for Claude Code, Codex, Cursor CLI and Antigravity CLI, using authorized vendor accounts and installed versions. GitHub remains authoritative for task status, approved decisions and PRs. Orca is development tooling, not a runtime dependency of the writing assistant.
+
+Prefer native per-issue worktrees, terminals, diff review and coordinator/worker handoffs to custom orchestration. Evaluate official CLI skills and MCP (https://orca.dev/docs/cli/skills) and structured orchestration (https://orca.dev/docs/cli/orchestration); experimental availability must be verified locally. If unavailable, use supervised parallel sessions and plain Git fallback. Keep project-specific scripts thin (#84).
+
+Set Settings → Agents → Agent Permissions to Manual and preserve vendor approval/sandbox controls. Orca documentation warns that default launches may bypass permissions; worktrees are not security sandboxes. Do not use bypass flags by default. Do not enable bots, remote execution, autonomous merges or scheduled automation without separate maintainer approval. Use synthetic inputs only; never share private writing or credentials. Serialize hardware benchmarks and assign one owner per editable Pencil file; validate Pencil MCP from each selected agent (#88).
+
+Setup and validation tracked by #95 (M00); no local installation or successful integration is claimed yet.
+
 ## Roles (proposed, flexible)
 ChatGPT: strategic research, product planning, issue specifications and knowledge checkpoints.
 Claude Code: Rust architecture, native Swift/FFI, accessibility, complex integrations and independent review of Codex work.
