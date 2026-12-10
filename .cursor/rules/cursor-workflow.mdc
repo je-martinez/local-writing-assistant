@@ -1,0 +1,23 @@
+---
+description: Cursor workflow for supervised debugging and UI work; links AGENTS.md and shared skills.
+alwaysApply: true
+---
+
+# Cursor project workflow
+
+[AGENTS.md](../../AGENTS.md) is the canonical rule set for this repository, and [Agent workflow](../../vault/06-Conventions/Agent-Workflow.md) defines claims, independent review and Orca worker handoffs. This rule adds only Cursor-specific guidance for supervised debugging and UI sessions; it never overrides AGENTS.md constraints.
+
+## Shared skills
+
+- [implement-issue](../../.agents/skills/implement-issue/SKILL.md): author one scoped GitHub issue from claim to pull request.
+- [independent-review](../../.agents/skills/independent-review/SKILL.md): review another vendor's pull request.
+
+## Supervised debugging
+
+- Reproduce and diagnose with synthetic fixtures only; explain the root cause and propose the minimal change, then wait for the maintainer's confirmation before editing files or running state-changing commands.
+- When running as a dispatched Orca worker instead of an interactive session, follow the worker spec and [Agent workflow](../../vault/06-Conventions/Agent-Workflow.md).
+
+## UI work
+
+- Follow [Design strategy](../../docs/strategy/Design-Strategy.md) and approved Pencil (`.pen`) frames; record approved frame names/IDs and revision in UI pull requests.
+- Keep core logic independent of UI framework choices until the architecture ADR, and verify rendered behavior rather than assuming mockup exports map directly to native widgets.
