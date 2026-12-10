@@ -55,6 +55,8 @@ An agent merges a PR only when the maintainer explicitly tells it to merge that 
 
 ## 6. Coordinator and worker roles
 
+See [Worktrees and handoffs](../12-DevOps/Worktrees-and-Handoffs.md) for Orca commands, cleanup behavior, and benchmark scheduling.
+
 With [Orca orchestration](https://orca.dev/docs/cli/orchestration):
 
 - The **coordinator** turns the maintainer's approved plan into self-contained specs: the issue, allowed files, constraints, checks to run and the deliverable. It starts each worker with `orca orchestration worker-start --spec-file <file> --agent <agent>`, sends follow-ups such as review findings or a rebase request with `orca orchestration send --to dispatch:<dispatch_id>`, and reports results to the maintainer.
