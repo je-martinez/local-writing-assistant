@@ -12,7 +12,7 @@ See [Decision Journal](Decision-Journal.md). Local-first Rust core, macOS first,
 Desktop framework, actual model quality and Spanish engine, AX compatibility and safe replacement, Swift bridge performance, license/branding, Wiki publication permissions, agent tooling configuration, release credentials.
 
 ## Changed decisions
-Initial Tauri preference became an evidence-driven comparison (GPUI/Tauri/hybrid). Apple provider added to MVP candidate architecture. Automation added as a distinct backlog phase. Wiki is a published mirror, not independent canonical storage.
+Initial Tauri preference became an evidence-driven comparison (GPUI/Tauri/hybrid). Apple provider added to MVP candidate architecture. Automation added as a distinct backlog phase. GitHub Wiki is intended to become a published mirror of docs/strategy/, not independent canonical storage; publication and synchronization are pending (#74).
 
 ## Action items
 Complete research #1–#10, establish docs and core #11–#19, implement automation #58–#71 as prerequisites allow; add scoped knowledge and agent tasks without duplicating #16/#65. Review this checkpoint via PR before adoption.
