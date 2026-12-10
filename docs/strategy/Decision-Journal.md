@@ -3,7 +3,7 @@
 Checkpoint 000 — 2026-12-10. Accepted entries reflect working agreements from planning; implementation remains pending. Proposed entries are not binding.
 
 | ID | Decision | Status | Evidence / next step |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SD01 | Rust-first portable core | ACCEPTED | #11–#13 |
 | SD02 | Local-only inference and no automatic cloud fallback | ACCEPTED | #46–#49 |
 | SD03 | macOS Apple Silicon first; English/Spanish initial scope | ACCEPTED | #2–#7 |
