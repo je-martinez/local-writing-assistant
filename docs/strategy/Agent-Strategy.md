@@ -8,7 +8,15 @@ Use Orca (<https://orca.dev/docs>) as the default local execution environment fo
 
 Prefer native per-issue worktrees, terminals, diff review and coordinator/worker handoffs to custom orchestration. Evaluate official CLI skills and MCP (<https://orca.dev/docs/cli/skills>) and structured orchestration (<https://orca.dev/docs/cli/orchestration>); experimental availability must be verified locally. If unavailable, use supervised parallel sessions and plain Git fallback. Keep project-specific scripts thin (#84).
 
-Set Settings → Agents → Agent Permissions to Manual and preserve vendor approval/sandbox controls. Orca documentation warns that default launches may bypass permissions; worktrees are not security sandboxes. Do not use bypass flags by default. Do not enable bots, remote execution, autonomous merges or scheduled automation without separate maintainer approval. Use synthetic inputs only; never share private writing or credentials. Serialize hardware benchmarks and assign one owner per editable Pencil file; validate Pencil MCP from each selected agent (#88).
+Current integration (maintainer decision, 2026-12-10): Orca runs agents with full access (`agentPermissionDefault` and `nativeChatPermissionMode` set to `full-access`), so agents launched through Orca run commands without per-action approval. This is a standing configuration with no end date; it stays until the maintainer changes it in Orca settings. Authorization record: [#95 comment](https://github.com/je-martinez/local-writing-assistant/issues/95#issuecomment-7601615273). The #95 pilot verifies this configuration and the vendor controls that still apply.
+
+> Note: full access is a deliberate, accepted risk, not a safety control. Orca's setting is global and also affects other repositories registered in Orca. Worktrees isolate checkouts but are not security sandboxes. Agents act with the maintainer's GitHub credentials and network access, and the `main` ruleset requires a pull request but 0 approvals, so the merge rule below is policy, not enforcement.
+
+Hard limits under any permission mode: synthetic inputs only; no releases and no pushes to main. An agent merges a PR only when the maintainer explicitly tells it to merge that PR ([amendment on #95](https://github.com/je-martinez/local-writing-assistant/issues/95#issuecomment-7602121885)); the independent review required by AGENTS.md comes first, and agents never merge on their own initiative. Agents may use the existing authenticated GitHub session for authorized work, but never read, print, copy or transfer credential values, and AGENTS.md rules on captured writing, prompts, secrets and private data still apply. Only the maintainer changes Orca settings; agents never edit Orca's settings storage.
+
+Widening the bypass beyond the current integration, such as Claude Code bypass permissions outside Orca or a new agent, requires a three-question gate in the current session: (1) scope: which settings, agents and issues or worktrees; (2) risk: the note above, acknowledged; (3) duration: when the expansion ends. The maintainer must approve all three. If any answer is missing or negative, the agent does not start the proposed expansion and continues only within the current integration, or in a Manual setup the maintainer provides. When an expansion ends, access returns to the current integration. The agent records date, scope, risk acknowledgment and duration, without private details, in a comment on the affected issue. Reducing access needs no gate.
+
+Do not enable bots, remote execution or scheduled automation without separate maintainer approval. Autonomous merges and releases are never allowed. Use synthetic inputs only; never share private writing or credentials. Serialize hardware benchmarks and assign one owner per editable Pencil file; validate Pencil MCP from each selected agent (#88).
 
 Setup and validation tracked by #95 (M00); no local installation or successful integration is claimed yet.
 
@@ -24,7 +32,7 @@ Assignments are hypotheses, not measured vendor rankings; do not expose private 
 
 ## Workflow
 
-Claim a ready issue; read AGENTS.md, relevant strategy, vault and acceptance criteria; check dependencies; plan; create a branch/worktree per issue; implement bounded scope; run tests; open PR with evidence, limitations, knowledge impact and issue link. Independent reviewer plus CodeRabbit where available; documented local validation until CI is configured (#14), then applicable CI gates; human merge. Update vault and handoff. Never run competing hardware benchmarks concurrently. Avoid concurrent edits to same files; coordinate contracts before parallel work.
+Claim a ready issue; read AGENTS.md, relevant strategy, vault and acceptance criteria; check dependencies; plan; create a branch/worktree per issue; implement bounded scope; run tests; open PR with evidence, limitations, knowledge impact and issue link. Independent reviewer plus CodeRabbit where available; documented local validation until CI is configured (#14), then applicable CI gates; human merge, or an agent merge on the maintainer's explicit instruction for that PR. Update vault and handoff. Never run competing hardware benchmarks concurrently. Avoid concurrent edits to same files; coordinate contracts before parallel work.
 
 ## Shared context
 
@@ -32,6 +40,6 @@ AGENTS.md provides canonical instructions; SPEC.md is the product entry point. P
 
 ## Governance
 
-Agents may read, create branches, implement scoped code, run tests and propose PRs. Human approval for architecture changes, public contracts, privacy/licensing, CI permissions, merge and releases. No secrets or captured writing to external agents; synthetic fixtures only. Track status in GitHub (Backlog/Ready/In Progress/In Review/QA/Done), agent/reviewer via labels or project fields if available. Track first-pass CI, review iterations, acceptance pass, interventions and regressions; avoid inventing productivity results.
+Agents may read, create branches, implement scoped code, run tests and propose PRs. Human approval for architecture changes, public contracts, privacy/licensing, CI permissions, merge and releases; agents execute a merge only on the maintainer's explicit instruction for that PR, and never a release. No secrets or captured writing to external agents; synthetic fixtures only. Track status in GitHub (Backlog/Ready/In Progress/In Review/QA/Done), agent/reviewer via labels or project fields if available. Track first-pass CI, review iterations, acceptance pass, interventions and regressions; avoid inventing productivity results.
 
 Dependencies: #16, #65, agent coordination backlog. No vendor-specific workflow is installed yet.
