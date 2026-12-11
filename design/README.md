@@ -18,7 +18,7 @@ design/
 └── README.md
 ```
 
-No `.pen` file is committed yet (see [Privacy and cost](#privacy-and-cost)). The synthetic sample for #88 exists only locally, as an untracked copy at `explorations/sample-synthetic.pen` in the author's worktree and as a local-only commit. It is not in this repository's pull requests or published history. The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
+No `.pen` file is in published history. None may be committed or pushed until the maintainer clears them (see [Privacy and cost](#privacy-and-cost)). The synthetic sample for #88 exists only locally, as an untracked copy at `explorations/sample-synthetic.pen` in the author's worktree and as a local-only commit. It is not in this repository's pull requests or published history. The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
 
 ## Setup
 
