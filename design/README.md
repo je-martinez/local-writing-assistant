@@ -17,7 +17,11 @@ The split follows [Design strategy](../docs/strategy/Design-Strategy.md#source-o
 design/
 ├── README.md
 └── explorations/
-    └── sample-synthetic.pen
+    ├── sample-synthetic.pen
+    ├── ux02-model-manager.pen
+    ├── ux02-permissions-onboarding.pen
+    ├── ux02-selection-toolbar.pen
+    └── ux02-suggestion-card.pen
 ```
 
 `.pen` files may be committed. The maintainer cleared them for publication after pen.dev's answer on `fileToken` (see [Privacy and cost](#privacy-and-cost)). [`explorations/sample-synthetic.pen`](explorations/sample-synthetic.pen) is the synthetic #88 sample: one page, one reusable `Button` component and a card that uses it. Its evidence is in [Pencil setup](../vault/11-Design-System/Pencil-Setup.md#sample-document). The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
