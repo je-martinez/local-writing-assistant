@@ -12,8 +12,8 @@ Benchmark for [#6](https://github.com/je-martinez/local-writing-assistant/issues
 
 ```sh
 cd research/r06-gguf-models
-./install.sh                    # llama.cpp b12977 (release v1.1.1) and the six models, SHA-256 checked
-python3 test_benchmark.py       # scoring and manifest self-checks, no model needed
+./install.sh                    # llama.cpp b12977 (release v1.1.1) and the six models, SHA-256 checked on every run
+python3 test_benchmark.py       # scoring, manifest and install-cache self-checks, no model needed
 python3 benchmark.py run --models qwen3.5-0.8b --cases 4 --out /tmp/smoke.json   # smoke test
 python3 benchmark.py run --out results/run-1.json
 python3 benchmark.py run --out results/run-2.json

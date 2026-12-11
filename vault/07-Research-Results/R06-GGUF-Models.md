@@ -5,15 +5,15 @@
 - Environment: Apple M2 Max (12 CPU cores, 32 GB unified memory), macOS 27.2.1 (`26B131`), Python 3.13.5. llama.cpp `1.1.1-dev (build 12977, commit 1579b0254)`, which is the build release `v1.1.1` points to.
 - Status: measured. This is evidence for [#10](https://github.com/je-martinez/local-writing-assistant/issues/10), which makes the decision.
 
-This note records local measurements of six GGUF models from the three families that the license audit marks `clear`: Qwen3, Qwen3.5 and Gemma 4. The audit is in PR [#121](https://github.com/je-martinez/local-writing-assistant/pull/121) (`vault/07-Research-Results/R09-Licenses.md`, issue [#9](https://github.com/je-martinez/local-writing-assistant/issues/9)). All inputs are synthetic.
+This note records local measurements of six GGUF models from the Qwen3, Qwen3.5 and Gemma 4 families. The license audit clears these six exact artifacts, each a repository, revision, file and SHA-256 tuple, not the families as a whole. They are listed in the [cleared GGUF artifact allowlist](https://github.com/je-martinez/local-writing-assistant/blob/4bb358935b98230e2cdf36463440995760b162d2/vault/07-Research-Results/R09-Licenses.md#L94-L105) in `vault/07-Research-Results/R09-Licenses.md` at PR [#121](https://github.com/je-martinez/local-writing-assistant/pull/121) head `4bb3589` (issue [#9](https://github.com/je-martinez/local-writing-assistant/issues/9)). Any other repository, revision or file is outside that allowlist, including similarly named Qwen repositories such as `Qwen/Qwen3.8-Flash-Next` and `Qwen/Qwen3-Omni-30B-A3B-Instruct`, which #121 lists as not cleared. All inputs are synthetic.
 
 ## Runtime
 
-Release `v1.1.1` of llama.cpp (MIT) has no binaries of its own. Its tag commit is `1579b02545274244eb159d204218d8dfab37baf0`, and its `nightly-tag.txt` asset names build `b12977`, which has the same commit. [`install.sh`](../../research/r06-gguf-models/install.sh) downloads `llama-b12977-bin-macos-arm64.tar.gz` from that GitHub release. It checks SHA-256 `3eca6041c3a4e1a42c56136c34b88c55f5dc52028b8947f3e688548de1d7b1c9`, which matches the digest GitHub records for the asset. Tools and models live in `~/.cache/local-writing-assistant/r06`, outside the repository.
+Release `v1.1.1` of llama.cpp (MIT) has no binaries of its own. Its tag commit is `1579b02545274244eb159d204218d8dfab37baf0`, and its `nightly-tag.txt` asset names build `b12977`, which has the same commit. [`install.sh`](../../research/r06-gguf-models/install.sh) downloads `llama-b12977-bin-macos-arm64.tar.gz` from that GitHub release. It checks SHA-256 `3eca6041c3a4e1a42c56136c34b88c55f5dc52028b8947f3e688548de1d7b1c9`, which matches the digest GitHub records for the asset. On every run, including a repeat install, it re-checks the archive, recreates the runtime from it and confirms the build and commit, and it re-checks every cached model against its SHA-256. Tools and models live in `~/.cache/local-writing-assistant/r06`, outside the repository.
 
 ## Models
 
-All six files are ungated, Apache-2.0 and `clear` in #121. Each was downloaded anonymously at a pinned revision and its SHA-256 was checked. [`models.tsv`](../../research/r06-gguf-models/models.tsv) holds the full revisions and hashes. #121 was still under independent review during the run, so these statuses are as of that open PR.
+All six files are ungated and Apache-2.0, and each tuple below matches a `clear` row of the [#121 allowlist](https://github.com/je-martinez/local-writing-assistant/blob/4bb358935b98230e2cdf36463440995760b162d2/vault/07-Research-Results/R09-Licenses.md#L94-L105). Each was downloaded anonymously at a pinned revision and its SHA-256 was checked. [`models.tsv`](../../research/r06-gguf-models/models.tsv) holds the full revisions and hashes. #121 was still under independent review during the run, so these statuses are as of that open PR.
 
 | Model | Tier | Repository @ revision | File | Size (GB) | Quantization | License |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ TTFT and total time are per-case medians and p95 over the 40 cases. Prompt and g
   - In `en-u04` it capitalized the library name `serde`, which counts as a false change.
   - In `es-r02` it wrote `reembolsar` where the lexical keep-term check expects `reembolso`. The rewrite itself was shorter, in Spanish and kept the meaning.
 - **False changes were rare.** No model changed a correct sentence except the one Gemma 4 E4B case. That includes inline code, `pull request` in Spanish and `solo` without an accent.
-- **Latency.** Every model's p95 total time on these short sentences was at most 1.23 s in either run (Gemma 4 12B, run 2). The [Local AI](../../docs/strategy/Local-AI.md) goal is under 2 s for a short contextual edit, which these times meet on this machine. Paragraph rewrites, where the goal is under 5 s, were not measured.
+- **Latency.** Every model's p95 total time on these short sentences was at most 1.23 s in either run (Gemma 4 12B, run 2). These are warm model requests against a ready server. They are under the 2 s that [Local AI](../../docs/strategy/Local-AI.md) sets for a short contextual edit on this machine, but the complete edit latency in the product path also includes capture, routing, validation and replacement, which were not measured. Paragraph rewrites, where the goal is under 5 s, were not measured.
 - **Memory.** Maximum RSS ranged from 1.5 GB (Qwen3.5 0.8B) to 8.1 GB (Gemma 4 12B). It includes the memory-mapped weights, which `llama-bench` had already paged in. Peak footprint excludes file-backed weights and stayed between 0.3 and 1.3 GB.
 - **Gemma 4 E4B speed.** Its `pp512` rate (1557 t/s) was higher than either 4B Qwen model (860–874 t/s), although its file is larger. Its total time was the lowest after Qwen3.5 0.8B.
 
@@ -114,7 +114,7 @@ Issue #10 makes the decision. On this synthetic set and this machine, the eviden
 - **Highest accuracy:** Gemma 4 12B, the only model with every correction exact in both languages and no false changes. It had a median total of 0.86 s and 8.1 GB maximum RSS.
 - **Quality for latency and memory:** Gemma 4 E4B, with 19/20 exact (its one non-exact correction also fixed both errors), 1/12 false changes and a 0.29 s median total, at 5.5 GB maximum RSS.
 - **Qwen alternatives:** Qwen3.5 4B (18/20 exact, 0.41 s, 4.3 GB) and Qwen3 8B (17/20, 0.56 s, 5.9 GB). Both missed common Spanish errors.
-- **Not suited as correctors with this prompt:** Qwen3 4B and Qwen3.5 0.8B, which miss most errors.
+- **Not suited as correctors with this prompt:** Qwen3 4B and Qwen3.5 0.8B, which returned the input unchanged for 10/20 and 13/20 of the seeded-error sentences.
 
 These rankings should be re-checked with a larger set and prompt variants, and on 8–16 GB machines, before they feed the Model Manager registry defaults.
 
@@ -136,6 +136,6 @@ These rankings should be re-checked with a larger set and prompt variants, and o
    - native-speaker review of the Spanish references;
    - test prompt variants and thinking on versus off.
 3. Re-run on 8 GB and 16 GB Apple silicon machines, and measure energy.
-4. If a Qwen3.5 2B or 9B GGUF from Qwen or ggml-org appears, add it. Otherwise ask for approval to use a third-party file with recorded provenance.
+4. If a Qwen3.5 2B or 9B GGUF from Qwen or ggml-org appears, add it after the #121 allowlist covers its exact tuple. Otherwise ask for approval to use a third-party file with recorded provenance.
 5. If a grammar-specialized candidate is still wanted, resolve the `needs-review` items in #121 (GRMR-V3-Q4B, Gemma 3) first.
 6. After #11, measure in-process inference through `llama-cpp-2` and compare it with these server numbers.

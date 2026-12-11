@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Self-checks for the scoring and parsing in benchmark.py (no model needed)."""
+"""Self-checks for benchmark.py scoring and parsing and for install.sh cache checks (no model needed)."""
 
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
 import benchmark as b
@@ -56,6 +61,33 @@ class Scoring(unittest.TestCase):
             self.assertRegex(m["sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(m["revision"], r"^[0-9a-f]{40}$")
             self.assertEqual(m["license"], "Apache-2.0")
+
+
+ARCHIVE = b.CACHE / "dl/llama-b12977-bin-macos-arm64.tar.gz"
+
+
+@unittest.skipUnless(ARCHIVE.exists(), "needs the cached llama.cpp archive from ./install.sh")
+class InstallCache(unittest.TestCase):
+    def test_repeat_install_rebuilds_runtime_and_rejects_wrong_cached_model(self):
+        model = b.load_models(["qwen3.5-0.8b"])[0]
+        with TemporaryDirectory() as home:
+            cache = Path(home, ".cache/local-writing-assistant/r06")
+            (cache / "dl").mkdir(parents=True)
+            shutil.copy(ARCHIVE, cache / "dl")  # a copy, so a bad run cannot touch the real cache
+            fake = cache / "tools/llama-b12977/llama-server"
+            fake.parent.mkdir(parents=True)
+            fake.write_text("#!/bin/sh\necho 'version: tampered'\n")
+            fake.chmod(0o755)
+            wrong = cache / "models" / model["file"]
+            wrong.parent.mkdir()
+            with open(wrong, "wb") as f:
+                f.truncate(int(model["bytes"]))  # same size as the pinned file, wrong content
+            done = subprocess.run([str(Path(b.HERE, "install.sh")), model["id"]], capture_output=True,
+                                  text=True, env={**os.environ, "HOME": home}, timeout=300)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("(build 12977, commit 1579b0254)", done.stdout)
+        self.assertIn(f"checksum mismatch: {wrong}", done.stderr)
+        self.assertNotIn("ok qwen3.5-0.8b", done.stdout)
 
 
 if __name__ == "__main__":
