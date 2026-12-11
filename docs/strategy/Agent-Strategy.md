@@ -18,7 +18,7 @@ Widening the bypass beyond the current integration, such as Claude Code bypass p
 
 Do not enable bots, remote execution or scheduled automation without separate maintainer approval. Autonomous merges and releases are never allowed. Use synthetic inputs only; never share private writing or credentials. Serialize hardware benchmarks and assign one owner per editable Pencil file; validate Pencil MCP from each selected agent (#88).
 
-Setup and validation tracked by #95 (M00); no local installation or successful integration is claimed yet.
+Setup and pilot evidence: [Orca integration](../../vault/12-DevOps/Orca-Integration.md) (#95), covering versions, launch flags, orchestration, review, cleanup and recovery during M00.
 
 ## Roles (proposed, flexible)
 
