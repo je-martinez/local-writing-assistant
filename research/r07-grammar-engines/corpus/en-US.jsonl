@@ -1,0 +1,16 @@
+{"id":"en-01","text":"The blue lamp sits beside the window."}
+{"id":"en-02","text":"We packed three oranges, two apples, and a pear."}
+{"id":"en-03","text":"Maya asked whether the train would stop in Denver."}
+{"id":"en-04","text":"Please save the file before you close the editor."}
+{"id":"en-05","text":"Neither of the two keys opens this door."}
+{"id":"en-06","text":"I saw a hummingbird while I waited for the bus."}
+{"id":"en-07","text":"The café opens at noon on Saturdays."}
+{"id":"en-08","text":"When the timer rings, take the bread out of the oven."}
+{"id":"en-09","text":"Please check the calender before booking the room.","category":"spelling","target":"calender","replacement":"calendar"}
+{"id":"en-10","text":"The sign lists the adress of the library.","category":"spelling","target":"adress","replacement":"address"}
+{"id":"en-11","text":"These books belongs on the top shelf.","category":"agreement","target":"belongs","replacement":"belong"}
+{"id":"en-12","text":"The dogs is waiting by the gate.","category":"agreement","target":"is","replacement":"are"}
+{"id":"en-13","text":"Did you bring the map??","category":"punctuation","target":"??","replacement":"?"}
+{"id":"en-14","text":"We bought apples , pears, and plums.","category":"punctuation","target":" ,","replacement":","}
+{"id":"en-15","text":"There going to visit the museum tomorrow.","category":"confusion","target":"There","replacement":"They're"}
+{"id":"en-16","text":"I would of called you yesterday.","category":"confusion","target":"would of","replacement":"would have"}
