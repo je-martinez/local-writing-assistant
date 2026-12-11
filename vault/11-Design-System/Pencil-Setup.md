@@ -2,7 +2,7 @@
 
 - Date: 2026-12-10; updated 2026-12-11 for part 2a
 - Issue: [#88](https://github.com/je-martinez/local-writing-assistant/issues/88), part 1 (Claude Code), started from `origin/main` @ `5a3c374`; part 2a, publication clearance (Claude Code), started from `origin/main` @ `4e3b989`
-- Environment: macOS arm64, Pen 2.0.2 (`CFBundleShortVersionString` in `<Pen.app>/Contents/Info.plist`), Claude Code 2.1.345, Codex CLI 0.176.0, Antigravity (agy 1.5.28), Orca 1.4.304, Git 2.54.0 (Apple Git-157), gitleaks 8.30.1
+- Environment: macOS arm64, Pen 2.0.2 (`CFBundleShortVersionString` in `<Pen.app>/Contents/Info.plist`), Claude Code 2.1.345, Codex CLI 0.177.1, Antigravity (agy 1.5.28), Orca 1.4.304, Git 2.54.0 (Apple Git-157), gitleaks 8.30.1
 - Status: part 1 evidence and part 2a clearance. By [maintainer decision](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7623811942) on 2026-12-11, `.pen` files are cleared for publication with one narrow gitleaks exception ([Secret-scan exception](#secret-scan-exception)). The sample is committed. SD14 stays VALIDATING: Codex modifying the sample and the Pen GUI checks are still to do.
 
 Setup steps and rules for agents are in [design/README.md](../../design/README.md). This note records what was tested and what was not.
@@ -13,10 +13,12 @@ Setup steps and rules for agents are in [design/README.md](../../design/README.m
 | --- | --- | --- |
 | Claude Code 2.1.345 | `claude mcp get pencil`: user scope, stdio, connected, args `--app desktop --agent claudeCodeCLI`. Tool calls in this session | Works: `get_app_state`, `read_skill`, `execute` (create, update, read) and `save`. There is no tool to create, open or close a document |
 | Cursor | [#95](https://github.com/je-martinez/local-writing-assistant/issues/95) probe, 2026-12-10 | Not available in an Orca-launched Cursor session |
-| Codex 0.176.0 | `codex mcp list` (read-only) | Configured: `pencil`, enabled, args `--app desktop --agent codexCLI`, Auth `Unsupported`. No tool call made; the modification step is part 2 |
+| Codex 0.177.1 | `codex mcp list`; Pencil MCP calls in this session | Configured: `pencil`, enabled, args `--app desktop --agent codexCLI`, Auth `Unsupported`. `get_app_state`, `read_skill`, `execute` and `save` verified in part 2b |
 | Antigravity 1.5.28 | `agy mcp list` (read-only; `agy --help` lists `mcp list`) | Configured: `pencil`, stdio, enabled, args `--app desktop --agent antigravity`. No tool call made: untested |
 
 All three listed entries run the server bundled with Pen, `<Pen.app>/Contents/Resources/app.asar.unpacked/out/mcp-server-darwin-arm64`, where `<Pen.app>` is the location of the installed app bundle. How the entries were added is not recorded in this repository.
+
+Before Pencil work, check that `codex mcp list` or `claude mcp get pencil` shows `--app desktop`.
 
 ## Sample document
 
@@ -32,7 +34,7 @@ One `execute` call built the sample on `Page 1`:
 
 After `save`, a new `execute` call read the document back. It listed `hOWel` as the only component and `Z2v2lW` as an instance of it with the override `{"NDy2y":{"content":"Action"}}`. With instances resolved, the card held its title, body and the instance label "Action". The saved file is 2288 bytes, blob `5b7ad27`. In part 1 it existed only locally, as commit `d247870` on the local-only branch `local/ux01-sample-unpushed`, and was absent from PR #117. Part 2a committed it as [design/explorations/sample-synthetic.pen](../../design/explorations/sample-synthetic.pen). The file was restored with `git checkout local/ux01-sample-unpushed -- design/explorations/sample-synthetic.pen`. Then `git rev-parse local/ux01-sample-unpushed:design/explorations/sample-synthetic.pen` and `git hash-object design/explorations/sample-synthetic.pen` both returned `5b7ad2796fb067bb714baca711f057f9536b985f`. The committed file is byte-identical to the part 1 commit, so the evidence in this note applies to it.
 
-Reopening the edited sample from disk was not done and moved to part 2. The MCP cannot open or close a document, so this check needs Pen's window, and the read-back above came from Pen's open document. A test of whether Pen reloads a file changed on disk is under [Git behavior](#git-behavior).
+At that stage, reopening the edited sample from disk had not been done and was moved to part 2b. The MCP cannot open or close a document, so this check needs Pen's window, and the read-back above came from Pen's open document. A test of whether Pen reloads a file changed on disk is under [Git behavior](#git-behavior).
 
 ## Git behavior
 
@@ -121,25 +123,25 @@ An agent with a wrong or stale URI could therefore edit an unrelated document wi
 
 ## Limitations
 
-- Not done, moved to part 2: reopening the edited sample from disk and opening a Git merge result in Pen. Both need Pen's window, which the MCP cannot drive.
-- The [committed sample](../../design/explorations/sample-synthetic.pen) is byte-identical to `d247870`, but nobody has reopened it from disk in Pen. Its evidence comes from MCP output and Git metadata recorded here.
-- Only Claude Code made Pencil MCP calls. Codex and Antigravity were checked through their configuration listings only.
-- One sample, one page and two edits to different lines were tested. Edits to the same line, structural changes such as adding or deleting nodes, and `.pen` files with images or other assets were not.
+- Part 2b completed the reopen of the edited sample and the independent merge-result verification described below. Both require Pen's window for the GUI observation, which the MCP cannot drive.
+- The [committed sample](../../design/explorations/sample-synthetic.pen) began byte-identical to `d247870`; the maintainer later reopened the edited file from disk as recorded below.
+- Claude Code and Codex made Pencil MCP calls. Antigravity was checked through its configuration listing only.
+- One sample and one page were tested. Edits to the same line, multiple structural changes, and `.pen` files with images or other assets remain untested.
 - That `fileToken` is an identifier rests on pen.dev's statement and the coordinator's length check. The value and the file's encoding were never inspected.
 - The exception was tested with gitleaks 8.30.1 only, one run per fixture. It accepts upper-, lower- and mixed-case hex digits. If a later gitleaks version changes what `generic-api-key` matches, for example by dropping the closing quote, the anchored regex stops matching. `.pen` files would then fail the scan, which is the safe direction.
-- One run each: one wrong-URI probe, one byte-identical round trip, one disk-reload observation over about 30 seconds and one merge.
+- One run each: one wrong-URI probe, one byte-identical round trip, one disk-reload observation over about 30 seconds and one independent merge.
 - This pilot did not invoke pen.dev's AI generation (`Generate`) or the MCP's `browser` tool and did not verify their cost.
 
 ## Part 2b: Codex Pencil validation
 
-Codex CLI 0.177.1 had Pencil MCP available in this Orca session. Its listing showed `pencil`, enabled, with `--app desktop --agent codexCLI` and Auth `Unsupported`. The config had previously used `--app cursor`, which could not reach Pen; the maintainer approved changing it to `--app desktop` on 2026-12-11.
+Codex CLI 0.177.1 had Pencil MCP available in this Orca session. Its listing showed `pencil`, enabled, with `--app desktop --agent codexCLI` and Auth `Unsupported`. Earlier on 2026-12-11, the Codex listing pointed to `~/.pencil/mcp/cursor/out/mcp-server-darwin-arm64` with `--app cursor`. The config drift is established, but its cause is undetermined. One unverified hypothesis is that the Pencil integration under `~/.pencil/mcp/cursor/`, whose binary changed on 2026-12-10, re-registered agent configs. Claude Code's config command also pointed to that binary with `--app desktop`; this session's server had started with `--app cursor` and needed `/mcp` → Reconnect. Before Pencil work, check that `codex mcp list` or `claude mcp get pencil` shows `--app desktop`.
 
-Every Pencil `execute` and `save` call was preceded by `get_app_state`, which listed the exact worktree URI `file:///Users/josemartinez/orca/workspaces/local-writing-assistant/ux01-codex-pencil/design/explorations/sample-synthetic.pen`. The read-only initial read showed Page 1, reusable Button (`hOWel`) with Label (`NDy2y`), Card (`It4Nb`) with Card Title (`KFN7Y`), Card Body (`s3pFX`) and Card Button instance (`Z2v2lW`).
+Every Pencil `execute` and `save` call was preceded by `get_app_state`, which listed the exact worktree URI `file://<orca-workspaces>/ux01-codex-pencil/design/explorations/sample-synthetic.pen`. The read-only initial read showed Page 1, reusable Button (`hOWel`) with Label (`NDy2y`), Card (`It4Nb`) with Card Title (`KFN7Y`), Card Body (`s3pFX`) and Card Button instance (`Z2v2lW`).
 
 | Edit | Change | Commit | `git diff --numstat HEAD~1` | Blob |
 | --- | --- | --- | --- | --- |
 | E1 | Card Title changed to `Edited by Codex (E1)` | `c4d293c1db13878eccaa257f5bb3b96a0af58fc0` | `1 1 design/explorations/sample-synthetic.pen` | `8cc98ab620b8edd791ddcbe48e817e402da6e247` |
-| E2 | Added small text node `Added by Codex (E2)` | `3e06ccd f92f58b5b8d968df605322f07dc1d43a5` | `12 0 design/explorations/sample-synthetic.pen` | `74019f27678ad2a1d169dfd95064ab8787f8d441` |
+| E2 | Added small text node `Added by Codex (E2)` | `3e06ccdf92f58b5b8d968df605322f07dc1d43a5` | `12 0 design/explorations/sample-synthetic.pen` | `74019f27678ad2a1d169dfd95064ab8787f8d441` |
 
 The inserted text initially reported fully clipped inside the card. It was moved below the card on Page 1 and the final MCP read reported the expected content. The final read after the maintainer reopened the merged file from disk again confirmed E1 and E2, along with the Button component, card body and Action instance label.
 
@@ -149,16 +151,11 @@ The local branch contains C1, C2 and merge commit `f4aa627d2f9a4b4d3845c9372ceda
 
 The maintainer reopened the worktree file from disk in Pen and reported: “Abrió sin errores y se ven E1 y E2” (“It opened without errors, and E1 and E2 are visible”). The screenshot showed the Button component, Card titled “Edited by Codex (E1)” with its placeholder body and Action button, and “Added by Codex (E2)” below the card.
 
-## Updated limitations and next actions
-
 - The independent merge was clean, but Git-level equality of the resulting blob to C2 does not broaden this evidence beyond the tested edits.
 - The maintainer's reopen and screenshot check was one GUI observation on 2026-12-11.
-- The Codex MCP edit and reopen criteria are evidenced. SD14 remains VALIDATING pending maintainer decision and other design issues #89–#93.
-- #95: record Pencil MCP results for agents launched through Orca, Cursor included.
+- Codex MCP edit, independent merge verification and maintainer reopen criteria are evidenced. SD14 remains VALIDATING pending maintainer decision and other design issues #89–#93.
 
 ## Next actions
 
-- Part 2 of #88: Codex modifies the committed sample through its own Pencil MCP, after Claude Code hands off on the issue, and pushes the result.
-- Maintainer, in Pen's window: reopen the edited sample from disk, and open a Git merge result and check the affected frames.
-- SD14 stays VALIDATING until those checks pass.
-- #95: record Pencil MCP results for agents launched through Orca, Cursor included.
+- #88 part 2b evidence is recorded above; Codex's edits, clean independent merge result and maintainer reopen check are complete.
+- SD14 remains VALIDATING for the maintainer's decision. Further design work is tracked in #89–#93.
