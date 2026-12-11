@@ -9,8 +9,7 @@ alwaysApply: true
 
 ## Shared skills
 
-- [implement-issue](../../.agents/skills/implement-issue/SKILL.md): author one scoped GitHub issue from claim to pull request.
-- [independent-review](../../.agents/skills/independent-review/SKILL.md): review another vendor's pull request.
+Use the canonical skills in [.agents/skills/](../../.agents/skills/). Each skill's `description` says when it applies; the folder is the list, so this rule does not repeat it.
 
 ## Supervised debugging
 
