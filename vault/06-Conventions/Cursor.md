@@ -11,7 +11,7 @@ Cursor reads [AGENTS.md](../../AGENTS.md) natively ([Agent adapters](Agent-Adapt
 
 One rule file was added at [`.cursor/rules/cursor-workflow.mdc`](../../.cursor/rules/cursor-workflow.mdc) with `alwaysApply: true`. It covers only what `AGENTS.md` lacks for Cursor's role:
 
-- **Links instead of copies:** points to [AGENTS.md](../../AGENTS.md), [Agent workflow](Agent-Workflow.md), and the shared skills in `.agents/skills/` ([implement-issue](../../.agents/skills/implement-issue/SKILL.md) and [independent-review](../../.agents/skills/independent-review/SKILL.md)).
+- **Links instead of copies:** points to [AGENTS.md](../../AGENTS.md), [Agent workflow](Agent-Workflow.md), and the shared skills folder [`.agents/skills/`](../../.agents/skills/) instead of naming skills, so new skills need no rule change. The first version listed two skills by name and missed `research` and `qa-check` when #104 added them.
 - **Supervised debugging:** diagnose with synthetic fixtures, propose minimal changes, and wait for maintainer confirmation in interactive sessions (or follow the worker spec and `Agent-Workflow.md` when dispatched by Orca).
 - **UI work:** follow [Design strategy](../../docs/strategy/Design-Strategy.md) and approved Pencil (`.pen`) frames, record approved frame names/IDs and revision in UI PRs, and keep core logic independent of UI framework choices until the ADR.
 
