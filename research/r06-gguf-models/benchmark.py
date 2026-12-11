@@ -321,7 +321,7 @@ def summary(args):
         print("| " + " | ".join(str(r.get(k, "")) for k in fields) + " |")
     if args.csv:
         with open(args.csv, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fields)
+            writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
 
