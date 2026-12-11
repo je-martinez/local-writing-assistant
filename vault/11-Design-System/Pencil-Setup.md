@@ -125,7 +125,7 @@ An agent with a wrong or stale URI could therefore edit an unrelated document wi
 
 - Part 2b completed the reopen of the edited sample and the independent merge-result verification described below. Both require Pen's window for the GUI observation, which the MCP cannot drive.
 - The [committed sample](../../design/explorations/sample-synthetic.pen) began byte-identical to `d247870`; the maintainer later reopened the edited file from disk as recorded below.
-- In part 1, Claude Code and Codex made Pencil MCP calls and Antigravity was checked through its configuration listing only. Antigravity's Pencil MCP calls were added in #89 part 2 (#127).
+- In #88, Claude Code (part 1, #117) and Codex (part 2b, #126) made Pencil MCP calls, while Antigravity was checked through its configuration listing only. Antigravity's Pencil MCP calls were added in #89 part 2 (#127).
 - One sample and one page were tested. Edits to the same line, multiple structural changes, and `.pen` files with images or other assets remain untested.
 - That `fileToken` is an identifier rests on pen.dev's statement and the coordinator's length check. The value and the file's encoding were never inspected.
 - The exception was tested with gitleaks 8.30.1 only, one run per fixture. It accepts upper-, lower- and mixed-case hex digits. If a later gitleaks version changes what `generic-api-key` matches, for example by dropping the closing quote, the anchored regex stops matching. `.pen` files would then fail the scan, which is the safe direction.
