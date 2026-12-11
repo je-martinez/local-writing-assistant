@@ -11,12 +11,12 @@ Checkpoint 000 — 2026-12-10. Accepted entries reflect working agreements from 
 | SD05 | Optional local Apple Foundation Models | ACCEPTED | #5, #23; provider PoC pending |
 | SD06 | llama.cpp/GGUF and Harper candidates | VALIDATING | #6–#7 |
 | SD07 | Model manager and task-aware router inspired by Fluid Voice | ACCEPTED | #20–#28 |
-| SD08 | CodeRabbit and Dependabot with CI/CD | ACCEPTED | #14–#15, #58–#71 |
-| SD09 | Multi-agent workflow with human approval | ACCEPTED | #16, #65, #78–#87, #95; workflow setup pending |
-| SD10 | Strategic docs/Wiki mirror separate from engineering vault | ACCEPTED | #73–#77 |
+| SD08 | CodeRabbit and Dependabot with CI/CD | ACCEPTED | #14–#15, #58–#71; CodeRabbit skips auto-review (<10 stars, #96); CI pending |
+| SD09 | Multi-agent workflow with human approval | ACCEPTED | #16, #65, #78–#87, #95; M00 workflow setup done (#78–#84, #95; PRs #97, #99–#104, #114–#116; cleanup PR #118 open); #16, #65, #85–#87 and M01 bots #105–#107 pending |
+| SD10 | Strategic docs/Wiki mirror separate from engineering vault | ACCEPTED | #73–#77; #73 baseline reviewed (#96), #76 template (#98) and Checkpoint 001; #74, #75, #77 pending |
 | SD11 | Windows/Linux expansion | PROPOSED | core portability now, UI later |
 | SD12 | Specific model ranking, commercial/license policy and brand | PROPOSED | #9 and benchmark evidence required |
-| SD13 | Orca as primary local agent execution environment (development tooling only) | ACCEPTED | #94; setup and pilot pending (#95) |
-| SD14 | Versioned editable pen.dev (.pen) files as design source of truth | VALIDATING | #94; integration pending (#88–#93) |
+| SD13 | Orca as primary local agent execution environment (development tooling only) | ACCEPTED | #94; #95 pilot complete (#97, #102, [Orca integration](../../vault/12-DevOps/Orca-Integration.md)); standing full-access risk and explicit-instruction merge rule on #95; bots #105–#107 moved to M01 |
+| SD14 | Versioned editable pen.dev (.pen) files as design source of truth | VALIDATING | #94; #88 part 1 (#117, [Pencil setup](../../vault/11-Design-System/Pencil-Setup.md)); .pen publication and #88 part 2 blocked pending pen.dev fileToken answer; #89–#93 pending |
 
 Repository is public. Public visibility is not itself an open-source license. Do not claim redistribution rights until reviewed. No implementation status inferred from this journal.

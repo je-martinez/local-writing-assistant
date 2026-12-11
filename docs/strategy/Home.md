@@ -16,6 +16,7 @@ This directory is the canonical strategic documentation. GitHub Wiki is a planne
 - [Knowledge governance](Knowledge-Management.md)
 - [Decision journal](Decision-Journal.md)
 - [Checkpoint 000](Checkpoint-000.md)
+- [Checkpoint 001](Checkpoint-001.md)
 - [Checkpoint template](Checkpoint-Template.md)
 
 All pages are public-safe summaries, not conversation transcripts. Proposed choices must not be treated as implementation facts.
