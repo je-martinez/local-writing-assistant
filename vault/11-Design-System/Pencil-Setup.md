@@ -3,7 +3,7 @@
 - Date: 2026-12-10
 - Issue: [#88](https://github.com/je-martinez/local-writing-assistant/issues/88), part 1 (Claude Code); started from `origin/main` @ `5a3c374`
 - Environment: macOS arm64, Pen 2.0.2 (`CFBundleShortVersionString` of `/Applications/Pen.app`), Claude Code 2.1.345, Codex CLI 0.176.0, Antigravity (agy 1.5.28), Orca 1.4.304, Git 2.54.0 (Apple Git-157), gitleaks 8.30.1
-- Status: part 1 evidence. The sample `.pen` file is held back from the public remote until the maintainer decides on the [secret-scan finding](#secret-scan-finding). Part 2 (Codex modifies the sample) is pending.
+- Status: part 1 evidence. By [maintainer decision](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655), no `.pen` file is committed until pen.dev explains the `fileToken` field ([secret-scan finding](#secret-scan-finding)), and SD14 stays VALIDATING. Part 2 waits for that answer.
 
 Setup steps and rules for agents are in [design/README.md](../../design/README.md). This note records what was tested and what was not.
 
@@ -32,7 +32,7 @@ One `execute` call built the sample on `Page 1`:
 
 After `save`, a new `execute` call read the document back. It listed `hOWel` as the only component and `Z2v2lW` as an instance of it with the override `{"NDy2y":{"content":"Action"}}`. With instances resolved, the card held its title, body and the instance label "Action". The saved file is 2288 bytes, blob `5b7ad27`, in local commit `d247870`, which is not pushed.
 
-Reopening from disk was not verified. The MCP cannot open or close a document, and the worker's request for the maintainer to close and reopen the file in Pen was not answered (the coordinator had stopped), so the read-back above came from Pen's open document. A test of whether Pen reloads a file changed on disk is under [Git behavior](#git-behavior).
+Reopening from disk was not done and moved to part 2. The MCP cannot open or close a document, so this check needs Pen's window, and the read-back above came from Pen's open document. A test of whether Pen reloads a file changed on disk is under [Git behavior](#git-behavior).
 
 ## Git behavior
 
@@ -61,13 +61,15 @@ Two throwaway local branches started from `d247870`, each with one change made t
 
 Each change was one line against the base (`1 1`); the two branches differed by `2 2`. In a scratch `git worktree` on `tmp/ux01-a`, `git merge --no-edit tmp/ux01-b` printed "Auto-merging design/explorations/sample-synthetic.pen" and "Merge made by the 'ort' strategy", exited 0 and reported no conflict. The merged blob `7990830` differs from the base by `2 2` and from each branch by `1 1`, so it contains both changed lines.
 
-Whether Pen opens the merged file is not verified. Pen did not load it when it was written over the open sample (previous section), and opening it in Pen needed the maintainer. The important result is the silent merge itself: Git raises no conflict for edits on different lines, so pen.dev's conflict guidance never triggers. pen.dev's [.pen files page](https://docs.pen.dev/core-concepts/pen-files) says to open the resulting file and inspect the affected frames before committing.
+Opening the merged file in Pen was not done and moved to part 2. Pen did not load it when it was written over the open sample (previous section), and opening it needs Pen's window. The important result is the silent merge itself: Git raises no conflict for edits on different lines, so pen.dev's conflict guidance never triggers. pen.dev's [.pen files page](https://docs.pen.dev/core-concepts/pen-files) says to open the resulting file and inspect the affected frames before committing.
 
 The scratch worktree was removed and both branches were deleted with `git branch -D`. Neither was pushed; `git ls-remote --heads origin 'tmp/*'` returned nothing.
 
 ## Secret-scan finding
 
-`gitleaks dir --no-banner --redact .` reports one finding, rule `generic-api-key`, in `design/explorations/sample-synthetic.pen` at line 90. The redacted finding shows a `"fileToken"` field. pen.dev's [.pen files page](https://docs.pen.dev/core-concepts/pen-files) and its [.pen format page](https://docs.pencil.dev/for-developers/the-pen-format) do not mention a `fileToken` field or encryption, so whether the value is a credential is unknown. The repository is public. The sample is therefore kept as the local commit `d247870` and an untracked file in this worktree, not pushed, until the maintainer decides.
+`gitleaks dir --no-banner --redact .` reports one finding, rule `generic-api-key`, in `design/explorations/sample-synthetic.pen` at line 90. The redacted finding shows a `"fileToken"` field. pen.dev's [.pen files page](https://docs.pen.dev/core-concepts/pen-files) and its [.pen format page](https://docs.pencil.dev/for-developers/the-pen-format) do not mention a `fileToken` field or encryption, so whether the value is a credential is unknown. The repository is public.
+
+Maintainer decision ([#88 comment](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655), 2026-12-10): the sample stays out of the repository, and the maintainer will ask pen.dev what `fileToken` is. Until then no `.pen` file is committed, and SD14 (versioned `.pen` files as design source of truth, [Decision journal](../../docs/strategy/Decision-Journal.md)) stays VALIDATING. The sample remains local and unpushed: commit `d247870` on the local branch `local/ux01-sample-unpushed`, and an untracked file in the Orca worktree.
 
 ## Risk: an unknown URI targets the focused document
 
@@ -77,7 +79,8 @@ An agent with a wrong or stale URI can therefore edit an unrelated document with
 
 ## Limitations
 
-- Reopening from disk and opening the merge result were not verified: both need Pen's window, and the request for the maintainer was not answered.
+- Not done, moved to part 2: reopening the sample from disk and opening a Git merge result in Pen. Both need Pen's window, which the MCP cannot drive.
+- The sample is not in the repository, so reviewers cannot open it; its evidence comes from MCP output and Git metadata recorded here.
 - Only Claude Code made Pencil MCP calls. Codex and Antigravity were checked through their configuration listings only.
 - One sample, one page and two edits to different lines were tested. Edits to the same line, structural changes such as adding or deleting nodes, and `.pen` files with images or other assets were not.
 - Whether `fileToken` is secret is unknown, and so is whether the file is fully or partly encrypted: the content was never inspected.
@@ -85,7 +88,6 @@ An agent with a wrong or stale URI can therefore edit an unrelated document with
 
 ## Next actions
 
-- Maintainer: decide whether the `fileToken` value in a `.pen` file is safe to commit to this public repository, then push the sample or choose another approach.
-- Maintainer: close and reopen `sample-synthetic.pen` in Pen to verify the reopen from disk.
-- Part 2 of #88: Codex modifies the sample through its own Pencil MCP after Claude Code hands off on the issue.
+- Maintainer: ask pen.dev what `fileToken` is. The answer decides whether `.pen` files can be committed and whether SD14 moves on from VALIDATING.
+- Part 2 of #88, after that answer: Codex modifies the sample through its own Pencil MCP after Claude Code hands off on the issue. The Pen GUI checks (reopen from disk, opening a Git merge result) happen then.
 - #95: record Pencil MCP results for agents launched through Orca, Cursor included.

@@ -15,12 +15,10 @@ The split follows [Design strategy](../docs/strategy/Design-Strategy.md#source-o
 
 ```text
 design/
-├── README.md
-└── explorations/
-    └── sample-synthetic.pen   synthetic sample for #88: one component and one instance
+└── README.md
 ```
 
-Only `explorations/` exists so far. The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
+No `.pen` file is committed yet (see [Privacy and cost](#privacy-and-cost)). The synthetic sample for #88 is kept outside the repository. It is planned as `explorations/sample-synthetic.pen`. The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
 
 ## Setup
 
@@ -55,5 +53,5 @@ Per-agent results and limits are in [Pencil setup](../vault/11-Design-System/Pen
 ## Privacy and cost
 
 - Synthetic content only: neutral placeholder text and shapes. No captured writing, prompts, personal data, credentials or unlicensed assets.
-- Run `gitleaks dir --no-banner --redact .` before committing a `.pen` file. Pen 2.0.2 writes a `fileToken` field that gitleaks flags as `generic-api-key`. Until the maintainer decides whether it is a secret (#88), do not push `.pen` files.
+- Do not commit `.pen` files yet. Pen 2.0.2 writes a `fileToken` field that gitleaks flags as `generic-api-key`, and pen.dev's docs do not describe it. The maintainer will ask pen.dev what it is ([decision on #88](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655)). Once `.pen` files are allowed, run `gitleaks dir --no-banner --redact .` before each commit.
 - No paid API usage without maintainer approval. Do not use pen.dev's AI generation (`Generate`) without approval; its cost was not checked.
