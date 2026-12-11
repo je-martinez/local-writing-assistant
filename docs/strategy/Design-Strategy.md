@@ -1,6 +1,6 @@
 # Design strategy — pen.dev
 
-Status: proposed workflow approved for planning; local integration, editable designs and visual validation remain pending. Tracking issues #88–#93.
+Status: workflow approved for planning. Versioned .pen files as design source of truth accepted (SD14, 2026-12-11, [Decision journal](Decision-Journal.md)) after the #88 integration and #89 concepts. Design system, MVP screens, handoff and visual validation remain pending (#90–#93).
 
 ## Source of truth
 
@@ -28,4 +28,4 @@ Proposed design/ subdirectories: branding/, system/, desktop/, overlays/, explor
 
 ## Roadmap
 
-M00 #88 integration; M01 #89 research; M02 #90–#92 design system, MVP screens and handoff; M05 #93 visual/accessibility validation. No .pen files or integrations are claimed to exist yet.
+M00 #88 integration (done); M01 #89 research and low-fidelity concepts (done); M02 #90–#92 design system, MVP screens and handoff; M05 #93 visual/accessibility validation. Only a sample and four low-fidelity exploration files exist in design/explorations/; no approved design exists yet.
