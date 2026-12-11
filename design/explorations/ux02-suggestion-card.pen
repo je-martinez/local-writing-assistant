@@ -72,7 +72,7 @@
               "fill": "#525252",
               "textGrowth": "fixed-width",
               "width": "fill_container",
-              "content": "Issue categories encoded via stroke pattern + explicit text tag (never color alone). Satisfies WCAG 2.2 and macOS Differentiate Without Color.",
+              "content": "Issue categories encoded via stroke pattern + explicit text tag (never color alone). Designed to meet WCAG 2.2 and macOS Differentiate Without Color.",
               "lineHeight": 1.35,
               "fontFamily": "Inter",
               "fontSize": 12,
