@@ -44,6 +44,7 @@ Per-agent results and limits are in [Pencil setup](../vault/11-Design-System/Pen
 
 ## Rules for agents
 
+- Create every new `.pen` file as a blank document in Pen; never create one by copying an existing `.pen` file, which keeps its `fileToken` ([#89](https://github.com/je-martinez/local-writing-assistant/issues/89)).
 - Read and change `.pen` files only through the Pencil MCP tools, never with `cat`, `grep`, an editor or a script. This is a project rule. It does not depend on how the file is encoded, which this pilot did not inspect.
 - Read the MCP's skill (`read_skill`, then `execute.md` and `pen-schema.md`) before the first `execute` call.
 - Before every `execute` or `save` call, run `get_app_state` and continue only if the exact `file://` URI of the intended file is listed. Pass that URI explicitly. This rule was adopted after a wrong-URI probe. In one observed run, an unknown URI did not return an error: the MCP used the document with focus, which belonged to another project.
