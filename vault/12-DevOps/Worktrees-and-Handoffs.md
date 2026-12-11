@@ -120,17 +120,33 @@ Before removing a real checkout, confirm its exact path and branch, check `git s
 
 ## Post-merge cleanup
 
-Run this as the last part of every merge:
+The agent that executed the merge, on the maintainer's explicit instruction for that PR, runs this. That is normally the coordinator. Reviewers stay read-only.
 
-1. Release every retained worker on the PR's worktree, both author and reviewer, with `orca orchestration worker-release --dispatch <dispatch_id>`. `orca orchestration worker-list --run <run_id>` shows them as `terminalState=retained`.
-2. Check the checkout. `git -C <path> status --porcelain` must be empty, and `git -C <path> rev-parse HEAD` must equal the merged PR's head (`gh pr view <n> --json headRefOid`). Squash merges leave the branch commits outside `main`, so `git log origin/main..<branch>` is not empty even when everything was merged: compare with the PR head instead.
-3. Remove it with `orca worktree rm --worktree path:<path> --delete-branch`.
-4. If the local branch remains, delete it with `git branch -D <branch>`, but only when its tip equals the merged PR head.
-5. GitHub deletes the remote head branch on merge, because `delete_branch_on_merge` is on for this repository.
+**Preflight: change nothing yet.** If any check fails, keep the worktree, its branch and its workers, and say why on the issue.
 
-Keep the worktree, and say why on the issue, when its PR is still open, when it holds deliberately unpushed work, or when a reviewer still uses it.
+1. The PR is merged. Note its head branch and head commit from `gh pr view <n> --json state,headRefName,headRefOid`.
+2. The worktree is that PR's: `git -C <path> branch --show-current` prints the PR's head branch.
+3. No keep condition applies. Keep the worktree if another open PR uses it, it holds deliberate local-only work, a reviewer still uses it, or ownership is unclear.
+4. Nothing local would be lost. Two checks:
+   - `git -C <path> rev-parse HEAD` equals the PR's head commit. Squash merges leave the branch commits outside `main`, so `git log origin/main..<branch>` is not empty even when everything was merged: compare with the PR head instead.
+   - `git -C <path> status --porcelain --untracked-files=all --ignored` prints nothing. Plain `--porcelain` omits ignored files.
+5. Identify the dispatches to release in `orca orchestration worker-list --run <run_id>`: the settled ones the coordinator started on that worktree. Leave every other session alone.
 
-Evidence (2026-12-10, M00): the maintainer pointed out stale workspaces, and the coordinator applied these steps to 13 worktrees. Eleven belonged to merged PRs #96–#104, #114 and #116, and two were finished review worktrees. Every checkout was clean, and every merged-PR checkout's HEAD matched its PR head. `orca worktree rm --delete-branch` removed all 13 checkouts. It also deleted the local branch for 9 of them; the other 4 branches stayed, for a reason not investigated. Step 4 deleted those 4, plus one branch left by an earlier removal without `--delete-branch`. Two worktrees were kept: #88's, which holds the local-only `.pen` sample, and the active Codex review worktree.
+**Cleanup**, once preflight passes:
+
+1. Release each identified dispatch with `orca orchestration worker-release --dispatch <dispatch_id>`. Continue only if the result reports `state=released`. It can report `retained` or `release_pending` and still exit 0.
+2. Remove the checkout with `orca worktree rm --worktree path:<path> --delete-branch`, without `--force`, and check that it prints `removed: true`.
+3. If the PR's head branch still exists locally, check again that its tip equals the PR's head commit, then run `git branch -D <head-branch>`. Never delete another branch only because its tip matches.
+4. Automatic deletion of head branches on merge is enabled for this repository (`delete_branch_on_merge`). Repository rules or fork PRs can prevent it, so check `git ls-remote --heads origin <head-branch>` and report any survivor instead of deleting it.
+
+**Standalone review worktrees** have no PR head of their own. Retire one when its review is posted and no follow-up is pending, its branch has no commits beyond the base it was created from, and the full status check in preflight step 4 prints nothing. Release the reviewer's dispatch first, as above.
+
+Evidence: the coordinator's run on 2026-12-10, during M00, after the maintainer pointed out stale workspaces. That run removed 11 worktrees of merged PRs (#96–#104, #114 and #116) and 2 finished review worktrees. These counts come from that run's output.
+
+- **Merged-PR worktrees:** each was clean under plain `--porcelain`, which does not cover ignored files, and each HEAD matched its PR head.
+- **Review worktrees:** they had no commits beyond `origin/main`.
+- **Branches:** `orca worktree rm --delete-branch` removed all 13 checkouts and deleted 9 of their local branches. The other 4 remained, for a reason not investigated, and the coordinator deleted them with `git branch -D` after the tip check. It also deleted one branch left by an earlier removal without `--delete-branch`.
+- **Kept:** #88's worktree, which holds the local-only `.pen` sample, and the active Codex review worktree.
 
 ## Plain Git fallback
 
