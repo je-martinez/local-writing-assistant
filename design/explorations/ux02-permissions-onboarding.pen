@@ -1,0 +1,2522 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "hOWel",
+          "x": 40,
+          "y": 20,
+          "name": "Button",
+          "reusable": true,
+          "fill": "#E5E5E5",
+          "cornerRadius": 6,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "gap": 6,
+          "padding": [
+            6,
+            12
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "NDy2y",
+              "name": "Label",
+              "fill": "#171717",
+              "content": "Action",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "EdaFk",
+          "x": 40,
+          "y": 110,
+          "name": "01 Step 1 of 3 - Welcome and Local-Only Promise",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "m9L50",
+              "name": "01 Step 1 of 3 - Welcome and Local-Only Promise Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "01 Step 1 of 3 - Welcome and Local-Only Promise",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "YRmwC",
+              "name": "01 Step 1 of 3 - Welcome and Local-Only Promise Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Progressive checklist (Alternative C) in a standard activating window compact enough for side-by-side use on a 13-inch display.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "PbZ3E",
+              "name": "Step Indicator 1",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pMYSz",
+                  "name": "S1 Active",
+                  "fill": "#262626",
+                  "cornerRadius": 4,
+                  "stroke": "#111111",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Y0CTSL",
+                      "name": "S1 Active Label",
+                      "fill": "#FFFFFF",
+                      "content": "[1] Privacy Promise (Current)",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Acmk7",
+                  "name": "S2 Next",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QwBG5",
+                      "name": "S2 Next Label",
+                      "fill": "#171717",
+                      "content": "[2] Accessibility",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e4NkZA",
+                  "name": "S3 Next",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MJaMV",
+                      "name": "S3 Next Label",
+                      "fill": "#171717",
+                      "content": "[3] Exclusions",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "H6PNp",
+              "name": "Privacy Contract Box",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gbM8N",
+                  "name": "Contract Head",
+                  "fill": "#171717",
+                  "content": "How your writing stays private on this Mac:",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "L01xP5",
+                  "name": "Promise [LOCAL]",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Q9T4MQ",
+                      "name": "Tag [LOCAL]",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qrYdJ",
+                          "name": "Tag [LOCAL] Label",
+                          "fill": "#171717",
+                          "content": "[LOCAL]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "NQDhD",
+                      "name": "Body [LOCAL]",
+                      "fill": "#262626",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "100% local processing: your writing never leaves this device. Zero cloud fallback.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pPr1q",
+                  "name": "Promise [MANUAL]",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "N1g1AB",
+                      "name": "Tag [MANUAL]",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QIZWd",
+                          "name": "Tag [MANUAL] Label",
+                          "fill": "#171717",
+                          "content": "[MANUAL]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "kybTB",
+                      "name": "Body [MANUAL]",
+                      "fill": "#262626",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Manual approval gate: edits happen only when you click Apply or Replace.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "F2Yzj",
+                  "name": "Promise [LOCKED]",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mhcaU",
+                      "name": "Tag [LOCKED]",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JjEGm",
+                          "name": "Tag [LOCKED] Label",
+                          "fill": "#171717",
+                          "content": "[LOCKED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "c3NGt",
+                      "name": "Body [LOCKED]",
+                      "fill": "#262626",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Sensitive fields excluded automatically (passwords, OTP, secure fields).",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "M1owM0",
+                  "name": "Promise [LEAST]",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "td2Yg",
+                      "name": "Tag [LEAST]",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "X51Cbc",
+                          "name": "Tag [LEAST] Label",
+                          "fill": "#171717",
+                          "content": "[LEAST]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "r4nAxU",
+                      "name": "Body [LEAST]",
+                      "fill": "#262626",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Least privilege: requests Accessibility only (no Screen Recording or Full Disk Access).",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A7NGr",
+              "name": "Step 1 Actions",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H0f6nT",
+                  "name": "Continue 1 Focus Ring",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 8,
+                  "stroke": "#111111",
+                  "strokeWidth": 3,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aP15H",
+                      "name": "Continue 1 Inner",
+                      "fill": "#262626",
+                      "cornerRadius": 5,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "y5Wx0",
+                          "name": "Continue 1 Label",
+                          "fill": "#FFFFFF",
+                          "content": "Continue (Return) [FOCUS]",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "OTkFd",
+                  "type": "ref",
+                  "ref": "hOWel",
+                  "name": "Skip 1",
+                  "descendants": {
+                    "NDy2y": {
+                      "content": "Skip to Limited Mode (Esc)"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A5jAE",
+              "name": "F1 Notes",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gnP67",
+                  "name": "F1 Notes Heading",
+                  "fill": "#262626",
+                  "content": "Window behavior & Reduced Motion notes:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "r2dtyI",
+                  "name": "F1 Notes Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Activating window centered on NSScreen.main; never forced onto all Spaces or over fullscreen.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "KOnSo",
+                  "name": "F1 Notes Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Under accessibilityDisplayShouldReduceMotion, step transitions swap instantly (no slide).",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "P9PQM",
+          "x": 640,
+          "y": 110,
+          "name": "02 Step 2 of 3 - Pre-Permission Rationale and Handoff",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "hbuLj",
+              "name": "02 Step 2 of 3 - Pre-Permission Rationale and Handoff Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "02 Step 2 of 3 - Pre-Permission Rationale and Handoff",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "MQwwO",
+              "name": "02 Step 2 of 3 - Pre-Permission Rationale and Handoff Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Explains why Accessibility is needed BEFORE calling AXIsProcessTrustedWithOptions, with direct System Settings guidance.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "vRbHO",
+              "name": "Step Indicator 2",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "T4Mvtc",
+                  "name": "S1 Done",
+                  "fill": "#E5E5E5",
+                  "cornerRadius": 4,
+                  "stroke": "#262626",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "uzVW5",
+                      "name": "S1 Done Label",
+                      "fill": "#171717",
+                      "content": "[OK] 1 Privacy",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fVIAl",
+                  "name": "S2 Active",
+                  "fill": "#262626",
+                  "cornerRadius": 4,
+                  "stroke": "#111111",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "STrxq",
+                      "name": "S2 Active Label",
+                      "fill": "#FFFFFF",
+                      "content": "[2] Accessibility (Current)",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Azwo3",
+                  "name": "S3 Pending",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TV4j3",
+                      "name": "S3 Pending Label",
+                      "fill": "#171717",
+                      "content": "[3] Exclusions",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "L65Ob",
+              "name": "Rationale Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vwrHd",
+                  "name": "Rat Head",
+                  "fill": "#171717",
+                  "content": "Why Accessibility permission is requested:",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "zgwNy",
+                  "name": "Rat Body 1",
+                  "fill": "#171717",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "1. Read active text selection and line bounds locally so suggestions appear near your sentence.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "jVYBB",
+                  "name": "Rat Body 2",
+                  "fill": "#171717",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "2. Replace text only after you explicitly confirm Apply or Replace.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "bNWzQ",
+                  "name": "Settings Path Guide",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#525252",
+                  "strokeWidth": 1,
+                  "strokeDash": [
+                    3,
+                    2
+                  ],
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "T7CIP",
+                      "name": "Path Label",
+                      "fill": "#404040",
+                      "content": "Where to enable in macOS:",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "r26ic4",
+                      "name": "Path Value",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "System Settings > Privacy & Security > Accessibility -> Toggle Assistant ON",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NIM24",
+                  "name": "Step 2 Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "gWYlF",
+                      "name": "Grant AX Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "H69r4",
+                          "name": "Grant AX Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GeNxT",
+                              "name": "Grant AX Label",
+                              "fill": "#FFFFFF",
+                              "content": "Grant Accessibility Access [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "F69Sst",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Skip AX",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Skip for now"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zonNT",
+                  "name": "Step 2 Alt",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "YzQIx",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Open SysSet",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Open System Settings"
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "j9CJAW",
+                      "name": "Side Note",
+                      "fill": "#525252",
+                      "content": "Compact <= 560 px fits beside System Settings on 13\" screen",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "q7sXR",
+              "name": "F2 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zlWMf",
+                  "name": "F2 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Least-privilege scope & open assumption (Section 3):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "qHDOt",
+                  "name": "F2 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Optional Notifications deferred until user opts into background model-download alerts.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "KTGQq",
+                  "name": "F2 Assumptions Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #2.4: Confirm whether AXIsProcessTrustedWithOptions updates live or requires app relaunch.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "HUPpz",
+          "x": 1240,
+          "y": 110,
+          "name": "03 Live Status - Waiting and Granted States",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "oZkGm",
+              "name": "03 Live Status - Waiting and Granted States Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "03 Live Status - Waiting and Granted States",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "QSQIj",
+              "name": "03 Live Status - Waiting and Granted States Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Color-independent status badges (symbol + border pattern + readable text; never a color dot alone) with polite VoiceOver status updates.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "p7xSO",
+              "name": "Waiting State Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 1.5,
+              "strokeDash": [
+                5,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zLBrr",
+                  "name": "Wait Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jOnns",
+                      "name": "Wait Title",
+                      "fill": "#171717",
+                      "content": "State A: Waiting for System Settings",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r2c3q",
+                      "name": "Wait Badge",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "o5FIr8",
+                          "name": "Wait Badge Label",
+                          "fill": "#171717",
+                          "content": "[... WAITING]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "wo2V8",
+                  "name": "Wait Desc",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Polling trust status passively. Stay in System Settings as long as needed; this window will not aggressively steal focus when permission flips ON.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "JmGEV",
+                  "name": "Wait Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "Jf5K2",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Reopen SysSet",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Open System Settings again"
+                        }
+                      }
+                    },
+                    {
+                      "id": "xaeGc",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Wait Skip",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Continue in Limited Mode"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Q5qEu",
+              "name": "Granted State Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "wmwkx",
+                  "name": "Grant Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aXHfC",
+                      "name": "Grant Title",
+                      "fill": "#171717",
+                      "content": "State B: Accessibility Granted",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RNdKm",
+                      "name": "Grant Badge",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "v7tHJ",
+                          "name": "Grant Badge Label",
+                          "fill": "#FFFFFF",
+                          "content": "[OK GRANTED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "x1VMOx",
+                  "name": "Grant Desc",
+                  "fill": "#171717",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "System-wide local capture is ready. VoiceOver announces: \"Accessibility permission granted.\"",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Jh3FU",
+                  "name": "Synthetic Sandbox Preview",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "I0FOHK",
+                      "name": "Sand Head",
+                      "fill": "#404040",
+                      "content": "Optional synthetic sandbox (no personal documents touched):",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "JpKQD",
+                      "name": "Sand Input",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Try locally: \"The team draft are ready to review.\"",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "g1pu9",
+                  "name": "Grant Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "C9Xce",
+                      "name": "Next Exclusions Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "gLy6B",
+                          "name": "Next Exclusions Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IpA8G",
+                              "name": "Next Exclusions Label",
+                              "fill": "#FFFFFF",
+                              "content": "Next: Privacy Exclusions [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MtS80",
+              "name": "F3 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cIxGs",
+                  "name": "F3 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Open prototype assumption (Section 3):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "QLIWU",
+                  "name": "F3 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #2.4: If macOS requires a relaunch after toggling or re-signing, display an explicit \"Relaunch to activate\" button here instead of silent polling.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T0fV43",
+          "x": 40,
+          "y": 740,
+          "name": "04 Recovery - Denied and Revoked Mid-Session Banners",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "XnjzG",
+              "name": "04 Recovery - Denied and Revoked Mid-Session Banners Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "04 Recovery - Denied and Revoked Mid-Session Banners",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "i3gyr",
+              "name": "04 Recovery - Denied and Revoked Mid-Session Banners Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Clear, non-blocking recovery states when permission is initially denied or later revoked/invalidated mid-session.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "uNJmS",
+              "name": "Denied Recovery Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "strokeDash": [
+                6,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lTQRR",
+                  "name": "Deny Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HHj0L",
+                      "name": "Deny Title",
+                      "fill": "#171717",
+                      "content": "State A: Permission Denied",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qxN9r",
+                      "name": "Deny Badge",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1.5,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eVCVf",
+                          "name": "Deny Badge Label",
+                          "fill": "#171717",
+                          "content": "[X NOT GRANTED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "DDXnB",
+                  "name": "Deny Copy",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Accessibility access was not enabled. System-wide capture is paused. You can open System Settings to grant access or use Manual Copy/Paste Mode without interruption.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "ZlMI1",
+                  "name": "Deny Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "C9aZj",
+                      "name": "Deny Open Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "G36vCM",
+                          "name": "Deny Open Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VNvXp",
+                              "name": "Deny Open Label",
+                              "fill": "#FFFFFF",
+                              "content": "Open System Settings [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "diQzJ",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Deny Manual",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Use Manual Mode"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hMbHG",
+              "name": "Revoked Mid-Session Banner",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#000000",
+              "strokeWidth": 2.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oERAU",
+                  "name": "Rev Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "M2td2H",
+                      "name": "Rev Title",
+                      "fill": "#171717",
+                      "content": "State B: Revoked Mid-Session (In-App Banner)",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JTtr8",
+                      "name": "Rev Badge",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#000000",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qKsrn",
+                          "name": "Rev Badge Label",
+                          "fill": "#FFFFFF",
+                          "content": "[!] ACCESS REVOKED",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "LvBYu",
+                  "name": "Rev Copy",
+                  "fill": "#171717",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Accessibility permission was disabled or reset after an app update. Active overlays were closed immediately with zero text edits written.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "rylef",
+                  "name": "Rev Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vFQWG",
+                      "name": "Rev Restore Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "exrql",
+                          "name": "Rev Restore Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "h6xfQD",
+                              "name": "Rev Restore Label",
+                              "fill": "#FFFFFF",
+                              "content": "Restore Access [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "EZbFd",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Rev Relaunch",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Relaunch App (#2.4)"
+                        }
+                      }
+                    },
+                    {
+                      "id": "H5OVeF",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Rev Dismiss",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Dismiss"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A4mEA",
+              "name": "F4 Notes",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YKiZ6",
+                  "name": "F4 Notes Heading",
+                  "fill": "#262626",
+                  "content": "Recovery & safety invariants:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "N3QYZP",
+                  "name": "F4 Notes Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Zero blocking modal loops; user can always reach Model Manager, Settings, and Block List.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "bt8IU",
+                  "name": "F4 Notes Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #2.4: Detect mid-session trust revocation cleanly via AXIsProcessTrustedWithOptions polling.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xo97E",
+          "x": 640,
+          "y": 740,
+          "name": "05 Step 3 of 3 - Privacy Exclusions and Limited Mode",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "m6Sbit",
+              "name": "05 Step 3 of 3 - Privacy Exclusions and Limited Mode Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "05 Step 3 of 3 - Privacy Exclusions and Limited Mode",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "ePfyo",
+              "name": "05 Step 3 of 3 - Privacy Exclusions and Limited Mode Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Previews automatic sensitive-field blocking and user-managed per-app block list, plus non-blocking Limited Mode banner.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "YQBba",
+              "name": "Privacy Exclusions Panel",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SORuS",
+                  "name": "Excl Head",
+                  "fill": "#171717",
+                  "content": "Step 3 of 3: Privacy Exclusions",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "B9VGl",
+                  "name": "Auto Exclusions",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#525252",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "s4bIc",
+                      "name": "Auto Top",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RIHZ1",
+                          "name": "Auto Title",
+                          "fill": "#171717",
+                          "content": "Automatic sensitive-field protection",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NfxTG",
+                          "name": "Auto Lock",
+                          "fill": "#262626",
+                          "cornerRadius": 4,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "moe4c",
+                              "name": "Auto Lock Label",
+                              "fill": "#FFFFFF",
+                              "content": "[AUTO-LOCKED] Always ON",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "oIleQ",
+                      "name": "Auto Desc",
+                      "fill": "#262626",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Always suppresses capture & overlays in AXSecureTextField, password managers, OTP/passkey prompts, and private credential dialogs (#2.3).",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Y2GwA",
+                  "name": "Per-App Block List",
+                  "width": "fill_container",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 6,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "O0CXc",
+                      "name": "Blk Head",
+                      "fill": "#171717",
+                      "content": "Per-app block list (synthetic placeholder apps):",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GkCwp",
+                      "name": "App Example Password Vault",
+                      "width": "fill_container",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "gap": 8,
+                      "padding": [
+                        4,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xVfID",
+                          "name": "App Name Example Password Vault",
+                          "fill": "#171717",
+                          "content": "Example Password Vault",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NfmQV",
+                          "name": "App Tag Example Password Vault",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#404040",
+                          "strokeWidth": 1,
+                          "strokeDash": [
+                            3,
+                            2
+                          ],
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IvRWT",
+                              "name": "App Tag Example Password Vault Label",
+                              "fill": "#171717",
+                              "content": "[BLOCKED]",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d3Ml9",
+                      "name": "App Example Terminal App",
+                      "width": "fill_container",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "gap": 8,
+                      "padding": [
+                        4,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ABNig",
+                          "name": "App Name Example Terminal App",
+                          "fill": "#171717",
+                          "content": "Example Terminal App",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "XMUCx",
+                          "name": "App Tag Example Terminal App",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#404040",
+                          "strokeWidth": 1,
+                          "strokeDash": [
+                            3,
+                            2
+                          ],
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FIi7x",
+                              "name": "App Tag Example Terminal App Label",
+                              "fill": "#171717",
+                              "content": "[BLOCKED]",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "P9MU0",
+                      "name": "App Example Banking Browser Profile",
+                      "width": "fill_container",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "gap": 8,
+                      "padding": [
+                        4,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "onCpn",
+                          "name": "App Name Example Banking Browser Profile",
+                          "fill": "#171717",
+                          "content": "Example Banking Browser Profile",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dj0pq",
+                          "name": "App Tag Example Banking Browser Profile",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#404040",
+                          "strokeWidth": 1,
+                          "strokeDash": [
+                            3,
+                            2
+                          ],
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GmtCq",
+                              "name": "App Tag Example Banking Browser Profile Label",
+                              "fill": "#171717",
+                              "content": "[BLOCKED]",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q0zMT",
+                      "name": "Block List Controls",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "MkMqO",
+                          "type": "ref",
+                          "ref": "hOWel",
+                          "name": "Add Block App",
+                          "descendants": {
+                            "NDy2y": {
+                              "content": "+ Add app to block list"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aBAjj",
+              "name": "Limited Mode Banner",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "strokeDash": [
+                5,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Ilkug",
+                  "name": "Lim Top",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xOC4n",
+                      "name": "Lim Pill",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YVpde",
+                          "name": "Lim Pill Label",
+                          "fill": "#171717",
+                          "content": "[LIMITED MODE] Accessibility OFF",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "pXcuP",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Lim Enable",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Enable later"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "lZUdI",
+                  "name": "Lim Copy",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "System-wide capture is paused. Model Manager, Settings, and manual Copy/Paste proofreading stay available.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "W2EiJt",
+              "name": "Step 3 Actions",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "g7bLQ",
+                  "name": "Finish Setup Focus Ring",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 8,
+                  "stroke": "#111111",
+                  "strokeWidth": 3,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TYvUB",
+                      "name": "Finish Setup Inner",
+                      "fill": "#262626",
+                      "cornerRadius": 5,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pKpM5",
+                          "name": "Finish Setup Label",
+                          "fill": "#FFFFFF",
+                          "content": "Finish Setup [FOCUS]",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "O2bZl",
+              "name": "F5 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SlySQ",
+                  "name": "F5 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Open prototype assumption (Section 3):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "bqkDQ",
+                  "name": "F5 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #2.3: Validate AX tree heuristics for browser password inputs, OTP/passkey fields, and Electron credential prompts.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fmNfN",
+          "x": 1240,
+          "y": 740,
+          "name": "06 Spanish Label Expansion and Reduced Motion Check",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "RgHdP",
+              "name": "06 Spanish Label Expansion and Reduced Motion Check Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "06 Spanish Label Expansion and Reduced Motion Check",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "sUdAF",
+              "name": "06 Spanish Label Expansion and Reduced Motion Check Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Validates ~30% Spanish label expansion, >= 13pt Dynamic Type reflow, Increase Contrast borders, and Reduced Motion behavior.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "b1XZoS",
+              "name": "Spanish Step 2 Mockup",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#000000",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IUK1U",
+                  "name": "ES Step Row",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MxJSy",
+                      "name": "ES Step Title",
+                      "fill": "#171717",
+                      "content": "Paso 2 de 3: Acceso de Accesibilidad",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gOPa7",
+                      "name": "ES Local Tag",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#000000",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "GDuzk",
+                          "name": "ES Local Tag Label",
+                          "fill": "#171717",
+                          "content": "[LOCAL] 100% en tu Mac",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qYfmh",
+                  "name": "ES Rationale",
+                  "fill": "#171717",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Necesitamos permiso de Accesibilidad para leer la selección localmente y reemplazar texto solo cuando tú lo apruebes explícitamente.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "zHdFf",
+                  "name": "ES Status Badges",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "C9w0wK",
+                      "name": "ES Wait",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f6f9w",
+                          "name": "ES Wait Label",
+                          "fill": "#171717",
+                          "content": "[... ESPERANDO]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "PJ9W0",
+                      "name": "ES Grant",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#000000",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JPtbu",
+                          "name": "ES Grant Label",
+                          "fill": "#FFFFFF",
+                          "content": "[OK CONCEDIDO]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wv0Wh",
+                      "name": "ES Deny",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#000000",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        4,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eTaVC",
+                          "name": "ES Deny Label",
+                          "fill": "#171717",
+                          "content": "[X MODO LIMITADO]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "p4e5AJ",
+                  "name": "ES Buttons Row 1",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g6hTMe",
+                      "name": "ES Grant Btn Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Oevbb",
+                          "name": "ES Grant Btn Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SuQtM",
+                              "name": "ES Grant Btn Label",
+                              "fill": "#FFFFFF",
+                              "content": "Conceder acceso de Accesibilidad [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "C6Kos",
+                  "name": "ES Buttons Row 2",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "Cuoo6",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Open Sys",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Abrir Ajustes del Sistema"
+                        }
+                      }
+                    },
+                    {
+                      "id": "l4sD4I",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Skip Lim",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Omitir (Modo limitado)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YFCcU",
+              "name": "ES Exclusions Row",
+              "width": "fill_container",
+              "fill": "#F5F5F5",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "uT0kD",
+                  "name": "ES Excl Copy",
+                  "fill": "#171717",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Exclusiones de privacidad: campos de contraseña bloqueados automáticamente y lista de bloqueo por aplicación.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "d74wnO",
+                  "type": "ref",
+                  "ref": "hOWel",
+                  "name": "ES Add Blk",
+                  "descendants": {
+                    "NDy2y": {
+                      "content": "+ Añadir aplicación a la lista de bloqueo"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pDVp0",
+              "name": "F6 A11y",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nXn9Z",
+                  "name": "F6 A11y Heading",
+                  "fill": "#262626",
+                  "content": "Accessibility & Reduced Motion verification:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "IYVKC",
+                  "name": "F6 A11y Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Long Spanish primary CTA occupies full row; secondary actions stack cleanly below with zero truncation.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "BFLl4",
+                  "name": "F6 A11y Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Reduced Motion: instant step swap; Increase Contrast: >= 2px borders; body text >= 13 pt.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "871d3b4f-4a2d-4ba3-beb9-a078b3897916"
+}
