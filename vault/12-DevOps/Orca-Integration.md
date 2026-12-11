@@ -92,6 +92,7 @@ If Orca orchestration is unavailable, use supervised sessions, one per issue, wi
 - **Full access is an accepted risk, not a control.** It is global in Orca and bypasses Codex's sandbox. The ruleset requires 0 approvals, so the merge rule is policy only.
 - **Pencil MCP and other projects:** with a URI that is not open in Pen, the MCP silently ran a call against the focused document of another project (read-only, no change). Design workers must confirm the exact URI with `get_app_state` before every call (#88).
 - **Spec lesson:** a worker told to wait for another worker's push spent its usage polling. Coordinators sequence dependencies; workers never wait on other workers.
+- **Headless exit codes:** outside Orca, `agy -p` exits 0 when it auto-denies a tool (#83). Any wrapper or future CI step must check the output, not only the exit code.
 - **Not exercised:** a real CLI update prompt, coordinator recovery after a restart, Antigravity and Codex Pencil MCP (#88), and a Cursor run with its third-party setting off.
 - **Maintainer options:** set the Orca default base ref; decide a branch naming convention; consider a separate bot identity so that GitHub can enforce reviews.
 - **Untested:** the Codex usage limit made per-vendor capacity a scheduling constraint. Plan waves so that no single vendor is both the author and the reviewer bottleneck.
