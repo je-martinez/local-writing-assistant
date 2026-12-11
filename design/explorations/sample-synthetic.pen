@@ -54,7 +54,7 @@
               "id": "KFN7Y",
               "name": "Card Title",
               "fill": "#101828",
-              "content": "Placeholder title",
+              "content": "Edited by Codex (E1)",
               "fontFamily": "Inter",
               "fontSize": 18,
               "fontWeight": "600"
@@ -83,6 +83,18 @@
               }
             }
           ]
+        },
+        {
+          "type": "text",
+          "id": "E1ZZTD",
+          "x": 24,
+          "y": 336,
+          "name": "Codex Sample Text",
+          "fill": "#475467",
+          "content": "Added by Codex (E2)",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
         }
       ]
     }
