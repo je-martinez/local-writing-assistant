@@ -1,0 +1,7 @@
+id	family	tier	repo	revision	file	bytes	sha256	quant	license
+qwen3-4b	Qwen3	small	Qwen/Qwen3-4B-GGUF	bc640142c66e1fdd12af0bd68f40445458f3869b	Qwen3-4B-Q4_K_M.gguf	2497280256	7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5	Q4_K_M	Apache-2.0
+qwen3-8b	Qwen3	medium	Qwen/Qwen3-8B-GGUF	7c41481f57cb95916b40956ab2f0b139b296d974	Qwen3-8B-Q4_K_M.gguf	5027783488	d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785	Q4_K_M	Apache-2.0
+qwen3.5-0.8b	Qwen3.5	small	ggml-org/Qwen3.5-0.8B-GGUF	1c0b5292de5ccd62235595d1557c0d70d46c3d9d	Qwen3.5-0.8B-Q8_0.gguf	833590240	49738991d8d1441056f9048043a518bf61ff8c83bb51eed9b621358f7797da30	Q8_0	Apache-2.0
+qwen3.5-4b	Qwen3.5	medium	ggml-org/Qwen3.5-4B-GGUF	8d43d974efc48399cb58957ad49c8b26bf5a109c	Qwen3.5-4B-Q4_K_M.gguf	3032091584	217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14	Q4_K_M	Apache-2.0
+gemma4-e4b	Gemma 4	small	google/gemma-4-E4B-it-qat-q4_0-gguf	4b4a2c1d584be7264f87aac328a1bc739ce81b6c	gemma-4-E4B_q4_0-it.gguf	5154941280	676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee	Q4_0 (QAT)	Apache-2.0
+gemma4-12b	Gemma 4	medium	google/gemma-4-12B-it-qat-q4_0-gguf	29d097773436b69ff9feafd636ab4cf873786537	gemma-4-12b-it-qat-q4_0.gguf	6975879296	93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b	Q4_0 (QAT)	Apache-2.0
