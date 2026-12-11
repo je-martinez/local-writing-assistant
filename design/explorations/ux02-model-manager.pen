@@ -1,0 +1,3185 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "hOWel",
+          "x": 40,
+          "y": 20,
+          "name": "Button",
+          "reusable": true,
+          "fill": "#E5E5E5",
+          "cornerRadius": 6,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "gap": 6,
+          "padding": [
+            6,
+            12
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "NDy2y",
+              "name": "Label",
+              "fill": "#171717",
+              "content": "Action",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MFFiP",
+          "x": 40,
+          "y": 110,
+          "name": "01 Task Routing and Mode Bar (Offline Toggle)",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "d1hab",
+              "name": "01 Task Routing and Mode Bar (Offline Toggle) Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "01 Task Routing and Mode Bar (Offline Toggle)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "bLtvq",
+              "name": "01 Task Routing and Mode Bar (Offline Toggle) Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Curated task-aware manager (Alternative C): global quality mode, strict Offline toggle, always-ready rule engines, and per-task provider overrides.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "j1dCQS",
+              "name": "Mode and Offline Header",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "C1uDjg",
+                  "name": "Mode Head",
+                  "fill": "#171717",
+                  "content": "Global Quality Tier (Tab / Arrow navigation):",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "k4YwB",
+                  "name": "Mode Buttons",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "J1dlG",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Mode Perf",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Performance"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RGEvw",
+                      "name": "Mode Bal Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GK32e",
+                          "name": "Mode Bal Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F7xLEn",
+                              "name": "Mode Bal Label",
+                              "fill": "#FFFFFF",
+                              "content": "Balanced [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "C4je8",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Mode Max",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Maximum Quality"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qEEWH",
+                  "name": "Offline Toggle Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#404040",
+                  "strokeDash": [
+                    3,
+                    2
+                  ],
+                  "gap": 8,
+                  "padding": [
+                    6,
+                    8
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dcmxx",
+                      "name": "Offline Label",
+                      "fill": "#171717",
+                      "content": "Offline Mode: [x] ON (Zero network checks/downloads)",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z2lby",
+                      "name": "Offline Badge",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aIUS9",
+                          "name": "Offline Badge Label",
+                          "fill": "#FFFFFF",
+                          "content": "[OFFLINE]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IXNvY",
+              "name": "Local Rule Engines Strip",
+              "width": "fill_container",
+              "fill": "#F5F5F5",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gA92g",
+                  "name": "Rule Top",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rRnkR",
+                      "name": "Rule Title",
+                      "fill": "#171717",
+                      "content": "Deterministic Local Rule Engines (EN / ES)",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q4IHx",
+                      "name": "Rule Badge",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "nH6Dk",
+                          "name": "Rule Badge Label",
+                          "fill": "#171717",
+                          "content": "[ALWAYS READY | 0 LLM RAM]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "iDlSF",
+                  "name": "Rule Desc",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Built-in dictionaries and local grammar rules run instantaneously with zero downloads.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "e8OBNA",
+              "name": "Per-Task Routing Table",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "iRfQ3",
+                  "name": "Route Head",
+                  "fill": "#171717",
+                  "content": "Per-task provider routing (defaults to Auto for this Mac):",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "YWC53",
+                  "name": "Task Spelling & Grammar Rules",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "gap": 8,
+                  "padding": [
+                    4,
+                    6
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TNLI8",
+                      "name": "Task Name Spelling & Grammar Rules",
+                      "fill": "#171717",
+                      "content": "Spelling & Grammar Rules",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vF7c6",
+                      "name": "Route Spelling & Grammar Rules",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#404040",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ydfIS",
+                          "name": "Route Spelling & Grammar Rules Label",
+                          "fill": "#171717",
+                          "content": "Local Rules (Built-in)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xoTRz",
+                  "name": "Task Contextual Correction",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "gap": 8,
+                  "padding": [
+                    4,
+                    6
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HzTYK",
+                      "name": "Task Name Contextual Correction",
+                      "fill": "#171717",
+                      "content": "Contextual Correction",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V7ijqj",
+                      "name": "Route Contextual Correction",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#404040",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CoXd6",
+                          "name": "Route Contextual Correction Label",
+                          "fill": "#171717",
+                          "content": "Auto (Apple FM / Compact 3B) v",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "t05ZG6",
+                  "name": "Task Rewrite & Tone",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "gap": 8,
+                  "padding": [
+                    4,
+                    6
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "r3lem",
+                      "name": "Task Name Rewrite & Tone",
+                      "fill": "#171717",
+                      "content": "Rewrite & Tone",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Hg8hU",
+                      "name": "Route Rewrite & Tone",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#404040",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KcXpC",
+                          "name": "Route Rewrite & Tone Label",
+                          "fill": "#171717",
+                          "content": "Auto (Balanced 7B) v",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qU7DD",
+                  "name": "Task Translation / Explanation",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "gap": 8,
+                  "padding": [
+                    4,
+                    6
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "APZPi",
+                      "name": "Task Name Translation / Explanation",
+                      "fill": "#171717",
+                      "content": "Translation / Explanation",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ywWq4",
+                      "name": "Route Translation / Explanation",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#404040",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xov3S",
+                          "name": "Route Translation / Explanation Label",
+                          "fill": "#171717",
+                          "content": "Auto (Balanced 7B) v",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OWUya",
+              "name": "F1 Policy",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "mrr5e",
+                  "name": "F1 Policy Heading",
+                  "fill": "#262626",
+                  "content": "Local-only policy & downstream dependencies:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "t3xHL",
+                  "name": "F1 Policy Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Zero automatic cloud fallback (SD02). Installed models & rules keep working in Offline mode.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "L1vxZy",
+                  "name": "F1 Policy Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #7: Final Spanish rule-engine behavior populates deterministic coverage notes.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wh7wf",
+          "x": 640,
+          "y": 110,
+          "name": "02 System-Managed Apple Foundation Models States",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "WQapj",
+              "name": "02 System-Managed Apple Foundation Models States Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "02 System-Managed Apple Foundation Models States",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "cmTdU",
+              "name": "02 System-Managed Apple Foundation Models States Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Dedicated system-managed provider section (SD05). Displays live OS status only; never shows fake Download, Pause, or Delete buttons.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "FjA5T",
+              "name": "State A: Ready",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "e7Z0cN",
+                  "name": "State A: Ready Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gsJvh",
+                      "name": "State A: Ready Name",
+                      "fill": "#171717",
+                      "content": "State A: Ready",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CEud6",
+                      "name": "State A: Ready Badge",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KNmLI",
+                          "name": "State A: Ready Badge Label",
+                          "fill": "#FFFFFF",
+                          "content": "[OK READY]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Q7dYF",
+                  "name": "State A: Ready Desc",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Apple Foundation Models available locally on this Apple Silicon Mac (EN/ES locale supported).",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "t8ht1j",
+              "name": "State B: Disabled in macOS",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 2,
+              "strokeDash": [
+                4,
+                2
+              ],
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GclDT",
+                  "name": "State B: Disabled in macOS Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "m8MJt",
+                      "name": "State B: Disabled in macOS Name",
+                      "fill": "#171717",
+                      "content": "State B: Disabled in macOS",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tHDDV",
+                      "name": "State B: Disabled in macOS Badge",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        4,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zuYf2",
+                          "name": "State B: Disabled in macOS Badge Label",
+                          "fill": "#111111",
+                          "content": "[! DISABLED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "rY8Nb",
+                  "name": "State B: Disabled in macOS Desc",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Apple Intelligence is currently turned off in System Settings. Enable it there or use a downloaded local model.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "i7lHN",
+                  "name": "State B: Disabled in macOS Action",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "H288l",
+                      "name": "AFM Settings Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BBmmb",
+                          "name": "AFM Settings Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dg0JS",
+                              "name": "AFM Settings Label",
+                              "fill": "#FFFFFF",
+                              "content": "Open System Settings [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "qkaKo",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "AFM Use Local",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Use Downloadable Model Instead"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "O7KakS",
+              "name": "State C: Hardware / OS / Locale Unsupported",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 1,
+              "strokeDash": [
+                2,
+                2
+              ],
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PzKTD",
+                  "name": "State C: Hardware / OS / Locale Unsupported Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Kidc0",
+                      "name": "State C: Hardware / OS / Locale Unsupported Name",
+                      "fill": "#171717",
+                      "content": "State C: Hardware / OS / Locale Unsupported",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Sfn3d",
+                      "name": "State C: Hardware / OS / Locale Unsupported Badge",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        2,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "q2axAO",
+                          "name": "State C: Hardware / OS / Locale Unsupported Badge Label",
+                          "fill": "#111111",
+                          "content": "[X UNSUPPORTED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "djAGj",
+                  "name": "State C: Hardware / OS / Locale Unsupported Desc",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Unsupported macOS version, hardware, or device locale. Local rules and downloadable GGUF models remain available.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "x6ql3t",
+              "name": "State D: System Asset Preparing",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 1,
+              "strokeDash": [
+                5,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "A14Ld",
+                  "name": "State D: System Asset Preparing Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FsOj0",
+                      "name": "State D: System Asset Preparing Name",
+                      "fill": "#171717",
+                      "content": "State D: System Asset Preparing",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WMQCc",
+                      "name": "State D: System Asset Preparing Badge",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        5,
+                        3
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OjXb2",
+                          "name": "State D: System Asset Preparing Badge Label",
+                          "fill": "#111111",
+                          "content": "[... PREPARING]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "e1VhV",
+                  "name": "State D: System Asset Preparing Desc",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "macOS is downloading or preparing system model assets in the background (system-managed; no app controls).",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "E426Z",
+              "name": "F2 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "L7x26",
+                  "name": "F2 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Downstream dependency (Section 3.4):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "A7O3w",
+                  "name": "F2 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #5: Real Apple Foundation Models availability error codes and EN/ES locale support matrix.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "m6BUn",
+          "x": 1240,
+          "y": 110,
+          "name": "03 Curated Downloadable Catalog Cards",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "QtxyF",
+              "name": "03 Curated Downloadable Catalog Cards Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "03 Curated Downloadable Catalog Cards",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "WxQOD",
+              "name": "03 Curated Downloadable Catalog Cards Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Curated manifest with explicit license, disk size + install headroom, estimated RAM, EN/ES tags, and hardware recommendation (no fake rankings).",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "Q0xn3",
+              "name": "Catalog Filter Bar",
+              "width": "fill_container",
+              "fill": "#F5F5F5",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "gap": 8,
+              "padding": [
+                6,
+                8
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "toYqf",
+                  "name": "Filter Search",
+                  "fill": "#525252",
+                  "content": "[Cmd+F] Filter catalog by language or task...",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "e9Eymi",
+                  "name": "Filter Pills",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n2B9XV",
+                      "name": "FP All",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "T73FJz",
+                          "name": "FP All Label",
+                          "fill": "#FFFFFF",
+                          "content": "[x] All",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KDOtb",
+                      "name": "FP ENES",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VRJ3f",
+                          "name": "FP ENES Label",
+                          "fill": "#171717",
+                          "content": "EN+ES",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F6ccan",
+                      "name": "FP Inst",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ngfEq",
+                          "name": "FP Inst Label",
+                          "fill": "#171717",
+                          "content": "Installed",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Cm1sH",
+              "name": "Catalog Card Compact 3B",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YZz7d",
+                  "name": "C1 Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RgqVg",
+                      "name": "C1 Name",
+                      "fill": "#171717",
+                      "content": "Synthetic Compact 3B (GGUF Q4)",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MzqGK",
+                      "name": "C1 Rec",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dbxXg",
+                          "name": "C1 Rec Label",
+                          "fill": "#FFFFFF",
+                          "content": "[RECOMMENDED FOR YOUR MAC]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XaiMK",
+                  "name": "C1 Meta Pills",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "RHO7R",
+                      "name": "C1 Lang",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UqgCi",
+                          "name": "C1 Lang Label",
+                          "fill": "#171717",
+                          "content": "EN / ES",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GanVY",
+                      "name": "C1 Lic",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "AdhJO",
+                          "name": "C1 Lic Label",
+                          "fill": "#171717",
+                          "content": "License: Pending #9",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XLby3",
+                      "name": "C1 Bench",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        2,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IIdYx",
+                          "name": "C1 Bench Label",
+                          "fill": "#171717",
+                          "content": "Unbenchmarked (#6)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "wDTcr",
+                  "name": "C1 Specs",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Download: ~2.1 GB (+2.5 GB temp headroom)  |  Est. RAM: ~3.2 GB  |  Tasks: Correction, Rewrite",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "hrq93",
+                  "name": "C1 Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q2MW3",
+                      "name": "C1 Download Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "bziuv",
+                          "name": "C1 Download Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XKnFW",
+                              "name": "C1 Download Label",
+                              "fill": "#FFFFFF",
+                              "content": "Download 2.1 GB [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "twp0V",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "C1 Inspect",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Inspect SHA-256 & License"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jmbZ6",
+              "name": "Catalog Card Balanced 7B",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "m244ME",
+                  "name": "C2 Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jNjww",
+                      "name": "C2 Name",
+                      "fill": "#171717",
+                      "content": "Synthetic Balanced 7B (GGUF Q4)",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qeFVh",
+                      "name": "C2 Status",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "V2FFI",
+                          "name": "C2 Status Label",
+                          "fill": "#171717",
+                          "content": "[OK INSTALLED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ybmXW",
+                  "name": "C2 Specs",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Disk: 4.6 GB installed  |  Est. RAM: ~6.4 GB  |  EN / ES  |  Verified SHA-256  |  Unbenchmarked (#6)",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "SDWUp",
+                  "name": "C2 Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "LqtZ8",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "C2 Default",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Set as Default"
+                        }
+                      }
+                    },
+                    {
+                      "id": "d1GDk2",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "C2 Delete",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Delete (Reclaim 4.6 GB)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "L1UIW",
+              "name": "F3 Consent",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "N7hMf",
+                  "name": "F3 Consent Heading",
+                  "fill": "#262626",
+                  "content": "Consent gate & downstream dependencies (Section 3.4):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "TPofr",
+                  "name": "F3 Consent Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Explicit consent gate: no multi-GB download starts without click showing size, headroom, and license.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "szUvJ",
+                  "name": "F3 Consent Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #6 / #9: Real measured RAM/latency metrics and cleared open-source licenses replace placeholders.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Qh1CM",
+          "x": 40,
+          "y": 740,
+          "name": "04 Download Lifecycle, Verification, and Error States",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "eUfds",
+              "name": "04 Download Lifecycle, Verification, and Error States Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "04 Download Lifecycle, Verification, and Error States",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "CscPD",
+              "name": "04 Download Lifecycle, Verification, and Error States Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Resumable download, SHA-256 verification before atomic install, and explicit low-disk / low-RAM warnings. Safe Esc handling & Reduced Motion.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "diH7q",
+              "name": "State Downloading",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I0xSwg",
+                  "name": "DL1 Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yDF0q",
+                      "name": "DL1 Title",
+                      "fill": "#171717",
+                      "content": "Downloading: Synthetic Compact 3B",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wfrHO",
+                      "name": "DL1 Pct",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kuTII",
+                          "name": "DL1 Pct Label",
+                          "fill": "#171717",
+                          "content": "42% (882 MB / 2.1 GB)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MQinY",
+                  "name": "Progress Track",
+                  "width": "fill_container",
+                  "height": 10,
+                  "fill": "#EFEFEF",
+                  "cornerRadius": 4,
+                  "stroke": "#404040",
+                  "strokeWidth": 1,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "SEobx",
+                      "name": "Progress Fill",
+                      "fill": "#262626",
+                      "width": 210,
+                      "height": 8
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Jrxd2",
+                  "name": "DL1 Actions",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "v2PBC6",
+                      "name": "DL1 Btns",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "xyyx6",
+                          "type": "ref",
+                          "ref": "hOWel",
+                          "name": "DL1 Pause",
+                          "descendants": {
+                            "NDy2y": {
+                              "content": "Pause"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HGa6G",
+                          "name": "DL1 Cancel Focus Ring",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 8,
+                          "stroke": "#111111",
+                          "strokeWidth": 3,
+                          "padding": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "j3yF5",
+                              "name": "DL1 Cancel Inner",
+                              "fill": "#262626",
+                              "cornerRadius": 5,
+                              "stroke": "#111111",
+                              "strokeWidth": 1,
+                              "padding": [
+                                5,
+                                10
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "TmFpD",
+                                  "name": "DL1 Cancel Label",
+                                  "fill": "#FFFFFF",
+                                  "content": "Cancel Download [FOCUS]",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "n4DlBH",
+                      "name": "DL1 Safe Esc",
+                      "fill": "#525252",
+                      "content": "Esc never silently cancels",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wk4QK",
+              "name": "State Verifying SHA-256",
+              "width": "fill_container",
+              "fill": "#F5F5F5",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IjOzN",
+                  "name": "DL2 Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DLLDl",
+                      "name": "DL2 Title",
+                      "fill": "#171717",
+                      "content": "Verifying SHA-256 & Atomic Install",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QAjly",
+                      "name": "DL2 Tag",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "trRO3",
+                          "name": "DL2 Tag Label",
+                          "fill": "#171717",
+                          "content": "[VERIFYING]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "JXYkf",
+                  "name": "DL2 Desc",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Validating SHA-256 digest in temporary directory before atomic move into model store.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "B2ODb",
+              "name": "State Failed",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#111111",
+              "strokeWidth": 2,
+              "strokeDash": [
+                5,
+                2
+              ],
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DxDFY",
+                  "name": "DL3 Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zJHqj",
+                      "name": "DL3 Title",
+                      "fill": "#171717",
+                      "content": "Download Failed (Resumable)",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iUiMA",
+                      "name": "DL3 Tag",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mdgjz",
+                          "name": "DL3 Tag Label",
+                          "fill": "#FFFFFF",
+                          "content": "[X FAILED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "w4Uqb2",
+                  "name": "DL3 Body",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Sr3z4",
+                      "name": "DL3 Msg",
+                      "fill": "#171717",
+                      "content": "Connection dropped at 882 MB. Partial data kept.",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "id": "LNucC",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "DL3 Retry",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Retry"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "QtwLT",
+              "name": "Warnings Disk and RAM",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Y5U73n",
+                  "name": "Low Disk Row",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Rhyus",
+                      "name": "Disk Tag",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UfOwS",
+                          "name": "Disk Tag Label",
+                          "fill": "#171717",
+                          "content": "[! LOW DISK]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "rEzot",
+                      "name": "Disk Copy",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Needs 4.6 GB + 5.0 GB install headroom; 3.1 GB free on disk.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Cbd1g",
+                  "name": "Low RAM Row",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OZIAM",
+                      "name": "RAM Tag",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1.5,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OIGIo",
+                          "name": "RAM Tag Label",
+                          "fill": "#171717",
+                          "content": "[! TOO LARGE FOR RAM]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "RpWz1",
+                      "name": "RAM Copy",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Synthetic Large 14B (~11 GB RAM) exceeds detected memory budget on this Mac.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CXTlO",
+              "name": "F4 A11y",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "W3Zf3t",
+                  "name": "F4 A11y Heading",
+                  "fill": "#262626",
+                  "content": "Accessibility & Reduced Motion notes:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "mSQMo",
+                  "name": "F4 A11y Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- AXProgressIndicator + throttled VoiceOver announcements (start, verify, complete, fail).",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "NXwGX",
+                  "name": "F4 A11y Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Under accessibilityDisplayShouldReduceMotion: static progress fill, no animated stripes or springs.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vyaPf",
+          "x": 640,
+          "y": 740,
+          "name": "05 Responsive Layout - Wide Two-Column vs Narrow Stacked",
+          "clip": true,
+          "width": 820,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "MzKqz",
+              "name": "05 Responsive Layout - Wide Two-Column vs Narrow Stacked Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "05 Responsive Layout - Wide Two-Column vs Narrow Stacked",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "GLluN",
+              "name": "05 Responsive Layout - Wide Two-Column vs Narrow Stacked Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Standard activating utility window adapting cleanly between wide desktop monitor (2-column master-detail) and narrow Split View / Stage Manager (1-column).",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "ArCJe",
+              "name": "Responsive Comparison Row",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s3BhYb",
+                  "name": "Wide Master-Detail Mockup",
+                  "width": 470,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 6,
+                  "stroke": "#171717",
+                  "strokeWidth": 1.5,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wofer",
+                      "name": "Wide Head",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CxOSp",
+                          "name": "Wide Title",
+                          "fill": "#171717",
+                          "content": "Wide Window (>= 860 px): Two-Column Master-Detail",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pJd8V",
+                          "name": "Wide Tag",
+                          "fill": "#E5E5E5",
+                          "cornerRadius": 4,
+                          "stroke": "#525252",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "C9Dvi",
+                              "name": "Wide Tag Label",
+                              "fill": "#171717",
+                              "content": "2-COL",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zJYEj",
+                      "name": "Two Columns",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Ml2Tl",
+                          "name": "Master List Column",
+                          "width": 205,
+                          "fill": "#F5F5F5",
+                          "cornerRadius": 6,
+                          "stroke": "#737373",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "iAgCY",
+                              "name": "LC Head",
+                              "fill": "#171717",
+                              "content": "Model List (Up/Down)",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QygJq",
+                              "name": "LC 1",
+                              "fill": "#FFFFFF",
+                              "cornerRadius": 4,
+                              "stroke": "#525252",
+                              "strokeWidth": 1,
+                              "padding": [
+                                3,
+                                8
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iJr3d",
+                                  "name": "LC 1 Label",
+                                  "fill": "#171717",
+                                  "content": "Apple Foundation Models",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IQYkV",
+                              "name": "LC 2",
+                              "fill": "#262626",
+                              "cornerRadius": 4,
+                              "stroke": "#111111",
+                              "strokeWidth": 1,
+                              "padding": [
+                                3,
+                                8
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "I0S5x",
+                                  "name": "LC 2 Label",
+                                  "fill": "#FFFFFF",
+                                  "content": "> Compact 3B [SELECTED]",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "r91AJF",
+                              "name": "LC 3",
+                              "fill": "#FFFFFF",
+                              "cornerRadius": 4,
+                              "stroke": "#525252",
+                              "strokeWidth": 1,
+                              "padding": [
+                                3,
+                                8
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "T50Qw4",
+                                  "name": "LC 3 Label",
+                                  "fill": "#171717",
+                                  "content": "Balanced 7B [Installed]",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "p6RPz",
+                              "name": "LC 4",
+                              "fill": "#FFFFFF",
+                              "cornerRadius": 4,
+                              "stroke": "#525252",
+                              "strokeWidth": 1,
+                              "strokeDash": [
+                                3,
+                                2
+                              ],
+                              "padding": [
+                                3,
+                                8
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "f2bEnQ",
+                                  "name": "LC 4 Label",
+                                  "fill": "#171717",
+                                  "content": "Large 14B [! RAM]",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "r104E",
+                          "name": "Detail Inspector Column",
+                          "width": 225,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 6,
+                          "stroke": "#404040",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K6EnI",
+                              "name": "RC Head",
+                              "fill": "#171717",
+                              "content": "Synthetic Compact 3B",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cGsY0",
+                              "name": "RC Body",
+                              "fill": "#262626",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Disk: 2.1 GB (+2.5 GB temp)\nRAM: ~3.2 GB  |  EN / ES\nLicense: Pending #9\nSHA-256: Inspectable\nBenchmarks: Unbenchmarked",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "id": "Z4ZZS0",
+                              "type": "ref",
+                              "ref": "hOWel",
+                              "name": "RC Action",
+                              "descendants": {
+                                "NDy2y": {
+                                  "content": "Download 2.1 GB"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "y2vn5U",
+                  "name": "Narrow Stacked Mockup",
+                  "width": 294,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 6,
+                  "stroke": "#171717",
+                  "strokeWidth": 1.5,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n6iNJ",
+                      "name": "Nar Head",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "onNGx",
+                          "name": "Nar Title",
+                          "fill": "#171717",
+                          "content": "Narrow (Split View)",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sWFI7",
+                          "name": "Nar Tag",
+                          "fill": "#E5E5E5",
+                          "cornerRadius": 4,
+                          "stroke": "#525252",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XPFNv",
+                              "name": "Nar Tag Label",
+                              "fill": "#171717",
+                              "content": "1-COL",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F9lzA",
+                      "name": "Nar Mode Strip",
+                      "width": "fill_container",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 6,
+                      "stroke": "#737373",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JkDt2",
+                          "name": "NS1 Txt",
+                          "fill": "#171717",
+                          "content": "Mode: Balanced v  |  Offline: ON",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c4Fmn",
+                      "name": "Nar AFM Card",
+                      "width": "fill_container",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 6,
+                      "stroke": "#737373",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CAmWx",
+                          "name": "NS2 Txt",
+                          "fill": "#171717",
+                          "content": "Apple FM: [OK READY] (System)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R42Pg0",
+                      "name": "Nar Model Card 1",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oD2IK",
+                          "name": "NS3 Title",
+                          "fill": "#171717",
+                          "content": "Compact 3B [RECOMMENDED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u3uRyc",
+                          "name": "NS3 Meta",
+                          "fill": "#404040",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "2.1 GB  |  ~3.2 GB RAM  |  EN/ES",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "id": "JYX5g",
+                          "type": "ref",
+                          "ref": "hOWel",
+                          "name": "NS3 DL",
+                          "descendants": {
+                            "NDy2y": {
+                              "content": "Download 2.1 GB"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "l950j",
+                      "name": "Nar Model Card 2",
+                      "width": "fill_container",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 6,
+                      "stroke": "#737373",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UwwNP",
+                          "name": "NS4 Title",
+                          "fill": "#171717",
+                          "content": "Balanced 7B [INSTALLED] (Expand v)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "D9NwE",
+              "name": "F5 Window",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "B8TJ8e",
+                  "name": "F5 Window Heading",
+                  "fill": "#262626",
+                  "content": "Multi-display & window lifecycle rules:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "m6Jf0",
+                  "name": "F5 Window Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Remembers last size/display inside visibleFrame; never sets canJoinAllSpaces or floating window levels.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "tyUZp",
+                  "name": "F5 Window Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Background downloads continue safely if window closes; completion updates status without stealing focus.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Q0HMmU",
+          "x": 1500,
+          "y": 740,
+          "name": "06 Spanish Label Expansion Check (EN vs ES)",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "xkwPN",
+              "name": "06 Spanish Label Expansion Check (EN vs ES) Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "06 Spanish Label Expansion Check (EN vs ES)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "JzVyb",
+              "name": "06 Spanish Label Expansion Check (EN vs ES) Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Validates ~30% Spanish label expansion across mode buttons, Offline toggle, lifecycle badges, and critical RAM/disk warnings without truncation.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "lCFO3",
+              "name": "ES Mode and Offline Box",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JBdu2",
+                  "name": "ES Mode Head",
+                  "fill": "#171717",
+                  "content": "Modo global y límite de red (es):",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "YTLn6",
+                  "name": "ES Mode Buttons",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "U7r8ua",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Perf",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Rendimiento"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "i03dWf",
+                      "name": "ES Bal Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "x2fwC",
+                          "name": "ES Bal Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ohqFT",
+                              "name": "ES Bal Label",
+                              "fill": "#FFFFFF",
+                              "content": "Equilibrado [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "wyvuk",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Max",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Máxima calidad"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "otYOO",
+                  "name": "ES Offline Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#262626",
+                  "strokeDash": [
+                    3,
+                    2
+                  ],
+                  "gap": 8,
+                  "padding": [
+                    6,
+                    8
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yF21K",
+                      "name": "ES Off Label",
+                      "fill": "#171717",
+                      "content": "Modo sin conexión: [x] ACTIVADO (Sin acceso a red)",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OZYth",
+              "name": "ES Catalog Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "v0Jym4",
+                  "name": "ES Card Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OQCAo",
+                      "name": "ES CName",
+                      "fill": "#171717",
+                      "content": "Sintético Compacto 3B (GGUF Q4)",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Lfnpl",
+                      "name": "ES Rec",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "y5at9h",
+                          "name": "ES Rec Label",
+                          "fill": "#FFFFFF",
+                          "content": "[RECOMENDADO PARA TU MAC]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B7jWEC",
+                  "name": "ES Badges",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JQXvH",
+                      "name": "ES Ver",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eblOO",
+                          "name": "ES Ver Label",
+                          "fill": "#171717",
+                          "content": "[VERIFICANDO SHA-256]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X21QiK",
+                      "name": "ES Ram",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        4,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c8DqP",
+                          "name": "ES Ram Label",
+                          "fill": "#171717",
+                          "content": "[! MEMORIA INSUFICIENTE]",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "s8lrB",
+                  "name": "ES Specs",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Descarga: ~2,1 GB (+2,5 GB espacio temporal)  |  RAM estimada: ~3,2 GB  |  Idiomas: EN / ES",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "HvYvg",
+                  "name": "ES Actions 1",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jb6Ef",
+                      "name": "ES DL Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Q7Uij",
+                          "name": "ES DL Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TL2nA",
+                              "name": "ES DL Label",
+                              "fill": "#FFFFFF",
+                              "content": "Descargar 2,1 GB [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "DM1cq",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Pause",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Pausar"
+                        }
+                      }
+                    },
+                    {
+                      "id": "wlkHR",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Verify",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Verificar"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TpKA6",
+                  "name": "ES Actions 2",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "sl0JX",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Retry",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Reintentar"
+                        }
+                      }
+                    },
+                    {
+                      "id": "yIHoQ",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Del",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Eliminar (liberar 4,6 GB)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vNsL6",
+              "name": "F6 Check",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "WOEqt",
+                  "name": "F6 Check Heading",
+                  "fill": "#262626",
+                  "content": "Spanish & Dynamic Type verification:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Wbo9q",
+                  "name": "F6 Check Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Action buttons split cleanly onto two rows instead of clipping \"Descargar\" / \"Eliminar\" labels.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "ZNWZ0",
+                  "name": "F6 Check Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Critical RAM/disk warnings wrap full-width so numeric thresholds are never truncated.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "871d3b4f-4a2d-4ba3-beb9-a078b3897916"
+}

@@ -14,7 +14,7 @@ Setup steps and rules for agents are in [design/README.md](../../design/README.m
 | Claude Code 2.1.345 | `claude mcp get pencil`: user scope, stdio, connected, args `--app desktop --agent claudeCodeCLI`. Tool calls in this session | Works: `get_app_state`, `read_skill`, `execute` (create, update, read) and `save`. There is no tool to create, open or close a document |
 | Cursor | [#95](https://github.com/je-martinez/local-writing-assistant/issues/95) probe, 2026-12-10 | Not available in an Orca-launched Cursor session |
 | Codex 0.177.1 | `codex mcp list`; Pencil MCP calls in this session | Configured: `pencil`, enabled, args `--app desktop --agent codexCLI`, Auth `Unsupported`. `get_app_state`, `read_skill`, `execute` and `save` verified in part 2b |
-| Antigravity 1.5.28 | `agy mcp list` (read-only; `agy --help` lists `mcp list`) | Configured: `pencil`, stdio, enabled, args `--app desktop --agent antigravity`. No tool call made: untested |
+| Antigravity 1.5.28 / 1.5.29 | `agy mcp list`; Pencil MCP calls in [#89](https://github.com/je-martinez/local-writing-assistant/issues/89) part 2 (`agy 1.5.29`) | Configured: `pencil`, stdio, enabled, args `--app desktop --agent antigravity`. Works: `get_app_state`, `read_skill`, `execute` (read, insert, update, move, delete, `TakeScreenshot`) and `save` verified in [#89](https://github.com/je-martinez/local-writing-assistant/issues/89) part 2 |
 
 All three listed entries run the server bundled with Pen, `<Pen.app>/Contents/Resources/app.asar.unpacked/out/mcp-server-darwin-arm64`, where `<Pen.app>` is the location of the installed app bundle. How the entries were added is not recorded in this repository.
 

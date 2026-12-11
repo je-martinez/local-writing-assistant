@@ -17,7 +17,11 @@ The split follows [Design strategy](../docs/strategy/Design-Strategy.md#source-o
 design/
 ├── README.md
 └── explorations/
-    └── sample-synthetic.pen
+    ├── sample-synthetic.pen
+    ├── ux02-model-manager.pen
+    ├── ux02-permissions-onboarding.pen
+    ├── ux02-selection-toolbar.pen
+    └── ux02-suggestion-card.pen
 ```
 
 `.pen` files may be committed. The maintainer cleared them for publication after pen.dev's answer on `fileToken` (see [Privacy and cost](#privacy-and-cost)). [`explorations/sample-synthetic.pen`](explorations/sample-synthetic.pen) is the synthetic #88 sample: one page, one reusable `Button` component and a card that uses it. Its evidence is in [Pencil setup](../vault/11-Design-System/Pencil-Setup.md#sample-document). The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
@@ -40,6 +44,7 @@ Per-agent results and limits are in [Pencil setup](../vault/11-Design-System/Pen
 
 ## Rules for agents
 
+- Create every new `.pen` file as a blank document in Pen; never create one by copying an existing `.pen` file, which keeps its `fileToken` ([#89](https://github.com/je-martinez/local-writing-assistant/issues/89)).
 - Read and change `.pen` files only through the Pencil MCP tools, never with `cat`, `grep`, an editor or a script. This is a project rule. It does not depend on how the file is encoded, which this pilot did not inspect.
 - Read the MCP's skill (`read_skill`, then `execute.md` and `pen-schema.md`) before the first `execute` call.
 - Before every `execute` or `save` call, run `get_app_state` and continue only if the exact `file://` URI of the intended file is listed. Pass that URI explicitly. This rule was adopted after a wrong-URI probe. In one observed run, an unknown URI did not return an error: the MCP used the document with focus, which belonged to another project.

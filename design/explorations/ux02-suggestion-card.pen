@@ -1,0 +1,2610 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "hOWel",
+          "x": 40,
+          "y": 20,
+          "name": "Button",
+          "reusable": true,
+          "fill": "#E5E5E5",
+          "cornerRadius": 6,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "gap": 6,
+          "padding": [
+            6,
+            12
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "NDy2y",
+              "name": "Label",
+              "fill": "#171717",
+              "content": "Action",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "HWc7V",
+          "x": 40,
+          "y": 110,
+          "name": "01 Color-Independent Underline Style Matrix",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "nhOfr",
+              "name": "01 Color-Independent Underline Style Matrix Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "01 Color-Independent Underline Style Matrix",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "qTF3P",
+              "name": "01 Color-Independent Underline Style Matrix Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Issue categories encoded via stroke pattern + explicit text tag (never color alone). Designed to meet WCAG 2.2 and macOS Differentiate Without Color.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "ExWxR",
+              "name": "Underline Matrix",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#262626",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zUUjX",
+                  "name": "Spelling Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#A3A3A3",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OiuE2",
+                      "name": "Spelling Top",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "F8jscl",
+                          "name": "Spelling Tag",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#171717",
+                          "strokeWidth": 1,
+                          "strokeDash": [
+                            2,
+                            2
+                          ],
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yHCeD",
+                              "name": "Spelling Tag Label",
+                              "fill": "#171717",
+                              "content": "[SPL | Dotted]",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "XlJok",
+                          "name": "Spelling Src",
+                          "fill": "#525252",
+                          "content": "Deterministic dictionary / spellcheck",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "p7BbT",
+                      "name": "Spelling Sample",
+                      "fill": "#171717",
+                      "content": "recieve -> receive  /  reunion -> reunión",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "YZ2yE",
+                      "name": "Spelling Underline Stroke",
+                      "fill": "#FFFFFF",
+                      "width": 240,
+                      "height": 3,
+                      "stroke": "#111111",
+                      "strokeWidth": {
+                        "bottom": 2.5
+                      },
+                      "strokeDash": [
+                        2,
+                        2
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mq4uR",
+                  "name": "Grammar Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#A3A3A3",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ccHh8",
+                      "name": "Grammar Top",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "N9wcaO",
+                          "name": "Grammar Tag",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#171717",
+                          "strokeWidth": 1,
+                          "strokeDash": [
+                            7,
+                            3
+                          ],
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "C8LqI",
+                              "name": "Grammar Tag Label",
+                              "fill": "#171717",
+                              "content": "[GRM | Dashed]",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "bj27t",
+                          "name": "Grammar Src",
+                          "fill": "#525252",
+                          "content": "Local rule engine / contextual check",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "STye7",
+                      "name": "Grammar Sample",
+                      "fill": "#171717",
+                      "content": "notes was ready -> notes were ready",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "NvsNl",
+                      "name": "Grammar Underline Stroke",
+                      "fill": "#FFFFFF",
+                      "width": 240,
+                      "height": 3,
+                      "stroke": "#111111",
+                      "strokeWidth": {
+                        "bottom": 2.5
+                      },
+                      "strokeDash": [
+                        7,
+                        3
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hlnOT",
+                  "name": "Clarity Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#A3A3A3",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dm758",
+                      "name": "Clarity Top",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TjcYn",
+                          "name": "Clarity Tag",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#171717",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OKtKY",
+                              "name": "Clarity Tag Label",
+                              "fill": "#171717",
+                              "content": "[CLR | Solid 2px]",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "z6L3Q",
+                          "name": "Clarity Src",
+                          "fill": "#525252",
+                          "content": "Optional rewrite / clarity rule",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Q14Wf",
+                      "name": "Clarity Sample",
+                      "fill": "#171717",
+                      "content": "at this point in time -> now",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "BhKNJ",
+                      "name": "Clarity Underline Stroke",
+                      "fill": "#FFFFFF",
+                      "width": 240,
+                      "height": 3,
+                      "stroke": "#111111",
+                      "strokeWidth": {
+                        "bottom": 2.5
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GWxdq",
+              "name": "Host Viewport Clipping Check",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "AbzGH",
+                  "name": "Host Mock Head",
+                  "fill": "#171717",
+                  "content": "Inline underline overlay behavior:",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Yq0WW",
+                  "name": "Host Mock Body",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Underlines render ONLY when AXBoundsForRange is verified and span is visible inside scroll viewport; otherwise degrade to anchored card without drifting highlights.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yo7GO",
+              "name": "F1 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "x0N2a",
+                  "name": "F1 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Open prototype assumptions (Section 3):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "gfVjl",
+                  "name": "F1 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #2.5: Detect scrolled-out-of-view spans so hidden text never renders underlines over unrelated UI.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "v33oMU",
+                  "name": "F1 Assumptions Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #4.2: Click-through underlines (ignoresMouseEvents = true) vs opening suggestion card cleanly.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "e4C8v",
+                  "name": "F1 Assumptions Item 3",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #4.6: Fast scroll/resize teardown latency so underlines never trail behind moving text.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fpwnN",
+          "x": 640,
+          "y": 110,
+          "name": "02 Compact Single-Edit Card (Inline Correction)",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "irY2S",
+              "name": "02 Compact Single-Edit Card (Inline Correction) Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "02 Compact Single-Edit Card (Inline Correction)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "CDOnu",
+              "name": "02 Compact Single-Edit Card (Inline Correction) Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Non-activating floating card anchored below underlined span (never obscures target word). One-step Apply, Dismiss, Ignore, or Add to dictionary.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "kcZAM",
+              "name": "Underlined Span Context",
+              "width": "fill_container",
+              "fill": "#F5F5F5",
+              "cornerRadius": 6,
+              "stroke": "#A3A3A3",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Q6CzF",
+                  "name": "Host Line",
+                  "fill": "#171717",
+                  "content": "Host editor: \"The meeting notes [was] ready for review.\"",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Omloa",
+                  "name": "Anchor Note",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 4,
+                  "stroke": "#525252",
+                  "strokeWidth": 1,
+                  "strokeDash": [
+                    2,
+                    2
+                  ],
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Vzvwo",
+                      "name": "Anchor Note Label",
+                      "fill": "#171717",
+                      "content": "Card anchored below line box (WCAG 2.4.11 Focus Not Obscured)",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "y278g6",
+              "name": "Compact Correction Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hyVcY",
+                  "name": "Card 2 Header",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "bOlKe",
+                      "name": "Cat Badge 2",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#171717",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        5,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oia2G",
+                          "name": "Cat Badge 2 Label",
+                          "fill": "#171717",
+                          "content": "[GRM | Dashed] Grammar",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E5Y36n",
+                      "name": "Engine Badge 2",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "nsEls",
+                          "name": "Engine Badge 2 Label",
+                          "fill": "#171717",
+                          "content": "Local Rule Engine (Instant)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cq82a",
+                  "name": "Inline Diff Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#737373",
+                  "gap": 10,
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sQwaX",
+                      "name": "Removed Chip",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        4,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "X9nXE",
+                          "name": "Removed Text",
+                          "fill": "#404040",
+                          "content": "[-] Removed: was",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "QEDKq",
+                      "name": "Arrow",
+                      "fill": "#171717",
+                      "content": "->",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "btD7u",
+                      "name": "Added Chip",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1.5,
+                      "padding": [
+                        4,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aZffR",
+                          "name": "Added Text",
+                          "fill": "#111111",
+                          "content": "[+] Added: were",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "XauBL",
+                  "name": "Rationale 2",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Rationale: Plural subject 'meeting notes' requires the plural verb 'were'.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "iIcyK",
+                  "name": "Card 2 Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ChkMV",
+                      "name": "Apply Btn Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "v6iWOv",
+                          "name": "Apply Btn Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u6r3l",
+                              "name": "Apply Btn Label",
+                              "fill": "#FFFFFF",
+                              "content": "Apply (Return) [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "U8dx2",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Dismiss Btn",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Dismiss (Esc)"
+                        }
+                      }
+                    },
+                    {
+                      "id": "EVJYP",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Ignore Btn",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Ignore"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gWseG",
+                  "name": "Card 2 Secondary",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "j96nbC",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Add Dict Btn",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Add to dictionary (spelling)"
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "FVeY7",
+                      "name": "Undo Note",
+                      "fill": "#525252",
+                      "content": "Preserves host Cmd+Z where supported (#3.1)",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "xKI53",
+              "name": "F2 Gate",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pVXfD",
+                  "name": "F2 Gate Heading",
+                  "fill": "#262626",
+                  "content": "4-part pre-commit verification gate & open assumptions:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "yFh2P",
+                  "name": "F2 Gate Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Gate: Explicit Apply click -> Verify PID + focused AXUIElement + revision + CFRange -> Block AXSecureTextField -> Zero partial writes.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "d6i6v",
+                  "name": "F2 Gate Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #3.1 / #3.2: Confirm native Cmd+Z undo stack and rich-text attributes survive AX replacement.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "eSdDL",
+          "x": 1240,
+          "y": 110,
+          "name": "03 Rewrite Preview Card - Streaming and Diff Review",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "X8KTbf",
+              "name": "03 Rewrite Preview Card - Streaming and Diff Review Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "03 Rewrite Preview Card - Streaming and Diff Review",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "vIcxq",
+              "name": "03 Rewrite Preview Card - Streaming and Diff Review Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Expandable floating/centered review card for multi-word rewrites. Separates in-flight local streaming from explicit Original/Revised review.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "NvVNP",
+              "name": "State A Streaming",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bIzrH",
+                  "name": "Stream Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WOUFM",
+                      "name": "Stream Title",
+                      "fill": "#171717",
+                      "content": "State A: Streaming locally...",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Vp69N",
+                      "name": "Model Pill A",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#404040",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aLium",
+                          "name": "Model Pill A Label",
+                          "fill": "#171717",
+                          "content": "[LOCAL LLM] On-device (Offline)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "K9LZfb",
+                  "name": "Stream Excerpt",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "\"The meeting notes were finalized for tomorrow's review...\" [generating]",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Y0Lx2",
+                  "name": "Stream Foot",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Z6hVhZ",
+                      "name": "Stream Hint",
+                      "fill": "#525252",
+                      "content": "Host text unchanged during streaming",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "id": "N0hcH",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Stream Cancel",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Cancel (Esc)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gRbOF",
+              "name": "State B Ready Review",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "BTOyM",
+                  "name": "Review Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XtWdG",
+                      "name": "Review Title",
+                      "fill": "#171717",
+                      "content": "State B: Rewrite Preview (Concise)",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tZrzX",
+                      "name": "Model Pill B",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#262626",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LzE0e",
+                          "name": "Model Pill B Label",
+                          "fill": "#171717",
+                          "content": "[LOCAL] Apple FM / Local LLM",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uMEhX",
+                  "name": "Diff Mode Tabs",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Y8Tfu",
+                      "name": "Tab Diff",
+                      "fill": "#262626",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZsJ6r",
+                          "name": "Tab Diff Label",
+                          "fill": "#FFFFFF",
+                          "content": "[x] Inline Diff",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jLURO",
+                      "name": "Tab Orig",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BugNC",
+                          "name": "Tab Orig Label",
+                          "fill": "#171717",
+                          "content": "[ ] Original",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MMBm6",
+                      "name": "Tab Rev",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "J6Z8Mu",
+                          "name": "Tab Rev Label",
+                          "fill": "#171717",
+                          "content": "[ ] Revised",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Gmf2g",
+                  "name": "Rewrite Diff Scroll Region",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "t3a7G",
+                      "name": "Diff Removed",
+                      "fill": "#525252",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "[-] Removed: The meeting notes was ready at this point in time for review tomorrow.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hbZoi",
+                      "name": "Diff Added",
+                      "fill": "#111111",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "[+] Added: The meeting notes are ready for tomorrow's review.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "NfYw2",
+                      "name": "Scroll Note",
+                      "fill": "#525252",
+                      "content": "[Scrollable body on long rewrites; action footer stays pinned]",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fKYCD",
+                  "name": "Review Footer Actions",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L87u7G",
+                      "name": "Replace Btn Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fikTX",
+                          "name": "Replace Btn Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "kQQZe",
+                              "name": "Replace Btn Label",
+                              "fill": "#FFFFFF",
+                              "content": "Replace (Cmd+Ret)",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "uVPxc",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Copy Btn 3",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Copy (Cmd+C)"
+                        }
+                      }
+                    },
+                    {
+                      "id": "lYatf",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Retry Btn 3",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Try again"
+                        }
+                      }
+                    },
+                    {
+                      "id": "mN5uK",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Close Btn 3",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Close"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "LutIp",
+              "name": "F3 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "V3RESM",
+                  "name": "F3 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Open prototype assumptions (Section 3):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "FIrhh",
+                  "name": "F3 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #3.3: UTF-16 CFRange <-> UTF-8 mapping on Spanish diacritics (á, ñ, NFC/NFD) and emoji.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "f9WTm",
+                  "name": "F3 Assumptions Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #4.5: Polite NSAccessibility announcements when streaming finishes without interrupting typing.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O8mOiF",
+          "x": 40,
+          "y": 740,
+          "name": "04 Stale Selection and Copy Fallback States",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "blCK8",
+              "name": "04 Stale Selection and Copy Fallback States Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "04 Stale Selection and Copy Fallback States",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "l6rCrv",
+              "name": "04 Stale Selection and Copy Fallback States Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Mandatory safe-failure paths. Zero partial writes: when selection changes or host rejects AX mutation, Replace disables and Copy promotes to primary.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "Nv2uc",
+              "name": "Stale Selection Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fwWK6",
+                  "name": "Stale Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BbADB",
+                      "name": "Stale Title",
+                      "fill": "#171717",
+                      "content": "State A: Stale Selection Detected",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "p7SqW",
+                      "name": "Stale Badge",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1.5,
+                      "strokeDash": [
+                        4,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dgYxj",
+                          "name": "Stale Badge Label",
+                          "fill": "#171717",
+                          "content": "[!] STALE REVISION",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v4XKLY",
+                  "name": "Stale Banner",
+                  "width": "fill_container",
+                  "fill": "#EFEFEF",
+                  "cornerRadius": 6,
+                  "stroke": "#262626",
+                  "strokeWidth": 1,
+                  "strokeDash": [
+                    4,
+                    3
+                  ],
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xoGEO",
+                      "name": "Stale Copy",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Host text changed while generating. Direct Replace is disabled to protect your edits. Copy result or Re-run on updated text.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o5zC0F",
+                  "name": "Stale Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "IESGg",
+                      "name": "Replace Disabled",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 6,
+                      "stroke": "#A3A3A3",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        6,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tJZ1L",
+                          "name": "Replace Disabled Label",
+                          "fill": "#737373",
+                          "content": "Replace [DISABLED]",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qfFLs",
+                      "name": "Copy Stale Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Xuk6N",
+                          "name": "Copy Stale Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "h4CQF",
+                              "name": "Copy Stale Label",
+                              "fill": "#FFFFFF",
+                              "content": "Copy (Cmd+C) [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Gro28",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Rerun Stale",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Re-run"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kCTly",
+              "name": "Copy Fallback Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "XVKC4",
+                  "name": "Copy Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "d9ppE",
+                      "name": "Copy Title",
+                      "fill": "#171717",
+                      "content": "State B: Read-Only / AX Write Unsupported",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "roat1",
+                      "name": "Copy Badge",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#111111",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        2,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UE6FA",
+                          "name": "Copy Badge Label",
+                          "fill": "#171717",
+                          "content": "[!] COPY FALLBACK",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "NDulf",
+                  "name": "Copy Notice",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "This app or field does not allow safe AX text replacement. Your document was not modified. Copy is promoted to primary action.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "SSLaR",
+                  "name": "Copy Result Box",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "V9TdHh",
+                      "name": "Copy Result Text",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "\"The meeting notes are ready for tomorrow's review.\"",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B4kbnE",
+                  "name": "Copy Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EDs3y",
+                      "name": "Copy Primary Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "O62RV",
+                          "name": "Copy Primary Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MnDtR",
+                              "name": "Copy Primary Label",
+                              "fill": "#FFFFFF",
+                              "content": "Copy to Clipboard [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Bw7bu",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "Copy Close",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Close (Esc)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ABfmB",
+              "name": "F4 Assumptions",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YhJd4",
+                  "name": "F4 Assumptions Heading",
+                  "fill": "#262626",
+                  "content": "Open prototype assumptions (Section 3):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "dfJcP",
+                  "name": "F4 Assumptions Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #3.4: Pre-commit verification race window; abort cleanly with zero partial writes.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "jGwP5",
+                  "name": "F4 Assumptions Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #3.5: Explicit Copy action only (never silently clobber user clipboard on card open).",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "O3u2XP",
+                  "name": "F4 Assumptions Item 3",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #2.3: Hard abort if focused field transitions to AXSecureTextField or blocked app.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "I2FNh",
+          "x": 640,
+          "y": 740,
+          "name": "05 Reduced Motion and Accessibility Annotations",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "L9hWOi",
+              "name": "05 Reduced Motion and Accessibility Annotations Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "05 Reduced Motion and Accessibility Annotations",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "wgXtK",
+              "name": "05 Reduced Motion and Accessibility Annotations Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Explicit accessibility spec for macOS Reduce Motion, Increase Contrast, Differentiate Without Color, and VoiceOver announcements.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "f9PT0",
+              "name": "Reduced Motion Spec",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "strokeDash": [
+                5,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DgRCM",
+                  "name": "RM Top",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jTInp",
+                      "name": "RM Heading",
+                      "fill": "#171717",
+                      "content": "Reduced Motion ON",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MDr5g",
+                      "name": "RM Sys Flag",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#171717",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Q7zSXQ",
+                          "name": "RM Sys Flag Label",
+                          "fill": "#171717",
+                          "content": "accessibilityDisplayShouldReduceMotion",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LzkVf",
+                  "name": "RM Status Row",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 4,
+                  "stroke": "#404040",
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "e2AT8",
+                      "name": "RM Label",
+                      "fill": "#171717",
+                      "content": "[STATIC] Generating locally... (no shimmer or wave)",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "id": "S0WThs",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "RM Cancel",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Cancel (Esc)"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "T0TY2",
+                  "name": "RM Detail",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Card appears/dismisses instantly (no spring/slide).\n- Mode switches (Inline Diff / Original / Revised) swap without cross-slide animation.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XPnmn",
+              "name": "High Contrast and Color-Independent Spec",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#000000",
+              "strokeWidth": 2.5,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FsNAf",
+                  "name": "HC Head",
+                  "fill": "#000000",
+                  "content": "High Contrast + Differentiate Without Color",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "UcYpz",
+                  "name": "HC Diff Example",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Y7u5N",
+                      "name": "HC Rem",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "stroke": "#000000",
+                      "strokeWidth": 2,
+                      "strokeDash": [
+                        3,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qwzwW",
+                          "name": "HC Rem Label",
+                          "fill": "#000000",
+                          "content": "[-] Removed: strikethrough + dashed",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aoBIR",
+                      "name": "HC Add",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#000000",
+                      "strokeWidth": 2,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lG3qi",
+                          "name": "HC Add Label",
+                          "fill": "#000000",
+                          "content": "[+] Added: bold + underline + solid",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "S3paLP",
+                  "name": "HC Ratios",
+                  "fill": "#000000",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Contrast targets: >= 4.5:1 body text, >= 3:1 borders & focus rings. Focus ring never clipped by card cornerRadius.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GUoJh",
+              "name": "VoiceOver Announcements Log",
+              "width": "fill_container",
+              "fill": "#F5F5F5",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "X1wUa6",
+                  "name": "VO Head",
+                  "fill": "#171717",
+                  "content": "Polite NSAccessibility announcements (#4.5):",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Eti7q",
+                  "name": "VO Items",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "1. \"Grammar suggestion ready: replace was with were.\"\n2. \"Local rewrite complete. Press Tab to review actions.\"\n3. \"Selection changed; Replace disabled. Copy available.\"",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sJgSy",
+          "x": 1240,
+          "y": 740,
+          "name": "06 Spanish Label Expansion Check (EN vs ES)",
+          "clip": true,
+          "width": 560,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "stroke": "#404040",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "Hy0UM",
+              "name": "06 Spanish Label Expansion Check (EN vs ES) Title",
+              "fill": "#171717",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "06 Spanish Label Expansion Check (EN vs ES)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "Mn7GY",
+              "name": "06 Spanish Label Expansion Check (EN vs ES) Subtitle",
+              "fill": "#525252",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Validates Spanish (~30% longer) labels, diacritic-safe UTF-16/UTF-8 diffing, and multi-row action reflow without text clipping.",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "cFcEt",
+              "name": "Spanish Correction Card",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#171717",
+              "strokeWidth": 2,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "g6Two",
+                  "name": "ES Card Head",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "lFoE3",
+                      "name": "ES Cat Badge",
+                      "fill": "#E5E5E5",
+                      "cornerRadius": 4,
+                      "stroke": "#171717",
+                      "strokeWidth": 1,
+                      "strokeDash": [
+                        5,
+                        2
+                      ],
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UJOCf",
+                          "name": "ES Cat Badge Label",
+                          "fill": "#171717",
+                          "content": "[GRM | Discontinuo] Gramática",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NdwZF",
+                      "name": "ES Engine",
+                      "fill": "#F5F5F5",
+                      "cornerRadius": 4,
+                      "stroke": "#525252",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dOdXY",
+                          "name": "ES Engine Label",
+                          "fill": "#171717",
+                          "content": "Regla local (Instantánea)",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QHBue",
+                  "name": "ES Diff Box",
+                  "width": "fill_container",
+                  "fill": "#F5F5F5",
+                  "cornerRadius": 6,
+                  "stroke": "#737373",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "YIzlj",
+                      "name": "ES Context",
+                      "fill": "#171717",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Texto: \"Las notas de la reunión estuvo lista para revisar.\"",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YGo9x",
+                      "name": "ES Diff Chips",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "idMy6",
+                          "name": "ES Rem",
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 4,
+                          "stroke": "#525252",
+                          "strokeWidth": 1,
+                          "strokeDash": [
+                            3,
+                            2
+                          ],
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F9dweq",
+                              "name": "ES Rem Label",
+                              "fill": "#171717",
+                              "content": "[-] Eliminado: estuvo lista",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OWPB7",
+                          "name": "ES Add",
+                          "fill": "#E5E5E5",
+                          "cornerRadius": 4,
+                          "stroke": "#111111",
+                          "strokeWidth": 1.5,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VsQqU",
+                              "name": "ES Add Label",
+                              "fill": "#171717",
+                              "content": "[+] Añadido: estuvieron listas",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ybBTD",
+                  "name": "ES Rationale",
+                  "fill": "#262626",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Motivo: Concordancia de número con el sujeto plural «Las notas».",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "sITWf",
+                  "name": "ES Primary Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dUHnq",
+                      "name": "ES Apply Focus Ring",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "stroke": "#111111",
+                      "strokeWidth": 3,
+                      "padding": 3,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cYNFG",
+                          "name": "ES Apply Inner",
+                          "fill": "#262626",
+                          "cornerRadius": 5,
+                          "stroke": "#111111",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "z227x",
+                              "name": "ES Apply Label",
+                              "fill": "#FFFFFF",
+                              "content": "Aplicar (Intro) [FOCUS]",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "dQ8Pm",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Dismiss",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Descartar (Esc)"
+                        }
+                      }
+                    },
+                    {
+                      "id": "wLhjA",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Ignore",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Ignorar"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "L86vJK",
+                  "name": "ES Secondary Actions",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "C1eW6G",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Dict",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Añadir al diccionario"
+                        }
+                      }
+                    },
+                    {
+                      "id": "RXsxe",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Copy",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Copiar (Cmd+C)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YNuNx",
+              "name": "ES Rewrite Footer Check",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Z7kAs",
+                  "name": "ES RW Head",
+                  "fill": "#171717",
+                  "content": "Spanish Rewrite Preview footer (two-row safe wrap at 520 px):",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "J6n3r",
+                  "name": "ES RW Row",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "qU45o",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Replace",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Reemplazar (Cmd+Intro)"
+                        }
+                      }
+                    },
+                    {
+                      "id": "RUcdD",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Copy 2",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Copiar"
+                        }
+                      }
+                    },
+                    {
+                      "id": "j7i7L",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Retry",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Intentar de nuevo"
+                        }
+                      }
+                    },
+                    {
+                      "id": "I1RH2R",
+                      "type": "ref",
+                      "ref": "hOWel",
+                      "name": "ES Close",
+                      "descendants": {
+                        "NDy2y": {
+                          "content": "Cerrar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yc86p",
+              "name": "F6 Notes",
+              "width": "fill_container",
+              "fill": "#EFEFEF",
+              "cornerRadius": 6,
+              "stroke": "#525252",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                3
+              ],
+              "layout": "vertical",
+              "gap": 4,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "t0PrT7",
+                  "name": "F6 Notes Heading",
+                  "fill": "#262626",
+                  "content": "Spanish & Unicode validation notes:",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "xiRDY",
+                  "name": "F6 Notes Item 1",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- #3.3: Test NFC/NFD diacritics (reunión, ñ, á) so UTF-16 CFRange maps without off-by-one shift.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "JcT8F",
+                  "name": "F6 Notes Item 2",
+                  "fill": "#404040",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "- Secondary actions wrap cleanly onto a second row under Display Zoom / Dynamic Type scaling.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "871d3b4f-4a2d-4ba3-beb9-a078b3897916"
+}
