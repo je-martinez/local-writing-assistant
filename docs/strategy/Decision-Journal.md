@@ -17,6 +17,6 @@ Checkpoint 000 — 2026-12-10. Accepted entries reflect working agreements from 
 | SD11 | Windows/Linux expansion | PROPOSED | core portability now, UI later |
 | SD12 | Specific model ranking, commercial/license policy and brand | PROPOSED | #9 and benchmark evidence required |
 | SD13 | Orca as primary local agent execution environment (development tooling only) | ACCEPTED | #94; #95 pilot complete (#97, #102, [Orca integration](../../vault/12-DevOps/Orca-Integration.md)); standing full-access risk and explicit-instruction merge rule on #95; bots #105–#107 moved to M01 |
-| SD14 | Versioned editable pen.dev (.pen) files as design source of truth | VALIDATING | #94; #88 part 1 (#117, [Pencil setup](../../vault/11-Design-System/Pencil-Setup.md)); .pen publication and #88 part 2 blocked pending pen.dev fileToken answer; #89–#93 pending |
+| SD14 | Versioned editable pen.dev (.pen) files as design source of truth | VALIDATING | #94; #88 part 1 (#117, [Pencil setup](../../vault/11-Design-System/Pencil-Setup.md)); .pen publication cleared (#88, maintainer decision 2026-12-11; narrow gitleaks exception for the fileToken UUID); #88 part 2 (Codex modification, Pen reopen and merge checks) pending; #89–#93 pending |
 
 Repository is public. Public visibility is not itself an open-source license. Do not claim redistribution rights until reviewed. No implementation status inferred from this journal.

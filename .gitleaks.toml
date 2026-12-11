@@ -1,0 +1,15 @@
+# gitleaks 8.30.1 configuration. Syntax: https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#configuration
+# Maintainer decision: https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7623811942
+
+[extend]
+useDefault = true
+
+# pen.dev writes a UUID-format `fileToken` document identifier into every .pen file; pen.dev states it is not a credential.
+# AND: the path and the regex must both match. The default, OR, would allowlist every .pen file or every match anywhere.
+[[allowlists]]
+description = "pen.dev fileToken UUID in .pen files (#88)"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''\.pen$''']
+regexTarget = "match"
+regexes = ['''^fileToken": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"$''']

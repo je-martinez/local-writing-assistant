@@ -1,0 +1,91 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "hOWel",
+          "x": 0,
+          "y": 0,
+          "name": "Button",
+          "reusable": true,
+          "fill": "#2F5BD3",
+          "cornerRadius": 6,
+          "padding": [
+            10,
+            20
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "NDy2y",
+              "name": "Label",
+              "fill": "#FFFFFF",
+              "content": "Button",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "It4Nb",
+          "x": 0,
+          "y": 120,
+          "name": "Card",
+          "width": 320,
+          "fill": "#FFFFFF",
+          "cornerRadius": 12,
+          "stroke": "#D0D5DD",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "KFN7Y",
+              "name": "Card Title",
+              "fill": "#101828",
+              "content": "Placeholder title",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "s3pFX",
+              "name": "Card Body",
+              "fill": "#475467",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Placeholder body text for a synthetic sample.",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "id": "Z2v2lW",
+              "type": "ref",
+              "ref": "hOWel",
+              "name": "Card Button",
+              "descendants": {
+                "NDy2y": {
+                  "content": "Action"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "871d3b4f-4a2d-4ba3-beb9-a078b3897916"
+}
