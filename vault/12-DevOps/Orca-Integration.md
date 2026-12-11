@@ -13,11 +13,11 @@ The policy lives in the [Orca section of Agent-Strategy.md](../../docs/strategy/
 | --- | --- | --- |
 | Orca | 1.4.304 | Agents detected by `orca agent installed`: claude, codex, cursor, antigravity |
 | Claude Code | 2.1.341, then 2.1.345 | Changed during the session |
-| Codex CLI | 0.175.0, then 0.176.0 | Updated before the first Codex dispatch; `check_for_update_on_startup = false` in its user config |
+| Codex CLI | 0.175.0, then 0.176.0, then 0.177.0 | Updated to 0.176.0 before the first Codex dispatch. It changed to 0.177.0 by about 20:00 CST without any update run by a worker; the source was not recorded (#81). `check_for_update_on_startup = false` in its user config |
 | Cursor Agent | 2026.12.10-878bda3, then 2026.12.10-bbb5732 | Changed at about 16:34 CST although Orca launches it with `--disable-auto-update` |
 | Antigravity CLI (`agy`) | 1.5.28 | Unchanged |
 
-Three CLIs changed version during the pilot: Codex was updated before its first dispatch, and Claude Code and Cursor changed mid-session. Record versions at each dispatch.
+Three CLIs changed version during the pilot: Codex was updated before its first dispatch and changed again later, and Claude Code and Cursor changed mid-session. Record versions at each dispatch.
 
 ## Setup
 
@@ -64,7 +64,7 @@ Each author task had its own Orca worktree linked to its issue with `--issue` or
 - Cursor used one for #100.
 - The coordinator reviewed in temporary detached checkouts.
 
-The parallel-isolation evidence covers the #79 and #84 author checkouts: separate checkouts and no overlapping changed paths; see [Worktrees and handoffs](Worktrees-and-Handoffs.md#parallel-checkout-evidence). Observed branch prefixes: worker worktrees got `<github-user>/<name>` branches, and the coordinator's own branches used `docs/<name>`. There is no naming rule yet.
+The parallel-isolation evidence covers the #79 and #84 author checkouts: separate checkouts and no overlapping changed paths; see [Worktrees and handoffs](Worktrees-and-Handoffs.md#parallel-checkout-evidence). Observed branch prefixes: Orca-created worktrees got `<github-user>/<name>` branches, including this PR's. The coordinator's #96 and #97 used `docs/<name>` branches. There is no naming rule yet.
 
 ## Independent review
 
@@ -85,7 +85,7 @@ All agents share the maintainer's GitHub account, so reviews are comments, not a
 
 ## Cleanup
 
-- A clean, read-only probe worktree was removed with `orca worktree rm --delete-branch` and no `--force`.
+- A clean, read-only probe worktree was removed with `orca worktree rm --worktree <selector> --delete-branch` and no `--force`.
 - In the #84 synthetic cleanup test, `orca worktree rm` without `--force` also removed a checkout holding an unpushed commit, with no warning. The branch survived. Check before removing; see [Worktrees and handoffs](Worktrees-and-Handoffs.md#synthetic-cleanup-test).
 
 ## Session recovery
