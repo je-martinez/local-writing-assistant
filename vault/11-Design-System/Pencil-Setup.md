@@ -130,6 +130,32 @@ An agent with a wrong or stale URI could therefore edit an unrelated document wi
 - One run each: one wrong-URI probe, one byte-identical round trip, one disk-reload observation over about 30 seconds and one merge.
 - This pilot did not invoke pen.dev's AI generation (`Generate`) or the MCP's `browser` tool and did not verify their cost.
 
+## Part 2b: Codex Pencil validation
+
+Codex CLI 0.177.1 had Pencil MCP available in this Orca session. Its listing showed `pencil`, enabled, with `--app desktop --agent codexCLI` and Auth `Unsupported`. The config had previously used `--app cursor`, which could not reach Pen; the maintainer approved changing it to `--app desktop` on 2026-12-11.
+
+Every Pencil `execute` and `save` call was preceded by `get_app_state`, which listed the exact worktree URI `file:///Users/josemartinez/orca/workspaces/local-writing-assistant/ux01-codex-pencil/design/explorations/sample-synthetic.pen`. The read-only initial read showed Page 1, reusable Button (`hOWel`) with Label (`NDy2y`), Card (`It4Nb`) with Card Title (`KFN7Y`), Card Body (`s3pFX`) and Card Button instance (`Z2v2lW`).
+
+| Edit | Change | Commit | `git diff --numstat HEAD~1` | Blob |
+| --- | --- | --- | --- | --- |
+| E1 | Card Title changed to `Edited by Codex (E1)` | `c4d293c1db13878eccaa257f5bb3b96a0af58fc0` | `1 1 design/explorations/sample-synthetic.pen` | `8cc98ab620b8edd791ddcbe48e817e402da6e247` |
+| E2 | Added small text node `Added by Codex (E2)` | `3e06ccd f92f58b5b8d968df605322f07dc1d43a5` | `12 0 design/explorations/sample-synthetic.pen` | `74019f27678ad2a1d169dfd95064ab8787f8d441` |
+
+The inserted text initially reported fully clipped inside the card. It was moved below the card on Page 1 and the final MCP read reported the expected content. The final read after the maintainer reopened the merged file from disk again confirmed E1 and E2, along with the Button component, card body and Action instance label.
+
+Both new blobs passed `gitleaks dir --no-banner --redact .` before their commits, with `no leaks found`.
+
+The local branch contains C1, C2 and merge commit `f4aa627d2f9a4b4d3845c9372ceda239883591f6`. Its merge was trivial because both sides already contained the same C1 and C2 changes. The intended independent merge was separately verified by the coordinator using `git merge-tree --write-tree 40914b7 39c0526`, which exited 0 and returned tree `de1b8e1baaf741d8d5cf8d19569d68d551b18aa3`. The merged file blob was `74019f27678ad2a1d169dfd95064ab8787f8d441`, equal to C2's blob, with no conflicting paths.
+
+The maintainer reopened the worktree file from disk in Pen and reported: “Abrió sin errores y se ven E1 y E2” (“It opened without errors, and E1 and E2 are visible”). The screenshot showed the Button component, Card titled “Edited by Codex (E1)” with its placeholder body and Action button, and “Added by Codex (E2)” below the card.
+
+## Updated limitations and next actions
+
+- The independent merge was clean, but Git-level equality of the resulting blob to C2 does not broaden this evidence beyond the tested edits.
+- The maintainer's reopen and screenshot check was one GUI observation on 2026-12-11.
+- The Codex MCP edit and reopen criteria are evidenced. SD14 remains VALIDATING pending maintainer decision and other design issues #89–#93.
+- #95: record Pencil MCP results for agents launched through Orca, Cursor included.
+
 ## Next actions
 
 - Part 2 of #88: Codex modifies the committed sample through its own Pencil MCP, after Claude Code hands off on the issue, and pushes the result.
