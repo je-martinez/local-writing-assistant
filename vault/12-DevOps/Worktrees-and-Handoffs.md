@@ -118,6 +118,20 @@ The throwaway checkout was clean and held one unmerged synthetic commit (`193578
 
 Before removing a real checkout, confirm its exact path and branch, check `git status --short`, and inspect `git log --oneline <base-ref>..<branch>` and the PR state. Keep the branch and checkout if ownership or preservation of work is unclear. Remove only a clean, handed-off checkout with `orca worktree rm --worktree branch:<branch>`. Use the normal merge and branch-retirement process for the branch. A successful checkout removal does not prove the branch is merged or pushed.
 
+## Post-merge cleanup
+
+Run this as the last part of every merge:
+
+1. Release every retained worker on the PR's worktree, both author and reviewer, with `orca orchestration worker-release --dispatch <dispatch_id>`. `orca orchestration worker-list --run <run_id>` shows them as `terminalState=retained`.
+2. Check the checkout. `git -C <path> status --porcelain` must be empty, and `git -C <path> rev-parse HEAD` must equal the merged PR's head (`gh pr view <n> --json headRefOid`). Squash merges leave the branch commits outside `main`, so `git log origin/main..<branch>` is not empty even when everything was merged: compare with the PR head instead.
+3. Remove it with `orca worktree rm --worktree path:<path> --delete-branch`.
+4. If the local branch remains, delete it with `git branch -D <branch>`, but only when its tip equals the merged PR head.
+5. GitHub deletes the remote head branch on merge, because `delete_branch_on_merge` is on for this repository.
+
+Keep the worktree, and say why on the issue, when its PR is still open, when it holds deliberately unpushed work, or when a reviewer still uses it.
+
+Evidence (2026-12-10, M00): the maintainer pointed out stale workspaces, and the coordinator applied these steps to 13 worktrees. Eleven belonged to merged PRs #96–#104, #114 and #116, and two were finished review worktrees. Every checkout was clean, and every merged-PR checkout's HEAD matched its PR head. `orca worktree rm --delete-branch` removed all 13 checkouts. It also deleted the local branch for 9 of them; the other 4 branches stayed, for a reason not investigated. Step 4 deleted those 4, plus one branch left by an earlier removal without `--delete-branch`. Two worktrees were kept: #88's, which holds the local-only `.pen` sample, and the active Codex review worktree.
+
 ## Plain Git fallback
 
 With supervised sessions, relay the spec and results manually and keep the claim and handoff in GitHub. Fetch `origin`, give each issue its own path and branch, and apply the same checkout checks before starting and removing it.
