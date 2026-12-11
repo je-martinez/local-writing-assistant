@@ -15,10 +15,12 @@ The split follows [Design strategy](../docs/strategy/Design-Strategy.md#source-o
 
 ```text
 design/
-└── README.md
+├── README.md
+└── explorations/
+    └── sample-synthetic.pen
 ```
 
-No `.pen` file is in published history. None may be committed or pushed until the maintainer clears them (see [Privacy and cost](#privacy-and-cost)). The synthetic sample for #88 exists only locally, as an untracked copy at `explorations/sample-synthetic.pen` in the author's worktree and as a local-only commit. It is not in this repository's pull requests or published history. The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
+`.pen` files may be committed. The maintainer cleared them for publication after pen.dev's answer on `fileToken` (see [Privacy and cost](#privacy-and-cost)). [`explorations/sample-synthetic.pen`](explorations/sample-synthetic.pen) is the synthetic #88 sample: one page, one reusable `Button` component and a card that uses it. Its evidence is in [Pencil setup](../vault/11-Design-System/Pencil-Setup.md#sample-document). The other folders in the [proposed layout](../docs/strategy/Design-Strategy.md#repository-layout) (`branding/`, `system/`, `desktop/`, `overlays/`, `previews/`) are created when the first file needs them.
 
 ## Setup
 
@@ -46,12 +48,14 @@ Per-agent results and limits are in [Pencil setup](../vault/11-Design-System/Pen
 ## Ownership and conflicts
 
 - Each `.pen` file has one owner at a time, named in the claim comment on its issue ([Agent workflow, conflict handling](../vault/06-Conventions/Agent-Workflow.md#5-conflict-handling)).
-- Handoffs are sequential. Until the maintainer clears `.pen` files for publication after pen.dev's `fileToken` answer, a handoff passes only status and ownership on the issue, and the file stays local. After clearance, the owner saves, commits and pushes, then hands off on the issue, and the next owner starts from that commit.
+- Handoffs are sequential. The owner saves, commits and pushes, then hands off on the issue, and the next owner starts from that commit.
 - Never edit the same `.pen` file in two worktrees, branches or agents at once. In the [merge test](../vault/11-Design-System/Pencil-Setup.md#merge-test), Git treated the sample as LF text and merged two branches' edits to different lines without a conflict. The line counts were consistent with both edits being present, but they cannot show that the merged design is intact.
 - If two branches did change the same file, keep one side and redo the other side's change through the MCP. After any merge or rebase that touches a `.pen` file, even a clean one, open the file in Pen and check the affected frames before committing.
 
 ## Privacy and cost
 
 - Synthetic content only: neutral placeholder text and shapes. No captured writing, prompts, personal data, credentials or unlicensed assets.
-- Do not commit or push `.pen` files until the maintainer clears them. Pen 2.0.2 writes a `fileToken` field that gitleaks flags as `generic-api-key`, and pen.dev's docs do not describe it. The maintainer will ask pen.dev what it is ([decision on #88](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655)). After clearance, run `gitleaks dir --no-banner --redact .` before each commit.
+- `.pen` files are cleared for publication ([maintainer decision on #88](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7623811942), 2026-12-11). pen.dev embeds a `fileToken` UUID in every `.pen` file. pen.dev says it identifies the document and is not a credential. gitleaks' default `generic-api-key` rule flags it.
+- [`.gitleaks.toml`](../.gitleaks.toml) keeps all default rules and adds one exception. It applies only to rule `generic-api-key`, only in files ending in `.pen`, and only when the match is exactly `fileToken": "<8-4-4-4-12 hex UUID>"`. `condition = "AND"` requires both the path and the match. Every other finding, in `.pen` files or anywhere else, still fails; the tests are in [Pencil setup](../vault/11-Design-System/Pencil-Setup.md#secret-scan-exception). Do not widen it without a maintainer decision.
+- Run `gitleaks dir --no-banner --redact .` before each commit. It reads `.gitleaks.toml` from the repository root.
 - No paid API usage without maintainer approval. This pilot did not invoke pen.dev's AI generation (`Generate`) or the MCP's `browser` tool and did not verify their cost. Do not use them without approval.

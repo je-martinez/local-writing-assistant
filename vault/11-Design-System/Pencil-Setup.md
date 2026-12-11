@@ -1,9 +1,9 @@
 # Pencil setup
 
-- Date: 2026-12-10
-- Issue: [#88](https://github.com/je-martinez/local-writing-assistant/issues/88), part 1 (Claude Code); started from `origin/main` @ `5a3c374`
+- Date: 2026-12-10; updated 2026-12-11 for part 2a
+- Issue: [#88](https://github.com/je-martinez/local-writing-assistant/issues/88), part 1 (Claude Code), started from `origin/main` @ `5a3c374`; part 2a, publication clearance (Claude Code), started from `origin/main` @ `4e3b989`
 - Environment: macOS arm64, Pen 2.0.2 (`CFBundleShortVersionString` in `<Pen.app>/Contents/Info.plist`), Claude Code 2.1.345, Codex CLI 0.176.0, Antigravity (agy 1.5.28), Orca 1.4.304, Git 2.54.0 (Apple Git-157), gitleaks 8.30.1
-- Status: part 1 evidence. By [maintainer decision](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655), no `.pen` file is committed until pen.dev explains the `fileToken` field ([secret-scan finding](#secret-scan-finding)), and SD14 stays VALIDATING. Part 2 waits for that answer.
+- Status: part 1 evidence and part 2a clearance. By [maintainer decision](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7623811942) on 2026-12-11, `.pen` files are cleared for publication with one narrow gitleaks exception ([Secret-scan exception](#secret-scan-exception)). The sample is committed. SD14 stays VALIDATING: Codex modifying the sample and the Pen GUI checks are still to do.
 
 Setup steps and rules for agents are in [design/README.md](../../design/README.md). This note records what was tested and what was not.
 
@@ -20,7 +20,7 @@ All three listed entries run the server bundled with Pen, `<Pen.app>/Contents/Re
 
 ## Sample document
 
-The maintainer created a blank document in Pen 2.0.2 and saved it, the coordinator moved the file to `design/explorations/sample-synthetic.pen` in this worktree, and the maintainer reopened the blank document in Pen from that path. That reopen covered only the blank document; reopening the edited sample is pending (below). Everything after that went through the Pencil MCP from Claude Code. The exact-URI check was adopted after the [wrong-URI probe](#risk-an-unknown-uri-targets-the-focused-document). For every later `execute` and `save` call on the sample, `get_app_state` listed its exact URI first.
+The maintainer created a blank document in Pen 2.0.2 and saved it, the coordinator moved the file to `design/explorations/sample-synthetic.pen` in the part 1 worktree, and the maintainer reopened the blank document in Pen from that path. That reopen covered only the blank document; reopening the edited sample is pending (below). Everything after that went through the Pencil MCP from Claude Code. The exact-URI check was adopted after the [wrong-URI probe](#risk-an-unknown-uri-targets-the-focused-document). For every later `execute` and `save` call on the sample, `get_app_state` listed its exact URI first.
 
 One `execute` call built the sample on `Page 1`:
 
@@ -30,7 +30,7 @@ One `execute` call built the sample on `Page 1`:
 | `Card` | `It4Nb` | Frame with `Card Title` ("Placeholder title"), `Card Body` (one placeholder sentence) and `Card Button` |
 | `Card Button` | `Z2v2lW` | Instance (`type: "ref"`, `ref: "hOWel"`) that overrides the label to "Action" |
 
-After `save`, a new `execute` call read the document back. It listed `hOWel` as the only component and `Z2v2lW` as an instance of it with the override `{"NDy2y":{"content":"Action"}}`. With instances resolved, the card held its title, body and the instance label "Action". The saved file is 2288 bytes, blob `5b7ad27`. It exists only locally, as local-only commit `d247870` and as an untracked copy in the author's worktree. It is absent from PR #117 and from published history.
+After `save`, a new `execute` call read the document back. It listed `hOWel` as the only component and `Z2v2lW` as an instance of it with the override `{"NDy2y":{"content":"Action"}}`. With instances resolved, the card held its title, body and the instance label "Action". The saved file is 2288 bytes, blob `5b7ad27`. In part 1 it existed only locally, as commit `d247870` on the local-only branch `local/ux01-sample-unpushed`, and was absent from PR #117. Part 2a committed it as [design/explorations/sample-synthetic.pen](../../design/explorations/sample-synthetic.pen). The file was restored with `git checkout local/ux01-sample-unpushed -- design/explorations/sample-synthetic.pen`. Then `git rev-parse local/ux01-sample-unpushed:design/explorations/sample-synthetic.pen` and `git hash-object design/explorations/sample-synthetic.pen` both returned `5b7ad2796fb067bb714baca711f057f9536b985f`. The committed file is byte-identical to the part 1 commit, so the evidence in this note applies to it.
 
 Reopening the edited sample from disk was not done and moved to part 2. The MCP cannot open or close a document, so this check needs Pen's window, and the read-back above came from Pen's open document. A test of whether Pen reloads a file changed on disk is under [Git behavior](#git-behavior).
 
@@ -67,11 +67,51 @@ The scratch worktree was removed and both branches were deleted with `git branch
 
 ## Secret-scan finding
 
-`gitleaks dir --no-banner --redact .` reports one finding, rule `generic-api-key`, in `design/explorations/sample-synthetic.pen` at line 90. The redacted finding shows a `"fileToken"` field. pen.dev's [.pen files page](https://docs.pen.dev/core-concepts/pen-files) and its [.pen format page](https://docs.pencil.dev/for-developers/the-pen-format) do not mention a `fileToken` field or encryption, so whether the value is a credential is unknown. The repository is public.
+In part 1, `gitleaks dir --no-banner --redact .` reported one finding, rule `generic-api-key`, in `design/explorations/sample-synthetic.pen` at line 90. The redacted finding showed a `"fileToken"` field. pen.dev's [.pen files page](https://docs.pen.dev/core-concepts/pen-files) and its [.pen format page](https://docs.pencil.dev/for-developers/the-pen-format) do not mention a `fileToken` field or encryption. The repository is public.
 
-Maintainer decision ([#88 comment](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655), 2026-12-10): the sample stays out of the repository, and the maintainer will ask pen.dev what `fileToken` is. No `.pen` file is in published history, none may be committed or pushed until the maintainer clears them, and SD14 (versioned `.pen` files as design source of truth, [Decision journal](../../docs/strategy/Decision-Journal.md)) stays VALIDATING. The sample exists only locally: commit `d247870` on the local-only branch `local/ux01-sample-unpushed`, and an untracked copy in the author's Orca worktree. It is absent from PR #117 and from published history.
+Maintainer decision ([#88 comment](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7608466655), 2026-12-10): the sample stayed out of the repository while the maintainer asked pen.dev what `fileToken` is.
 
-Clearance to publish `.pen` files and validation of SD14 are separate steps. Clearance follows pen.dev's answer and the maintainer's decision. SD14 also depends on the remaining checks: Codex modifying the sample, reopening it from disk, and opening a merge result in Pen.
+The following three items come from the [#88 comment of 2026-12-11](https://github.com/je-martinez/local-writing-assistant/issues/88#issuecomment-7623811942).
+
+**pen.dev's answer.** This is pen.dev's official answer, relayed by the maintainer on 2026-12-11. `fileToken` is a unique identifier (a UUID) that pen.dev embeds automatically in every `.pen` file. It identifies the document or canvas within the pen.dev ecosystem, for example when the file is synced or referenced through its CLI or MCP server. It is an identifier, not a credential.
+
+**Coordinator corroboration.** This check was read-only: the `.pen` was not opened, read or grepped. gitleaks' finding at line 90 covers 50 characters, `fileToken": "…"`. That leaves a value of 36 characters, the length of a UUID; the value was not printed. A privacy scan of commit `d247870` with temporary gitleaks rules (email, home-folder path, local username, hostname) found 0 findings. A synthetic positive control triggered the email, path and hostname rules.
+
+**Maintainer decision (2026-12-11).** `.pen` files are cleared for publication in this public repository, with a narrowly scoped gitleaks exception. It covers only rule `generic-api-key`, only a UUID-format `fileToken` value, and only `*.pen` files. Every other finding, in `.pen` files or anywhere else, must still fail.
+
+Clearance and validation of SD14 (versioned `.pen` files as design source of truth, [Decision journal](../../docs/strategy/Decision-Journal.md)) are separate steps. SD14 stays VALIDATING until the remaining checks are done: Codex modifying the sample, reopening it from disk, and opening a merge result in Pen.
+
+## Secret-scan exception
+
+Part 2a added [.gitleaks.toml](../../.gitleaks.toml) at the repository root. `gitleaks dir .` loads `.gitleaks.toml` from the scan target when neither `--config` nor a `GITLEAKS_CONFIG` variable is set ([load order](https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#load-configuration)).
+
+| Setting | Value | Effect |
+| --- | --- | --- |
+| `[extend] useDefault` | `true` | Keeps every default rule |
+| `targetRules` | `["generic-api-key"]` | Applies to no other rule |
+| `paths` | `\.pen$` | Only paths ending in `.pen` |
+| `regexTarget` | `"match"` | Tests the regex against the rule's whole match, not only the secret group |
+| `regexes` | `^fileToken": "` + 8-4-4-4-12 hex digits (either case) + `"$` | Only a UUID value of that exact key. The anchors require the whole match to be that string |
+| `condition` | `"AND"` | Both the path and the regex must match. The default, OR, would allowlist every `.pen` file or every UUID `fileToken` match in any file |
+
+Syntax source: the gitleaks [v8.30.1 README](https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#configuration) documents `[extend] useDefault`, `condition = "AND"`, `regexTarget = "match"` and `[[allowlists]]` with `targetRules`. The v8.30.1 [config parser](https://github.com/gitleaks/gitleaks/blob/v8.30.1/config/config.go#L71-L84) shows that an `[[allowlists]]` entry with `targetRules` accepts the same fields as a rule allowlist, `condition` and `regexTarget` included.
+
+### Tests
+
+A scratch script outside the repository generated the fixtures at test time. It made UUIDs with macOS `uuidgen` and non-UUID values from 40 random alphanumeric characters from `/dev/urandom`. Each fixture was scanned alone with `gitleaks dir --no-banner --redact --config <repo>/.gitleaks.toml <file>`, and again without `--config`, which uses the defaults. No fixture was committed, and no value was printed: every `Secret` field in the JSON reports reads `REDACTED`.
+
+| Case | Target | With `.gitleaks.toml` | Defaults only |
+| --- | --- | --- | --- |
+| (a) | Repository, `gitleaks dir --no-banner --redact .` | exit 0, "no leaks found" | exit 1, `generic-api-key` at the sample, line 90 (config with only `[extend] useDefault = true`) |
+| (a) | The sample alone | exit 0, no leaks | exit 1, `generic-api-key`, line 90 |
+| Control | `.pen`, lowercase UUID `fileToken` | exit 0, no leaks | exit 1, `generic-api-key`, line 3 |
+| Control | `.pen`, uppercase UUID `fileToken` | exit 0, no leaks | exit 1, `generic-api-key`, line 3 |
+| (b) | `.pen`, 40-character non-UUID `fileToken` | exit 1, `generic-api-key`, line 3 | exit 1, `generic-api-key`, line 3 |
+| (c) | `.pen`, UUID `fileToken` (line 3) and 40-character `apiKey` (line 4) | exit 1, `generic-api-key`, line 4 only | exit 1, `generic-api-key`, lines 3 and 4 |
+| (d) | `.json`, UUID `fileToken` | exit 1, `generic-api-key`, line 3 | exit 1, `generic-api-key`, line 3 |
+| (d) | `.txt`, UUID `fileToken` | exit 1, `generic-api-key`, line 2 | exit 1, `generic-api-key`, line 2 |
+
+The exception suppressed only UUID `fileToken` matches in `.pen` files. A non-UUID `fileToken` and another key-like field in a `.pen` file still failed. The defaults flag a UUID `fileToken` in `.json` and `.txt` files, and the exception left those findings in place, which shows the AND condition at work.
 
 ## Risk: an unknown URI targets the focused document
 
@@ -82,17 +122,17 @@ An agent with a wrong or stale URI could therefore edit an unrelated document wi
 ## Limitations
 
 - Not done, moved to part 2: reopening the edited sample from disk and opening a Git merge result in Pen. Both need Pen's window, which the MCP cannot drive.
-- The sample exists only locally and is not in PR #117, so reviewers cannot open it. Its evidence comes from MCP output and Git metadata recorded here.
-- Links: this note and the README link tracking issues and documentation. The editable design file and its link wait for clearance to publish.
+- The [committed sample](../../design/explorations/sample-synthetic.pen) is byte-identical to `d247870`, but nobody has reopened it from disk in Pen. Its evidence comes from MCP output and Git metadata recorded here.
 - Only Claude Code made Pencil MCP calls. Codex and Antigravity were checked through their configuration listings only.
 - One sample, one page and two edits to different lines were tested. Edits to the same line, structural changes such as adding or deleting nodes, and `.pen` files with images or other assets were not.
-- Whether `fileToken` is secret is unknown, and so is how the file is encoded: the content was never inspected.
+- That `fileToken` is an identifier rests on pen.dev's statement and the coordinator's length check. The value and the file's encoding were never inspected.
+- The exception was tested with gitleaks 8.30.1 only, one run per fixture. It accepts upper-, lower- and mixed-case hex digits. If a later gitleaks version changes what `generic-api-key` matches, for example by dropping the closing quote, the anchored regex stops matching. `.pen` files would then fail the scan, which is the safe direction.
 - One run each: one wrong-URI probe, one byte-identical round trip, one disk-reload observation over about 30 seconds and one merge.
 - This pilot did not invoke pen.dev's AI generation (`Generate`) or the MCP's `browser` tool and did not verify their cost.
 
 ## Next actions
 
-- Maintainer: ask pen.dev what `fileToken` is, then decide whether to clear `.pen` files for publication. Clearance alone does not validate SD14.
-- Part 2 of #88, after that answer: Codex modifies the sample through its own Pencil MCP after Claude Code hands off on the issue. Before clearance, that handoff passes only status and ownership, and the file stays local. The Pen GUI checks (reopen the edited sample from disk, open a Git merge result) happen then.
-- After clearance: commit the sample, link the editable file from this note, the README and #88, and update the SD14 evidence.
+- Part 2 of #88: Codex modifies the committed sample through its own Pencil MCP, after Claude Code hands off on the issue, and pushes the result.
+- Maintainer, in Pen's window: reopen the edited sample from disk, and open a Git merge result and check the affected frames.
+- SD14 stays VALIDATING until those checks pass.
 - #95: record Pencil MCP results for agents launched through Orca, Cursor included.
