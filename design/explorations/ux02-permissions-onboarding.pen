@@ -1524,7 +1524,7 @@
                       "name": "Rev Relaunch",
                       "descendants": {
                         "NDy2y": {
-                          "content": "Relaunch App (#2.4)"
+                          "content": "Relaunch App"
                         }
                       }
                     },
@@ -1590,7 +1590,7 @@
                   "fill": "#404040",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "- #2.4: Detect mid-session trust revocation cleanly via AXIsProcessTrustedWithOptions polling.",
+                  "content": "- #2.4: Detect mid-session trust revocation via AXIsProcessTrustedWithOptions polling; show Relaunch App if macOS requires restart after re-sign.",
                   "lineHeight": 1.35,
                   "fontFamily": "Inter",
                   "fontSize": 11,
