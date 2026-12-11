@@ -1,0 +1,16 @@
+{"id":"es-01","text":"La lámpara azul está junto a la ventana."}
+{"id":"es-02","text":"Guardamos tres naranjas, dos manzanas y una pera."}
+{"id":"es-03","text":"Lucía preguntó si el tren paraba en Sevilla."}
+{"id":"es-04","text":"Guarda el archivo antes de cerrar el editor."}
+{"id":"es-05","text":"Ninguna de las dos llaves abre esta puerta."}
+{"id":"es-06","text":"Vi un colibrí mientras esperaba el autobús."}
+{"id":"es-07","text":"¿A qué hora abre la cafetería los sábados?"}
+{"id":"es-08","text":"Cuando suene el temporizador, saca el pan del horno."}
+{"id":"es-09","text":"Mañana iremos a la bibloteca del barrio.","category":"spelling","target":"bibloteca","replacement":"biblioteca"}
+{"id":"es-10","text":"El árbol crece detrás de la esculela.","category":"spelling","target":"esculela","replacement":"escuela"}
+{"id":"es-11","text":"Estas mesas es de madera.","category":"agreement","target":"es de","replacement":"son de"}
+{"id":"es-12","text":"La ventana está limpio.","category":"agreement","target":"limpio","replacement":"limpia"}
+{"id":"es-13","text":"¿Trajiste el mapa??","category":"punctuation","target":"??","replacement":"?"}
+{"id":"es-14","text":"Compramos manzanas , peras y ciruelas.","category":"punctuation","target":" ,","replacement":","}
+{"id":"es-15","text":"Tiene que a ver una solución.","category":"confusion","target":"a ver","replacement":"haber"}
+{"id":"es-16","text":"Vamos haber una película esta noche.","category":"confusion","target":"haber","replacement":"a ver"}

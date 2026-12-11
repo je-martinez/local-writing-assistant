@@ -1,0 +1,687 @@
+{
+  "environment": {
+    "macos": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.13.5",
+    "java": [
+      "java version \"21.0.6\" 2025-01-21 LTS",
+      "Java(TM) SE Runtime Environment Oracle GraalVM 21.0.6+8.1 (build 21.0.6+8-LTS-jvmci-23.1-b55)",
+      "Java HotSpot(TM) 64-Bit Server VM Oracle GraalVM 21.0.6+8.1 (build 21.0.6+8-LTS-jvmci-23.1-b55, mixed mode, sharing)"
+    ]
+  },
+  "harper": {
+    "version": "harper-cli 3.4.0",
+    "language_coverage": [
+      "en-AU",
+      "en-CA",
+      "en-GB",
+      "en-NZ",
+      "en-US"
+    ],
+    "installed_bytes": 61928368,
+    "en-US": {
+      "cold_first_check_ms": 326.143,
+      "warm": {
+        "sentence": {
+          "median_ms": 10.851,
+          "samples_ms": [
+            11.712,
+            10.801,
+            10.847,
+            10.857,
+            10.851
+          ]
+        },
+        "document": {
+          "median_ms": 38.643,
+          "samples_ms": [
+            38.643,
+            38.855,
+            38.651,
+            38.57,
+            38.475
+          ]
+        }
+      },
+      "peak_rss_bytes": 204111872,
+      "quality": {
+        "correct": {
+          "correct": 8,
+          "flagged_correct": 0,
+          "alerts_on_correct": 0
+        },
+        "seeded": {
+          "seeded": 8,
+          "overlap": 4,
+          "repair": 4
+        },
+        "categories": {
+          "spelling": {
+            "seeded": 2,
+            "overlap": 2,
+            "repair": 2
+          },
+          "agreement": {
+            "seeded": 2,
+            "overlap": 0,
+            "repair": 0
+          },
+          "punctuation": {
+            "seeded": 2,
+            "overlap": 1,
+            "repair": 1
+          },
+          "confusion": {
+            "seeded": 2,
+            "overlap": 1,
+            "repair": 1
+          }
+        },
+        "cases": {
+          "en-01": {
+            "rules": []
+          },
+          "en-02": {
+            "rules": []
+          },
+          "en-03": {
+            "rules": []
+          },
+          "en-04": {
+            "rules": []
+          },
+          "en-05": {
+            "rules": []
+          },
+          "en-06": {
+            "rules": []
+          },
+          "en-07": {
+            "rules": []
+          },
+          "en-08": {
+            "rules": []
+          },
+          "en-09": {
+            "rules": [
+              "SpellCheck"
+            ],
+            "category": "spelling",
+            "overlap": true,
+            "repair": true
+          },
+          "en-10": {
+            "rules": [
+              "SpellCheck"
+            ],
+            "category": "spelling",
+            "overlap": true,
+            "repair": true
+          },
+          "en-11": {
+            "rules": [],
+            "category": "agreement",
+            "overlap": false,
+            "repair": false
+          },
+          "en-12": {
+            "rules": [],
+            "category": "agreement",
+            "overlap": false,
+            "repair": false
+          },
+          "en-13": {
+            "rules": [],
+            "category": "punctuation",
+            "overlap": false,
+            "repair": false
+          },
+          "en-14": {
+            "rules": [
+              "CommaFixes"
+            ],
+            "category": "punctuation",
+            "overlap": true,
+            "repair": true
+          },
+          "en-15": {
+            "rules": [],
+            "category": "confusion",
+            "overlap": false,
+            "repair": false
+          },
+          "en-16": {
+            "rules": [
+              "ModalOf"
+            ],
+            "category": "confusion",
+            "overlap": true,
+            "repair": true
+          }
+        }
+      }
+    }
+  },
+  "languagetool": {
+    "version": "6.6",
+    "build_date": "2025-03-27 20:50:25 +0100",
+    "language_coverage": [
+      "ar",
+      "ast-ES",
+      "be-BY",
+      "br-FR",
+      "ca-ES",
+      "ca-ES-balear",
+      "ca-ES-valencia",
+      "crh-UA",
+      "da-DK",
+      "de",
+      "de-AT",
+      "de-CH",
+      "de-DE",
+      "de-DE-x-simple-language",
+      "de-DE-x-simple-language-DE",
+      "de-LU",
+      "el-GR",
+      "en",
+      "en-AU",
+      "en-CA",
+      "en-GB",
+      "en-NZ",
+      "en-US",
+      "en-ZA",
+      "eo",
+      "es",
+      "es-AR",
+      "es-ES",
+      "fa",
+      "fa-IR",
+      "fr",
+      "fr-BE",
+      "fr-CA",
+      "fr-CH",
+      "fr-FR",
+      "ga-IE",
+      "gl-ES",
+      "it",
+      "it-IT",
+      "ja-JP",
+      "km-KH",
+      "nl",
+      "nl-BE",
+      "nl-NL",
+      "pl-PL",
+      "pt",
+      "pt-AO",
+      "pt-BR",
+      "pt-MZ",
+      "pt-PT",
+      "ro-RO",
+      "ru-RU",
+      "sk-SK",
+      "sl-SI",
+      "sv",
+      "sv-SE",
+      "ta-IN",
+      "tl-PH",
+      "uk-UA",
+      "zh-CN"
+    ],
+    "installed_bytes": 405072177,
+    "archive_bytes": 251998221,
+    "en-US": {
+      "cold_first_check_ms": 3011.157,
+      "peak_rss_bytes": 839761920,
+      "warm": {
+        "sentence": {
+          "median_ms": 10.877,
+          "samples_ms": [
+            14.294,
+            14.381,
+            14.231,
+            12.945,
+            11.255,
+            11.008,
+            10.117,
+            12.997,
+            13.102,
+            20.791,
+            10.783,
+            13.151,
+            11.333,
+            11.445,
+            11.542,
+            12.327,
+            11.802,
+            13.84,
+            11.474,
+            11.018,
+            12.483,
+            12.397,
+            13.934,
+            12.81,
+            12.106,
+            19.963,
+            13.238,
+            11.681,
+            11.735,
+            10.397,
+            10.217,
+            11.206,
+            11.653,
+            10.612,
+            10.684,
+            9.871,
+            9.591,
+            10.169,
+            10.996,
+            9.552,
+            10.305,
+            12.865,
+            12.021,
+            9.898,
+            8.407,
+            9.798,
+            9.192,
+            9.981,
+            9.994,
+            12.138,
+            10.075,
+            12.86,
+            9.698,
+            17.226,
+            10.94,
+            9.357,
+            10.643,
+            12.25,
+            10.078,
+            18.039,
+            10.102,
+            9.779,
+            9.039,
+            8.523,
+            9.79,
+            11.219,
+            9.817,
+            11.115,
+            9.51,
+            8.861,
+            8.652,
+            9.569,
+            10.242,
+            10.815,
+            8.248,
+            10.312,
+            8.598,
+            9.59,
+            8.684,
+            9.313
+          ]
+        },
+        "document": {
+          "median_ms": 47.513,
+          "samples_ms": [
+            80.908,
+            70.458,
+            51.363,
+            49.132,
+            64.444,
+            45.895,
+            39.246,
+            40.587,
+            36.076,
+            37.422
+          ]
+        }
+      },
+      "quality": {
+        "correct": {
+          "correct": 8,
+          "flagged_correct": 0,
+          "alerts_on_correct": 0
+        },
+        "seeded": {
+          "seeded": 8,
+          "overlap": 6,
+          "repair": 6
+        },
+        "categories": {
+          "spelling": {
+            "seeded": 2,
+            "overlap": 2,
+            "repair": 2
+          },
+          "agreement": {
+            "seeded": 2,
+            "overlap": 2,
+            "repair": 2
+          },
+          "punctuation": {
+            "seeded": 2,
+            "overlap": 1,
+            "repair": 1
+          },
+          "confusion": {
+            "seeded": 2,
+            "overlap": 1,
+            "repair": 1
+          }
+        },
+        "cases": {
+          "en-01": {
+            "rules": []
+          },
+          "en-02": {
+            "rules": []
+          },
+          "en-03": {
+            "rules": []
+          },
+          "en-04": {
+            "rules": []
+          },
+          "en-05": {
+            "rules": []
+          },
+          "en-06": {
+            "rules": []
+          },
+          "en-07": {
+            "rules": []
+          },
+          "en-08": {
+            "rules": []
+          },
+          "en-09": {
+            "rules": [
+              "CALENDER"
+            ],
+            "category": "spelling",
+            "overlap": true,
+            "repair": true
+          },
+          "en-10": {
+            "rules": [
+              "MORFOLOGIK_RULE_EN_US"
+            ],
+            "category": "spelling",
+            "overlap": true,
+            "repair": true
+          },
+          "en-11": {
+            "rules": [
+              "AGREEMENT_SENT_START"
+            ],
+            "category": "agreement",
+            "overlap": true,
+            "repair": true
+          },
+          "en-12": {
+            "rules": [
+              "AGREEMENT_SENT_START"
+            ],
+            "category": "agreement",
+            "overlap": true,
+            "repair": true
+          },
+          "en-13": {
+            "rules": [],
+            "category": "punctuation",
+            "overlap": false,
+            "repair": false
+          },
+          "en-14": {
+            "rules": [
+              "COMMA_PARENTHESIS_WHITESPACE"
+            ],
+            "category": "punctuation",
+            "overlap": true,
+            "repair": true
+          },
+          "en-15": {
+            "rules": [],
+            "category": "confusion",
+            "overlap": false,
+            "repair": false
+          },
+          "en-16": {
+            "rules": [
+              "MODAL_OF"
+            ],
+            "category": "confusion",
+            "overlap": true,
+            "repair": true
+          }
+        }
+      }
+    },
+    "es": {
+      "cold_first_check_ms": 2066.029,
+      "peak_rss_bytes": 644775936,
+      "warm": {
+        "sentence": {
+          "median_ms": 6.694,
+          "samples_ms": [
+            9.739,
+            8.128,
+            8.669,
+            7.735,
+            7.186,
+            7.09,
+            7.703,
+            8.267,
+            13.364,
+            16.083,
+            9.15,
+            9.91,
+            7.299,
+            8.0,
+            9.232,
+            7.803,
+            7.857,
+            7.509,
+            7.699,
+            7.687,
+            7.029,
+            6.627,
+            7.601,
+            8.009,
+            12.704,
+            12.64,
+            7.403,
+            7.026,
+            5.988,
+            6.193,
+            6.634,
+            6.918,
+            7.065,
+            6.163,
+            6.324,
+            6.753,
+            7.197,
+            6.117,
+            6.594,
+            6.935,
+            9.851,
+            9.094,
+            7.456,
+            6.267,
+            6.153,
+            6.249,
+            6.317,
+            6.393,
+            6.396,
+            6.289,
+            5.424,
+            5.576,
+            8.963,
+            5.833,
+            5.908,
+            5.663,
+            8.09,
+            8.182,
+            5.903,
+            5.433,
+            5.206,
+            5.139,
+            5.774,
+            5.725,
+            6.042,
+            5.893,
+            6.085,
+            5.949,
+            5.318,
+            5.439,
+            5.896,
+            6.289,
+            8.164,
+            8.318,
+            6.038,
+            5.639,
+            4.973,
+            6.312,
+            6.009,
+            5.719
+          ]
+        },
+        "document": {
+          "median_ms": 35.324,
+          "samples_ms": [
+            49.727,
+            50.7,
+            44.908,
+            44.903,
+            35.51,
+            35.138,
+            32.29,
+            32.052,
+            27.234,
+            27.147
+          ]
+        }
+      },
+      "quality": {
+        "correct": {
+          "correct": 8,
+          "flagged_correct": 0,
+          "alerts_on_correct": 0
+        },
+        "seeded": {
+          "seeded": 8,
+          "overlap": 7,
+          "repair": 7
+        },
+        "categories": {
+          "spelling": {
+            "seeded": 2,
+            "overlap": 2,
+            "repair": 2
+          },
+          "agreement": {
+            "seeded": 2,
+            "overlap": 2,
+            "repair": 2
+          },
+          "punctuation": {
+            "seeded": 2,
+            "overlap": 1,
+            "repair": 1
+          },
+          "confusion": {
+            "seeded": 2,
+            "overlap": 2,
+            "repair": 2
+          }
+        },
+        "cases": {
+          "es-01": {
+            "rules": []
+          },
+          "es-02": {
+            "rules": []
+          },
+          "es-03": {
+            "rules": []
+          },
+          "es-04": {
+            "rules": []
+          },
+          "es-05": {
+            "rules": []
+          },
+          "es-06": {
+            "rules": []
+          },
+          "es-07": {
+            "rules": []
+          },
+          "es-08": {
+            "rules": []
+          },
+          "es-09": {
+            "rules": [
+              "MORFOLOGIK_RULE_ES"
+            ],
+            "category": "spelling",
+            "overlap": true,
+            "repair": true
+          },
+          "es-10": {
+            "rules": [
+              "MORFOLOGIK_RULE_ES"
+            ],
+            "category": "spelling",
+            "overlap": true,
+            "repair": true
+          },
+          "es-11": {
+            "rules": [
+              "AGREEMENT_SUBJECT_VERB_PL_SG"
+            ],
+            "category": "agreement",
+            "overlap": true,
+            "repair": true
+          },
+          "es-12": {
+            "rules": [
+              "CONCORDANCIAS_ATRIBUTO"
+            ],
+            "category": "agreement",
+            "overlap": true,
+            "repair": true
+          },
+          "es-13": {
+            "rules": [],
+            "category": "punctuation",
+            "overlap": false,
+            "repair": false
+          },
+          "es-14": {
+            "rules": [
+              "COMMA_PARENTHESIS_WHITESPACE"
+            ],
+            "category": "punctuation",
+            "overlap": true,
+            "repair": true
+          },
+          "es-15": {
+            "rules": [
+              "A_VER_HABER"
+            ],
+            "category": "confusion",
+            "overlap": true,
+            "repair": true
+          },
+          "es-16": {
+            "rules": [
+              "HABER_AVER"
+            ],
+            "category": "confusion",
+            "overlap": true,
+            "repair": true
+          }
+        }
+      }
+    }
+  }
+}
