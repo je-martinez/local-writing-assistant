@@ -130,16 +130,17 @@ The agent that executed the merge, on the maintainer's explicit instruction for 
 4. Nothing local would be lost. Two checks:
    - `git -C <path> rev-parse HEAD` equals the PR's head commit. Squash merges leave the branch commits outside `main`, so `git log origin/main..<branch>` is not empty even when everything was merged: compare with the PR head instead.
    - `git -C <path> status --porcelain --untracked-files=all --ignored` prints nothing. Plain `--porcelain` omits ignored files.
-5. Identify the dispatches to release in `orca orchestration worker-list --run <run_id>`: the settled ones the coordinator started on that worktree. Leave every other session alone.
+5. Identify the dispatches to release in `orca orchestration worker-list --run <run_id>`: the settled ones the coordinator started on that worktree. Skip any already shown as `terminalState=released`.
+6. No other session would be stopped. `orca worktree rm` stops every terminal and agent session in the workspace. `orca terminal list --worktree path:<path>` must show only the terminals of the dispatches from step 5. Keep the workspace if it shows any other terminal, such as a live author follow-up, an unrelated agent session or a terminal the maintainer kept, or if ownership is unclear.
 
 **Cleanup**, once preflight passes:
 
-1. Release each identified dispatch with `orca orchestration worker-release --dispatch <dispatch_id>`. Continue only if the result reports `state=released`. It can report `retained` or `release_pending` and still exit 0.
-2. Remove the checkout with `orca worktree rm --worktree path:<path> --delete-branch`, without `--force`, and check that it prints `removed: true`.
+1. Release each identified dispatch with `orca orchestration worker-release --dispatch <dispatch_id>`. Continue if the result reports `state=released`, or `already_released` because Orca auto-released it after preflight. Stop on `retained`, `release_pending` or any other state; these can still exit 0.
+2. Run `orca terminal list --worktree path:<path>` again just before removal, and keep the workspace if any terminal has appeared since preflight. Then remove the checkout with `orca worktree rm --worktree path:<path> --delete-branch`, without `--force`, and check that it prints `removed: true`.
 3. If the PR's head branch still exists locally, check again that its tip equals the PR's head commit, then run `git branch -D <head-branch>`. Never delete another branch only because its tip matches.
-4. Automatic deletion of head branches on merge is enabled for this repository (`delete_branch_on_merge`). Repository rules or fork PRs can prevent it, so check `git ls-remote --heads origin <head-branch>` and report any survivor instead of deleting it.
+4. Automatic deletion of head branches on merge is enabled for this repository (`delete_branch_on_merge`), but repository rules can prevent it. For a same-repository PR (`gh pr view <n> --json isCrossRepository` is `false`), check `git ls-remote --heads origin <head-branch>` and report any survivor instead of deleting it. A fork PR's branch lives in the fork and follows the fork's setting.
 
-**Standalone review worktrees** have no PR head of their own. Retire one when its review is posted and no follow-up is pending, its branch has no commits beyond the base it was created from, and the full status check in preflight step 4 prints nothing. Release the reviewer's dispatch first, as above.
+**Standalone review worktrees** have no PR head of their own. Retire one when its review is posted and no follow-up is pending, its branch has no commits beyond the base it was created from, and the full status check in preflight step 4 prints nothing. Preflight steps 5 and 6 and both cleanup checks also apply.
 
 Evidence: the coordinator's run on 2026-12-10, during M00, after the maintainer pointed out stale workspaces. That run removed 11 worktrees of merged PRs (#96–#104, #114 and #116) and 2 finished review worktrees. These counts come from that run's output.
 
