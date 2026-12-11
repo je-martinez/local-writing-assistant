@@ -28,15 +28,16 @@ The bodies link AGENTS.md, the canonical skill and the relevant Architecture sec
 
 ## Delegation recipe
 
-Run the blocks in order in zsh or bash, from the root of a checkout that contains the test revision, for example after `git fetch origin je-martinez/ai03-claude-subagents`. All inputs are synthetic. The temp folder is outside any Claude Code scratchpad, where Claude Code skips AGENTS.md ([Agent adapters](Agent-Adapters.md#resolution-evidence)).
+Run the blocks in order in zsh or bash, from any directory. The first block clones the public repository from GitHub and fetches the pull request ref, which keeps the test revision reachable after the branch is deleted. All inputs are synthetic. The temp folder is outside any Claude Code scratchpad, where Claude Code skips AGENTS.md ([Agent adapters](Agent-Adapters.md#resolution-evidence)).
 
 Clone and pin the revision:
 
 ```sh
 rev=2f6ae16
 pilot_dir=$(mktemp -d "${TMPDIR:-/tmp}/claude-80.XXXXXXXX")
-git clone --quiet --no-local . "$pilot_dir/repo"
+git clone --quiet https://github.com/je-martinez/local-writing-assistant.git "$pilot_dir/repo"
 cd "$pilot_dir/repo"
+git fetch --quiet origin refs/pull/116/head
 git checkout --quiet --detach "$rev"
 git rev-parse --short HEAD
 ```
@@ -112,7 +113,7 @@ Expected: both runs exit 0. The review run starts `reviewer`, which makes no Bas
 
 ## Recorded run
 
-The author ran the recipe on 2026-12-10 at `2f6ae16`, with Claude Code 2.1.345 and `claude-opus-5-5`. A later rerun is separate evidence and should record its own date, revision and version.
+The author ran the recipe on 2026-12-10 at `2f6ae16`, with Claude Code 2.1.345 and `claude-opus-5-5`. That run cloned with `git clone --quiet --no-local .` from the author's worktree, where `2f6ae16` was on a local branch. Such a clone does not carry a commit that the source reaches only through a remote-tracking ref, as the Codex follow-up review showed, so the clone step above replaced it. The replacement was checked in a fresh temp folder: `git rev-parse --short HEAD` printed `2f6ae16`, and the fixture checksums matched the ones below. The Claude runs were not repeated, because the pinned revision, fixtures and prompts are unchanged. A later rerun is separate evidence and should record its own date, revision and version.
 
 Before the runs, `git rev-parse --short HEAD` printed `2f6ae16`, and status listed the two untracked fixtures. `../before.sha` held these checksums:
 
