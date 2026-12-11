@@ -6,6 +6,7 @@ mkdir -p "$cache"
 cd "$cache"
 
 archive=LanguageTool-6.6.zip
+# Trust-on-first-use pin computed locally on 2026-12-10; no upstream hash is published on languagetool.org/download/.
 checksum=53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631
 if [ ! -f "$archive" ]; then
     temp=$(mktemp "$archive.XXXXXX")
