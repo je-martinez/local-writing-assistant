@@ -13,12 +13,14 @@ struct FakeBackend: ModelBackend {
     var ignoresCancellation = false
     var error: (any Error)?
     var output = Edit(text: "Synthetic output.", changes: ["synthetic change"])
+    var calls = Calls()
 
     func supportsLocale(_ locale: Locale) -> Bool { languages.contains(locale.language.languageCode?.identifier ?? "") }
     var supportedLanguages: [String] { languages.sorted() }
     var contextSize: Int { 4096 }
 
     func generate(task: WritingTask, text: String, locale: Locale, tone: Tone) async throws -> Edit {
+        calls.count.withLock { $0 += 1 }
         if ignoresCancellation {
             let ms = Int(delay / .milliseconds(1))
             await withCheckedContinuation { done in
@@ -29,6 +31,17 @@ struct FakeBackend: ModelBackend {
         }
         if let error { throw error }
         return output
+    }
+}
+
+final class Calls: Sendable {
+    let count = Mutex(0)
+}
+
+extension Sidecar {
+    /// Handles several lines in one actor turn, so no request task can start in between.
+    func handleAtomically(_ lines: [String]) {
+        for line in lines { handle(line) }
     }
 }
 
@@ -138,12 +151,36 @@ func everyUnavailableReasonIsTyped(reason: SystemLanguageModel.Availability.Unav
     expectError(try #require(responses.first), .cancelled)
 }
 
-@Test func cancelledRequestProducesNoTextEvenIfModelFinishes() async throws {
-    // The backend ignores cancellation and returns text: the sidecar must still drop it.
-    let backend = FakeBackend(delay: .milliseconds(200), ignoresCancellation: true)
-    let responses = await run(backend, [generate("r1"), #"{"type":"cancel","id":"r1"}"#]).responses
-    #expect(responses.count == 1)
-    expectError(try #require(responses.first), .cancelled)
+@Test(arguments: [
+    (String?.some(#"{"type":"cancel","id":"r1"}"#), ErrorCode.cancelled),
+    (nil, .timeout),
+])
+func nonCooperativeBackendDoesNotDelayTheReply(cancel: String?, code: ErrorCode) async throws {
+    // The backend ignores cancellation and returns text after 1 s. The reply must not wait for it,
+    // and the late text must never be emitted.
+    let backend = FakeBackend(delay: .seconds(1), ignoresCancellation: true)
+    let started = ContinuousClock.now
+    let request = generate("r1", extra: cancel == nil ? #","timeout_ms":50"# : "")
+    let capture = await run(backend, cancel.map { [request, $0] } ?? [request])
+    #expect(ContinuousClock.now - started < .milliseconds(500), "the reply waited for the backend")
+    expectError(try #require(capture.responses.first), code)
+    try await Task.sleep(for: .milliseconds(1300))
+    #expect(backend.calls.count.withLock { $0 } == 1, "the backend did run and finish")
+    #expect(capture.responses.count == 1, "the late result must be discarded")
+    let late = capture.logs.withLock { $0 }.filter { $0.contains("event=late") }
+    #expect(late.count == 1 && late[0].hasPrefix("req=1 event=late ms=") && late[0].hasSuffix("code=ok"), "\(late)")
+}
+
+@Test func cancelledRequestNeverEntersTheModel() async throws {
+    let backend = FakeBackend()
+    let capture = Capture()
+    let sidecar = Sidecar(backend: backend, emit: { d in capture.lines.withLock { $0.append(d) } }, log: { _ in })
+    await sidecar.handleAtomically([generate("r1"), #"{"type":"cancel","id":"r1"}"#])
+    await sidecar.drain()
+    try await Task.sleep(for: .milliseconds(100))
+    expectError(try #require(capture.responses.first), .cancelled)
+    #expect(capture.responses.count == 1)
+    #expect(backend.calls.count.withLock { $0 } == 0)
 }
 
 @Test func timeoutCancelsRequest() async throws {
@@ -209,10 +246,23 @@ func sdkErrorsMapToTypedCodes(error: any Error, code: ErrorCode) async throws {
     #expect(response["detail"] as? [String: Int] == ["context_size": 4096, "token_count": 5000])
 }
 
-@Test func logsCarryNoText() async throws {
-    let backend = FakeBackend(output: Edit(text: "SECRET-OUTPUT", changes: ["SECRET-CHANGE"]))
-    let capture = await run(backend, [generate("r1", text: "SECRET-INPUT"), generate("r2", text: "SECRET-INPUT", locale: "ja-JP")])
+@Test func logsCarryNoTextAndNoWireIds() async throws {
+    // Ids are caller-supplied, so they can carry text and control characters (a JSON-escaped newline here).
+    let textId = #"SECRET-ID\nfm-sidecar forged line"#
+    let backend = FakeBackend(delay: .milliseconds(100), output: Edit(text: "SECRET-OUTPUT", changes: ["SECRET-CHANGE"]))
+    let capture = await run(backend, [
+        generate("r1", text: "SECRET-INPUT"),
+        generate("r2", text: "SECRET-INPUT", locale: "ja-JP"),
+        generate(textId, text: "SECRET-INPUT"),
+        #"{"type":"cancel","id":"\#(textId)"}"#,
+        #"{"type":"cancel","id":"SECRET-UNKNOWN-ID"}"#,
+    ])
+    #expect(capture.responses.contains { $0["id"] as? String == "SECRET-ID\nfm-sidecar forged line" }, "the id still round-trips")
     let logs = capture.logs.withLock { $0 }
-    #expect(!logs.isEmpty)
-    for line in logs { #expect(!line.contains("SECRET"), "log line leaks text: \(line)") }
+    #expect(logs.count == 9, "start and done for three requests, two cancels, one late model call: \(logs)")
+    for line in logs {
+        #expect(!line.contains("SECRET") && !line.contains("forged") && !line.contains("r1") && !line.contains("r2"),
+                "log line leaks text or an id: \(line)")
+        #expect(line.rangeOfCharacter(from: .newlines) == nil)
+    }
 }
