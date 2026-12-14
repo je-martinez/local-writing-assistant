@@ -1,6 +1,6 @@
 # R05: Apple Foundation Models provider
 
-- Date: 2026-12-14 (UTC and local). Final runs 22:48–22:54 UTC.
+- Date: 2026-12-14 (UTC and local). Final runs 23:09–23:15 UTC, after the review fixes.
 - Issue: [#5](https://github.com/je-martinez/local-writing-assistant/issues/5); base commit `47ab39e`
 - Environment: Apple M2 Max (32 GB unified memory), macOS 27.2.1 (`26B131`), macOS SDK 27.2, Xcode 27.2 (`27B52`), Swift 6.4.2 (`swiftlang-6.4.2.1.9 clang-2100.4.1.1`, target `arm64-apple-macosx27.2.0`), Python 3.13.5, `lsof` 4.91. The FoundationModels interface in the SDK reports user module version 2.1.14.
 - Status: measured. This is evidence for the optional provider described in [Local AI](../../docs/strategy/Local-AI.md), not a decision.
@@ -20,21 +20,28 @@ The sidecar is a SwiftPM package with no third-party dependencies: tools version
   1. The sidecar checks `SystemLanguageModel.default.availability` and maps each unavailable reason to a code. It then checks `supportsLocale` for the request locale.
   2. It opens a new `LanguageModelSession` with task instructions. The user text goes only in the prompt.
   3. It calls `respond(to:generating:options:)` with a `@Generable` type that has a `text` string and a `changes` list of at most 8 items, using greedy sampling.
-- **Cancellation:** each request runs in its own Swift task. A `cancel` message or the timeout cancels that task, and the sidecar drops any text that arrives after cancellation.
+- **Cancellation:**
+  - Each request runs in its own Swift task. A `cancel` message or an expired `timeout_ms` sends the `cancelled` or `timeout` reply at once, without waiting for the model call to end, and then cancels that task.
+  - A request cancelled before it reaches the model never calls it.
+  - The model call itself stops only cooperatively. If it finishes anyway, its result is discarded and only an id-free `event=late` log line records when it ended. A cancelled or timed-out request therefore never returns text, but an uncooperative call would keep the model busy until it returned.
 - **Errors:** the sidecar maps `LanguageModelError` (new in the macOS 27 SDK), `SystemLanguageModel.Error`, `LanguageModelSession.Error`, `GeneratedContent.ParsingError` and `CancellationError` to codes. SDK messages are dropped, because they can quote the prompt.
-- **Logging:** stderr gets only `id`, event, milliseconds and the error code. The sidecar writes no files.
+- **Logging:** stderr gets only a sequence number the sidecar assigns (`req=3`), the event, milliseconds and the error code. Wire ids are never logged, because the caller supplies them and they can carry text. The sidecar writes no files.
 - **No cloud:** the sidecar uses only `SystemLanguageModel.default`. The macOS 27 SDK also has `PrivateCloudComputeLanguageModel`, which the sidecar never references, and there is no fallback.
 
 ## Method
 
-1. **Unit tests without the model.** The `ModelBackend` protocol injects availability, locale support and generation. `swift test` runs 14 Swift Testing tests, 32 test cases in all, against a fake backend. They cover:
+1. **Unit tests without the model.** The `ModelBackend` protocol injects availability, locale support and generation. `swift test` runs 15 Swift Testing tests, 34 test cases in all, against a fake backend. They cover:
    - each unavailable reason, through the pipeline and in `status`, plus a re-check when the model becomes unavailable between two requests;
    - an unsupported locale, and six kinds of invalid request;
    - a duplicate in-flight id;
-   - cancellation, including a backend that ignores cancellation and returns text anyway, a timeout, and a cancel for an unknown id;
+   - cancellation and timeout:
+     - with a backend that honours cancellation;
+     - with one that ignores it and returns text after 1 s, where the reply must arrive within 500 ms and the late text must never be emitted;
+     - with a request cancelled before it reaches the model, which must never call the backend;
+     - with a cancel for an unknown id;
    - 12 SDK error values mapped to codes, both directly and through the pipeline;
    - the token counts in the context-overflow response;
-   - a check that log lines never contain input or output text.
+   - a check that log lines never contain input text, output text or wire ids. One id holds text and a JSON-escaped newline, and no log line may contain a newline.
 
    The SDK error values are built with the SDK's public initializers, so the mapping is tested against the real types.
 2. **Synthetic set.** [`eval/cases.jsonl`](../../research/r05-apple-foundation-models/eval/cases.jsonl) has 10 English (`en-US`) and 10 Spanish (`es-ES`) sentences, written for this issue. Each language has:
@@ -42,10 +49,14 @@ The sidecar is a SwiftPM package with no third-party dependencies: tools version
    - 2 correct sentences that must stay unchanged, one of them with inline code;
    - 2 wordy sentences to rewrite;
    - 1 informal message to make formal.
-3. **Live evaluation.** [`eval/evaluate.py`](../../research/r05-apple-foundation-models/eval/evaluate.py) (Python standard library) starts the release build of the sidecar and sends `status`. If the model is unavailable it prints `SKIP` and exits 0. A self-check runs this path against a stub sidecar. Otherwise it runs the 20 cases three times in one sidecar process, one request at a time, followed by 12 special cases:
-   - cancellation, a stale request superseded mid-generation and a timeout;
+3. **Live evaluation.** [`eval/evaluate.py`](../../research/r05-apple-foundation-models/eval/evaluate.py) (Python standard library) starts the release build of the sidecar and sends `status`. If the model is unavailable it prints `SKIP` and exits 0. Otherwise it runs the 20 cases three times in one sidecar process, one request at a time, followed by 12 required special-case probes:
+   - cancellation right after sending and 0.5 s into generation, with no replacement request, and a timeout;
    - invalid and unsupported requests, and a duplicate id;
    - one input over the context window and one near it.
+
+   The report always lists every required probe with whether it ran and passed. The script exits 1 if any probe failed or did not run, a case got no answer, the run aborted, or any input or output text appeared in the sidecar's stderr. It writes the report in every case. It closes the sidecar and joins both reader threads before writing, so the report holds every stderr line. Two self-checks in `eval/test_evaluate.py` run stub sidecars:
+   - one reports `apple_intelligence_not_enabled`, which must give `SKIP`, exit 0 and no report;
+   - one reports the model available but accepts everything and leaks text to stderr, which must give exit 1, a report with the failed probes, `context-near` marked not run, and all 70 stderr lines.
 4. **Scoring,** after whitespace and surrounding-quote normalization, as in R06:
    - Corrections pass on an exact match with a reference. Correct sentences pass when they come back unchanged.
    - Rewrites pass when they keep the required terms, get shorter and stay in the input language, which a stopword count checks.
@@ -53,8 +64,8 @@ The sidecar is a SwiftPM package with no third-party dependencies: tools version
 5. **Latency.** The client measures each round trip from writing the request to reading the response, which includes the pipe, the new session and guided generation:
    - "First request" is the first `generate` of each sidecar process.
    - "Warm" covers every later request of the 20 cases. p95 is nearest-rank.
-6. **Process sampling.** During each run a thread samples the sidecar process every 0.2 s with `lsof -nP -i -a -p <pid>` and `ps -o rss= -p <pid>`, and `nettop -P -L 1 -x -p <pid>` takes one sample before the sidecar exits.
-7. **Repetition.** The full evaluation ran twice ([`run-1.json`](../../research/r05-apple-foundation-models/results/run-1.json), [`run-2.json`](../../research/r05-apple-foundation-models/results/run-2.json)) in the host slot the coordinator granted, with no builds or other inference running on the host. Earlier smoke and development runs of the same sidecar in the same slot are not part of the results. Because of them the system model may already have been in memory before run 1.
+6. **Process sampling.** During each run a thread samples the sidecar process with `lsof -nP -i -a -p <pid>` and then `ps -o rss= -p <pid>`. It waits a programmed 0.2 s after both commands finish, so the real spacing is longer, and records the time of each sample. `nettop -P -L 1 -x -p <pid>` takes one sample before the sidecar exits.
+7. **Repetition.** The full evaluation ran twice ([`run-1.json`](../../research/r05-apple-foundation-models/results/run-1.json), [`run-2.json`](../../research/r05-apple-foundation-models/results/run-2.json)) in the host slot the coordinator granted, with no builds or other inference running on the host. The review fixes changed the report format, so both runs were regenerated. Their 120 outputs match the runs of the first PR commit exactly. Earlier smoke and development runs of the same sidecar in the same slot are not part of the results. Because of them the system model may already have been in memory before run 1.
 
 ### Reproduction commands
 
@@ -122,31 +133,33 @@ Greedy decoding gave the same output for every case in all three passes of both 
 
 | Metric | Run 1 | Run 2 |
 | --- | --- | --- |
-| First request of the process (`en-p01`) | 1179.6 | 830.9 |
-| English warm median / p95 (n = 29) | 785.6 / 1144.6 | 796.6 / 1168.5 |
-| Spanish warm median / p95 (n = 30) | 895.5 / 2122.0 | 893.3 / 2152.8 |
-| English proofread median / p95 (n = 20) | 715.0 / 814.6 | 724.2 / 818.2 |
-| English rewrite median / p95 (n = 6) | 891.2 / 1019.8 | 897.7 / 1007.3 |
-| English tone median / p95 (n = 3) | 1144.6 / 1156.5 | 1168.5 / 1202.9 |
-| Spanish proofread median / p95 (n = 21) | 787.4 / 1127.8 | 802.9 / 1122.1 |
-| Spanish rewrite median / p95 (n = 6) | 1116.0 / 1330.3 | 1106.2 / 1306.9 |
-| Spanish tone median / p95 (n = 3) | 2122.0 / 2138.7 | 2152.8 / 2193.8 |
+| First request of the process (`en-p01`) | 1203.6 | 860.8 |
+| English warm median / p95 (n = 29) | 779.5 / 1135.7 | 788.6 / 1144.2 |
+| Spanish warm median / p95 (n = 30) | 914.3 / 2109.1 | 888.3 / 2130.4 |
+| English proofread median / p95 (n = 20) | 717.1 / 808.7 | 727.1 / 819.0 |
+| English rewrite median / p95 (n = 6) | 885.2 / 987.6 | 895.8 / 983.8 |
+| English tone median / p95 (n = 3) | 1135.7 / 1144.5 | 1144.2 / 1150.7 |
+| Spanish proofread median / p95 (n = 21) | 811.9 / 1124.9 | 815.8 / 1117.5 |
+| Spanish rewrite median / p95 (n = 6) | 1107.8 / 1320.7 | 1109.0 / 1299.2 |
+| Spanish tone median / p95 (n = 3) | 2109.1 / 2126.5 | 2130.4 / 2142.9 |
 
-Medians differed by at most 2.1% between the runs, and p95 by at most 4.0%, both for English tone. The first request differed by 30%: 1180 ms, then 831 ms.
+Medians differed by at most 2.8% between the runs (Spanish warm), and p95 by at most 1.6% (Spanish rewrite). The first request differed by 28%: 1204 ms, then 861 ms.
 
 ### Cancellation and error handling (live, both runs)
 
 | Case | Expected | Observed (run 1 / run 2) | Text in response |
 | --- | --- | --- | --- |
-| `cancel-immediate`: rewrite, cancelled right after sending | `cancelled` | `cancelled`, 0.7 / 0.7 ms after the cancel | none |
-| `cancel-stale-mid-generation`: rewrite superseded 0.5 s into generation | `cancelled` | `cancelled`, 0.3 / 1.6 ms after the cancel (510 ms total) | none |
-| `timeout-200ms`: rewrite with `timeout_ms` 200 | `timeout` | `timeout` at 211 / 209 ms | none |
+| `cancel-immediate`: rewrite, cancelled right after sending | `cancelled` | `cancelled`, 0.3 / 0.4 ms after the cancel | none |
+| `cancel-mid-generation`: rewrite cancelled 0.5 s into generation, with no replacement request | `cancelled` | `cancelled`, 0.2 / 0.2 ms after the cancel (508 / 510 ms total) | none |
+| `timeout-200ms`: rewrite with `timeout_ms` 200 | `timeout` | `timeout` at 203 / 211 ms | none |
 | `invalid-json`: line `{not json` | `invalid_request` | `invalid_request`, `id` absent | none |
 | `invalid-task` (`summarize`), `invalid-empty-text`, `invalid-tone` (`angry`) | `invalid_request` | `invalid_request` with the request id | none |
-| `unsupported-locale-fi-FI` | `unsupported_locale` | `unsupported_locale` after the availability and locale checks, without calling the model (0.2 ms) | none |
+| `unsupported-locale-fi-FI` | `unsupported_locale` | `unsupported_locale` after the availability and locale checks, without calling the model (0.27 / 0.23 ms) | none |
 | `duplicate-id`: two requests with one id in flight | second `duplicate_id`, first `ok` | as expected | none for the duplicate |
-| `context-over`: proofread of 59,391 characters | `context_window_exceeded` | `context_window_exceeded`, `{"context_size": 8192, "token_count": 13422}`, after 5.46 / 5.41 s | none |
-| `context-near`: proofread of 16,211 characters of correct text | `ok` | `ok` after 101.9 / 102.8 s, 16,212 characters out, `difflib` similarity 0.9837 to the input | yes |
+| `context-over`: proofread of 59,391 characters | `context_window_exceeded` | `context_window_exceeded`, `{"context_size": 8192, "token_count": 13422}`, after 5.41 / 5.70 s | none |
+| `context-near`: proofread of 16,211 characters of correct text | `ok` | `ok` after 102.0 / 102.3 s, 16,212 characters out, `difflib` similarity 0.9837 to the input | yes |
+
+The sidecar replies to a cancel or timeout without waiting for the model call. Its id-free `event=late` log lines show when each cancelled call actually ended. They are `req=61`, `req=62` and `req=63`, the two cancel probes and the timeout probe in request order. In both runs the calls ended 1, 0 and 0 ms after the reply, at 1 ms resolution. The SDK's `respond` call therefore honoured Swift task cancellation within about 1 ms, and no cancelled call kept the model busy. Whether the `cancel-immediate` call reached the SDK at all is not recorded.
 
 The `context-near` input was about 3,681 tokens, estimated in proportion to the 13,422 tokens of the over-limit input. That count includes the instructions and schema, so the estimate is slightly high. A proofread answer repeats the text, so the prompt and the answer together filled an estimated 90% of the 8,192-token window. The output was not stored, so which characters changed is not recorded. Guardrail violations and refusals were not triggered live: the synthetic cases do not provoke them. Their mapping is covered only by the unit tests.
 
@@ -154,22 +167,23 @@ The `context-near` input was about 3,681 tokens, estimated in proportion to the 
 
 | Check | Command | Result (run 1 / run 2) |
 | --- | --- | --- |
-| Internet sockets of the sidecar, sampled every 0.2 s for the whole run | `lsof -nP -i -a -p <sidecar pid>` | 702 / 702 samples, all exit code 1 with no output, meaning no internet socket matched |
+| Internet sockets of the sidecar, sampled for the whole run | `lsof -nP -i -a -p <sidecar pid>` | 700 / 699 samples over 163.7 s, all exit code 1 with no output, meaning no internet socket matched. The programmed delay is 0.2 s after each sample. The observed spacing averaged 0.234 s, with a maximum of 0.262 / 0.308 s; each sample's time is in the results. |
 | Per-process network statistics at the end of the run | `nettop -P -L 1 -x -p <sidecar pid>` | Header line only, with no row for the process |
-| Peak resident memory of the sidecar, same sampling | `ps -o rss= -p <sidecar pid>` | 26.6 / 28.1 MiB |
+| Peak resident memory of the sidecar, same sampling | `ps -o rss= -p <sidecar pid>` | 26.8 / 25.8 MiB |
 | Cloud or network APIs in the source | `grep -rnE "PrivateCloudCompute\|URLSession\|Network" Sources` | No match (exit 1) |
-| Text in the sidecar's stderr | `evaluate.py` searches every stderr line for each input and output | None found, in 136 stderr lines per run |
+| Text in the sidecar's stderr | `evaluate.py` searches every stderr line for each input and output | None found, in 139 stderr lines per run, which carry no wire ids |
 
 **What this shows.**
 
-- During both runs the sidecar process had no internet socket open at any 0.2 s sample and no per-process `nettop` row.
+- During both runs the sidecar process had no internet socket open at any sample and no per-process `nettop` row.
 - Its source references no network API and no Private Cloud Compute model, and its stderr carried no input or output text.
-- The model does not run in the sidecar process. The sidecar's peak RSS stayed under 30 MiB while it generated answers, which is far less than the weights of a language model. The model therefore runs in another process, which this run did not identify.
+- The sidecar's own peak RSS was 25.8–26.8 MiB while it generated answers. That is consistent with the model running in another process, but it does not establish where the model runs or how much memory it uses.
 
 **What this does not show.**
 
 - `lsof -i` lists only internet sockets, and the sampling covered only the sidecar's process id. It does not cover Unix-domain sockets, Mach or XPC messages, or the system services that ran the model. Those services were not identified or observed.
-- A connection opened and closed between two samples, 0.2 s apart, would be missed. The `nettop` sample is a single sample at the end.
+- The model's memory and the system services' network traffic were not measured.
+- A connection opened and closed between two samples, about 0.23 s apart and at most 0.31 s, would be missed. The `nettop` sample is a single sample at the end.
 
 Apple documents the model as on-device:
 
@@ -199,26 +213,26 @@ All three pages were read on 2026-12-14. This run does not verify Apple's statem
   - `en-t01` listed `specified month and date`, which it did not do.
 
   A product should compute edits from the text itself, as [Local AI](../../docs/strategy/Local-AI.md) requires with validated edits, and treat `changes` as a hint at most.
-- **Latency.** Short proofread requests had a warm median of 0.72–0.80 s and p95 of at most 1.13 s. This is under the 2 s that Local AI sets for a short contextual edit, but it covers only the sidecar round trip, not capture, validation or replacement. Spanish formal tone was the slowest short task, at a 2.12–2.15 s median and up to 2.19 s at p95, over 2 s. Its output and `changes` list were the longest.
+- **Latency.** Short proofread requests had a warm median of 0.72–0.82 s and p95 of at most 1.12 s. This is under the 2 s that Local AI sets for a short contextual edit, but it covers only the sidecar round trip, not capture, validation or replacement. Spanish formal tone was the slowest short task, at a 2.11–2.13 s median and up to 2.14 s at p95, over 2 s. Its output and `changes` list were the longest.
 - **Long inputs are slow.** The near-limit proofread of about 3,700 tokens took about 102 s. If the output is about as long in tokens as the input, that is roughly 36 tokens per second. This was not measured directly.
-- **The overflow came late.** The over-limit request was rejected only after about 5.4 s.
-- **Cancellation was prompt.** A cancel produced the `cancelled` response within 2 ms with no text. The SDK's `respond` call honoured Swift task cancellation in this run.
+- **The overflow came late.** The over-limit request was rejected only after 5.4–5.7 s.
+- **Cancellation was prompt.** A cancel or timeout produced its reply within 0.4 ms of the cancel or deadline, with no text. The model call ended within about 1 ms after it: the SDK's `respond` call honoured Swift task cancellation in this run. The reply does not depend on that. The unit tests cover a backend that ignores cancellation.
 - **SDK changes.** On macOS 27 the SDK deprecates `LanguageModelSession.GenerationError` in favour of `LanguageModelError`. The live overflow arrived as `LanguageModelError.contextSizeExceeded`, with numeric token counts. `contextSize` is 8192 on this OS. The SDK's back-deployment fallback for earlier systems is 4096.
 
 ## Comparison with R06 (not directly comparable)
 
 [R06](R06-GGUF-Models.md) measured six GGUF models on the same machine and OS with llama.cpp. Like R06, this run uses greedy decoding and exact-match scoring after the same normalization. The proofread and rewrite instructions are adapted from R06: the schema replaces R06's "output only the text" sentence, and a locale sentence is added. Several differences make the numbers not directly comparable:
 
-- **Case sets.** R05 has 10 seeded errors over both languages, all new, where R06 has 20 per language. Each R05 case moves a language score by 20 points.
+- **Case sets.** R05 has 5 seeded-error cases per language, all new, where R06 has 10 per language. Each R05 case moves a language score by 20 points.
 - **Output format.** R05 uses guided generation into a schema that also asks for a `changes` list, so it generates more tokens than R06's plain-text answers.
 - **What is timed.** R05 times the client round trip through the sidecar, with a new session per request. R06 timed requests against a warm `llama-server`, with prompt caching off.
-- **Memory.** The two runs measured different things. R05's sidecar stayed under 30 MiB, but the model's memory, in system services, was not measured. R06 reported 1.5–8.1 GB maximum RSS for the server processes.
+- **Memory.** The two runs measured different things. R05 measured only the sidecar's RSS, 25.8–26.8 MiB. The model's memory outside the sidecar was not measured. R06 reported 1.5–8.1 GB maximum RSS for the server processes.
 
 With those caveats:
 
 - **Quality.** The English correction result (5/5) is in line with R06's stronger models, which had 9–10 of 10. The Spanish misses are the same kind that Qwen3 8B and Qwen3.5 4B showed in R06: impersonal `haber` (`Hubieron` there, `Habían` here) and homophone or accent errors. The Gemma 4 models had no Spanish misses in R06.
-- **Latency.** R05's warm proofread median of about 0.72–0.80 s is slower than R06's Gemma 4 E4B (0.29 s median total) and close to Gemma 4 12B (0.86 s).
-- **Footprint.** Apple's model needs no download, no app-managed weights and no memory in the app's process. That matches the [Local AI](../../docs/strategy/Local-AI.md) point that Apple owns installation and versioning. It is also available only on eligible Macs with Apple Intelligence on.
+- **Latency.** R05's warm proofread median of about 0.72–0.82 s is slower than R06's Gemma 4 E4B (0.29 s median total) and close to Gemma 4 12B (0.86 s).
+- **Footprint.** Apple's model needs no download and no app-managed weights. Its memory use was not measured. That matches the [Local AI](../../docs/strategy/Local-AI.md) point that Apple owns installation and versioning. It is also available only on eligible Macs with Apple Intelligence on.
 
 ## Validated findings and hypotheses
 
@@ -226,16 +240,18 @@ Validated on this machine and set:
 
 - On macOS 27.2.1 with Apple Intelligence on, `SystemLanguageModel.default` is available, has an 8,192-token context and supports Spanish (`es`, `es-419`, `es-US`, and `es-ES` passes `supportsLocale`).
 - Guided generation with `@Generable` returned the schema on every successful request in both runs. No `decoding_failure` occurred.
-- Cancellation and timeouts stop a request and return no text. An over-limit input returns `context_window_exceeded` with token counts.
-- The sidecar process opened no internet socket in any sample. Its stderr held no text, and its memory shows the model runs elsewhere.
+- A cancel or timeout replies at once with no text, and the cancelled model call ended within about 1 ms after the reply. An over-limit input returns `context_window_exceeded` with token counts.
+- The sidecar process opened no internet socket in any sample, and its stderr held no text and no wire id. Its own peak RSS was 25.8–26.8 MiB.
 - Outputs were deterministic with greedy sampling across three passes and two runs.
 
 Hypotheses, not tested here:
 
+- The model runs in a system process, not in the sidecar. The sidecar's low RSS is consistent with this but does not establish it.
+
 - `SystemLanguageModel.Guardrails.permissiveContentTransformations`, which exists in the SDK, might reduce false guardrail refusals on user text. Guardrail behaviour was not triggered at all here.
 - Prompt variants, or a plain-text answer without the `changes` list, might fix some Spanish misses and lower latency.
-- Checking the input with `SystemLanguageModel.tokenCount(for:)` before generation might reject over-limit input faster than the 5.4 s observed.
-- A cold first request after a reboot, before the system has loaded the model, is likely slower than the 0.83–1.18 s measured here.
+- Checking the input with `SystemLanguageModel.tokenCount(for:)` before generation might reject over-limit input faster than the 5.4–5.7 s observed.
+- A cold first request after a reboot, before the system has loaded the model, is likely slower than the 0.86–1.20 s measured here.
 
 ## Limitations
 

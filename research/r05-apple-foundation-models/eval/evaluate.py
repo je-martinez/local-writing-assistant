@@ -4,9 +4,11 @@
   evaluate.py run [--bin .build/release/fm-sidecar] [--passes 3] [--out results/run-1.json]
   evaluate.py summary results/run-1.json [results/run-2.json ...]
 
-`run` exits 0 with a SKIP line when the on-device model is unavailable. While the sidecar runs,
-`lsof -nP -i -a -p <pid>` samples its internet sockets, `ps -o rss= -p <pid>` its resident memory,
-and `nettop` takes one sample at the end.
+`run` exits 0 with a SKIP line when the on-device model is unavailable. Otherwise it always writes
+the report, and exits 1 if a required probe failed or did not run, a case got no answer, the run
+aborted, or input or output text appeared in the sidecar's stderr. While the sidecar runs,
+`lsof -nP -i -a -p <pid>` samples its internet sockets and `ps -o rss= -p <pid>` its resident
+memory, waiting 0.2 s after each sample; `nettop` takes one sample at the end.
 """
 
 import argparse
@@ -32,6 +34,9 @@ STOPWORDS = {
 }
 PARAGRAPH = " ".join(["The quarterly report was prepared by the operations team, and it describes in some detail "
                       "the many different steps that were taken during the period."] * 6)
+REQUIRED_PROBES = ("cancel-immediate", "cancel-mid-generation", "timeout-200ms", "invalid-json", "invalid-task",
+                   "invalid-empty-text", "invalid-tone", "unsupported-locale-fi-FI", "duplicate-id (second)",
+                   "duplicate-id (first)", "context-over", "context-near")
 LSOF = ["lsof", "-nP", "-i", "-a", "-p"]
 NETTOP = ["nettop", "-P", "-L", "1", "-x", "-p"]
 PS_RSS = ["ps", "-o", "rss=", "-p"]
@@ -91,8 +96,10 @@ class Sidecar:
         self.proc = subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE, text=True, encoding="utf-8")
         self.queues, self.lock, self.stderr = {}, threading.Lock(), []
-        threading.Thread(target=self._read, daemon=True).start()
-        threading.Thread(target=lambda: self.stderr.extend(self.proc.stderr), daemon=True).start()
+        self.readers = [threading.Thread(target=self._read, daemon=True),
+                        threading.Thread(target=lambda: self.stderr.extend(self.proc.stderr), daemon=True)]
+        for reader in self.readers:
+            reader.start()
 
     def _queue(self, key):
         with self.lock:
@@ -117,34 +124,41 @@ class Sidecar:
         return response, (received - sent) * 1000
 
     def close(self):
+        """Ends input, waits for the sidecar and joins both readers, so every stdout and stderr line is in."""
         self.proc.stdin.close()
-        self.proc.wait(timeout=60)
+        self.proc.wait(timeout=180)
+        for reader in self.readers:
+            reader.join(timeout=10)
 
 
 class NetworkSampler:
     """Samples the sidecar's internet sockets with lsof, and its resident memory, until stopped."""
 
-    def __init__(self, pid, interval=0.2):
-        self.pid, self.interval, self.samples, self.lines, self.peak_rss_kib = pid, interval, 0, [], 0
-        self.codes, self.stopped = {}, threading.Event()
+    def __init__(self, pid, delay=0.2):
+        self.pid, self.delay, self.times, self.lines, self.peak_rss_kib = pid, delay, [], [], 0
+        self.codes, self.stopped, self.start = {}, threading.Event(), perf_counter()
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
 
     def _run(self):
         while not self.stopped.is_set():
+            self.times.append(round(perf_counter() - self.start, 3))
             result = subprocess.run(LSOF + [str(self.pid)], capture_output=True, text=True)
-            self.samples += 1
             self.codes[result.returncode] = self.codes.get(result.returncode, 0) + 1
             self.lines += [line for line in result.stdout.splitlines() if line.strip()]
             rss = subprocess.run(PS_RSS + [str(self.pid)], capture_output=True, text=True).stdout.strip()
             self.peak_rss_kib = max(self.peak_rss_kib, int(rss or 0))
-            self.stopped.wait(self.interval)
+            self.stopped.wait(self.delay)
 
     def stop(self):
         self.stopped.set()
         self.thread.join()
-        return {"command": " ".join(LSOF) + " <sidecar pid>", "interval_s": self.interval,
-                "samples": self.samples, "exit_codes": {str(k): v for k, v in self.codes.items()},
+        gaps = [b - a for a, b in zip(self.times, self.times[1:])]
+        return {"command": " ".join(LSOF) + " <sidecar pid>", "delay_after_sample_s": self.delay,
+                "samples": len(self.times), "span_s": round(self.times[-1] - self.times[0], 3) if self.times else 0,
+                "mean_gap_s": round(statistics.mean(gaps), 3) if gaps else None,
+                "max_gap_s": round(max(gaps), 3) if gaps else None, "sample_times_s": self.times,
+                "exit_codes": {str(k): v for k, v in self.codes.items()},
                 "output_lines": self.lines,
                 "sidecar_peak_rss_mib": round(self.peak_rss_kib / 1024, 1), "rss_command": " ".join(PS_RSS) + " <sidecar pid>"}
 
@@ -155,8 +169,8 @@ def long_text(sentences):
 
 
 def special_cases(sidecar, context_size):
-    """Cancellation, timeout, invalid, stale and context-limit requests. Returns one record per case."""
-    results = []
+    """Cancellation, timeout, invalid and context-limit requests. Returns the records and probe errors."""
+    results, errors = [], {}
 
     def record(case_id, expect, response, **extra):
         ok = response.get("error") == expect if expect != "ok" else response.get("ok") is True
@@ -166,43 +180,90 @@ def special_cases(sidecar, context_size):
                         "elapsed_ms": response.get("elapsed_ms"), "pass": ok and no_text, **extra})
 
     base = {"type": "generate", "task": "rewrite", "text": PARAGRAPH, "locale": "en-US"}
-    # Cancel right after sending, and a stale request superseded mid-generation.
-    for case_id, delay in (("cancel-immediate", 0.0), ("cancel-stale-mid-generation", 0.5)):
+
+    def cancel(case_id, delay):
+        # Cancel right after sending, or 0.5 s into generation. No replacement request follows.
         sidecar.send({**base, "id": case_id})
         sleep(delay)
         cancelled_at = sidecar.send({"type": "cancel", "id": case_id})
-        received, response = sidecar.wait(case_id)
+        received, response = sidecar.wait(case_id, timeout=60)
         record(case_id, "cancelled", response, cancel_to_response_ms=round((received - cancelled_at) * 1000, 1))
-    response, _ = sidecar.request({**base, "id": "timeout-200ms", "timeout_ms": 200})
-    record("timeout-200ms", "timeout", response)
-    # Invalid and unsupported requests.
-    sidecar.send("{not json")
-    record("invalid-json", "invalid_request", sidecar.wait(None)[1])
-    for case_id, change in (("invalid-task", {"task": "summarize"}), ("invalid-empty-text", {"text": ""}),
-                            ("invalid-tone", {"task": "tone", "tone": "angry"}),
-                            ("unsupported-locale-fi-FI", {"locale": "fi-FI"})):
-        response, _ = sidecar.request({**base, "id": case_id, **change})
-        record(case_id, "unsupported_locale" if "locale" in change else "invalid_request", response)
-    sidecar.send({**base, "id": "duplicate-id", "task": "proofread", "text": "This sentence is fine."})
-    sidecar.send({**base, "id": "duplicate-id", "task": "proofread", "text": "This sentence is fine."})
-    first, second = sidecar.wait("duplicate-id")[1], sidecar.wait("duplicate-id")[1]
-    record("duplicate-id (second)", "duplicate_id", first)
-    record("duplicate-id (first)", "ok", second)
-    # Context window: one input well over the window, then one sized from its token count to fill it.
-    over = long_text(700)
-    response, _ = sidecar.request({**base, "id": "context-over", "task": "proofread", "text": over})
-    record("context-over", "context_window_exceeded", response, input_chars=len(over))
-    tokens = (response.get("detail") or {}).get("token_count")
-    if tokens:
+
+    def simple(case_id, expect, change, **kw):
+        response, _ = sidecar.request({**base, "id": case_id, **change, **kw}, timeout=120)
+        record(case_id, expect, response)
+
+    def invalid_json():
+        sidecar.send("{not json")
+        record("invalid-json", "invalid_request", sidecar.wait(None, timeout=60)[1])
+
+    def duplicate():
+        sidecar.send({**base, "id": "duplicate-id", "task": "proofread", "text": "This sentence is fine."})
+        sidecar.send({**base, "id": "duplicate-id", "task": "proofread", "text": "This sentence is fine."})
+        first, second = sidecar.wait("duplicate-id", timeout=120)[1], sidecar.wait("duplicate-id", timeout=120)[1]
+        record("duplicate-id (second)", "duplicate_id", first)
+        record("duplicate-id (first)", "ok", second)
+
+    def context():
+        # One input well over the window, then one sized from its token count to fill it.
+        over = long_text(700)
+        response, _ = sidecar.request({**base, "id": "context-over", "task": "proofread", "text": over}, timeout=300)
+        record("context-over", "context_window_exceeded", response, input_chars=len(over))
+        tokens = (response.get("detail") or {}).get("token_count")
+        if not tokens:
+            return  # context-near cannot be sized, so it is reported as not run
         # A proofread answer repeats the input, so prompt plus answer is about twice the input.
         sentences = int(700 * (0.45 * context_size) / tokens)
         near = long_text(sentences)
         response, _ = sidecar.request({**base, "id": "context-near", "task": "proofread", "text": near,
-                                       "timeout_ms": 600_000})
+                                       "timeout_ms": 600_000}, timeout=900)
         similarity = difflib.SequenceMatcher(None, normalize(near), normalize(response.get("text", ""))).ratio()
         record("context-near", "ok", response, input_chars=len(near), output_chars=len(response.get("text", "")),
                estimated_input_tokens=round(tokens * sentences / 700), similarity=round(similarity, 4))
-    return results
+
+    probes = [
+        ("cancel-immediate", lambda: cancel("cancel-immediate", 0.0)),
+        ("cancel-mid-generation", lambda: cancel("cancel-mid-generation", 0.5)),
+        ("timeout-200ms", lambda: simple("timeout-200ms", "timeout", {}, timeout_ms=200)),
+        ("invalid-json", invalid_json),
+        ("invalid-task", lambda: simple("invalid-task", "invalid_request", {"task": "summarize"})),
+        ("invalid-empty-text", lambda: simple("invalid-empty-text", "invalid_request", {"text": ""})),
+        ("invalid-tone", lambda: simple("invalid-tone", "invalid_request", {"task": "tone", "tone": "angry"})),
+        ("unsupported-locale-fi-FI", lambda: simple("unsupported-locale-fi-FI", "unsupported_locale", {"locale": "fi-FI"})),
+        ("duplicate-id", duplicate),
+        ("context", context),
+    ]
+    for name, probe in probes:
+        try:
+            probe()
+        except Exception as error:  # a probe that breaks is reported, and the run goes on
+            errors[name] = type(error).__name__
+    return results, errors
+
+
+def late_model_calls(stderr):
+    """Model calls that ended after their reply (cancel or timeout), from the sidecar's id-free log lines."""
+    done = {}
+    for line in stderr:
+        if m := re.match(r"fm-sidecar req=(\d+) event=done ms=(\d+)", line):
+            done[m[1]] = int(m[2])
+    late = []
+    for line in stderr:
+        if m := re.match(r"fm-sidecar req=(\d+) event=late ms=(\d+) code=(\S+)", line):
+            late.append({"req": int(m[1]), "code": m[3], "model_call_ms": int(m[2]),
+                         "after_reply_ms": int(m[2]) - done[m[1]] if m[1] in done else None})
+    return late
+
+
+def checks(result, probe_errors):
+    """What must hold for exit 0. Every required probe is listed, whether it ran or not."""
+    by_id = {s["id"]: s for s in result["special"]}
+    probes = {name: {"ran": name in by_id, "pass": by_id.get(name, {}).get("pass", False)} for name in REQUIRED_PROBES}
+    answered = all(len(r["errors"]) == result["passes"] and all(e is None for e in r["errors"]) for r in result["cases"])
+    ok = (all(p["ran"] and p["pass"] for p in probes.values()) and answered
+          and not result["text_in_stderr"] and not result["aborted"])
+    return {"ok": ok, "probes": probes, "probe_errors": probe_errors, "all_cases_answered": answered,
+            "text_in_stderr": result["text_in_stderr"], "aborted": result["aborted"]}
 
 
 def environment():
@@ -230,19 +291,23 @@ def run(args):
     started = strftime("%Y-%m-%dT%H:%M:%SZ", gmtime())
     rows = {c["id"]: {**c, "outputs": [], "changes": [], "passes": [], "client_ms": [], "sidecar_ms": [], "errors": []}
             for c in cases}
-    for _ in range(args.passes):
-        for case in cases:
-            message = {"type": "generate", "id": case["id"], "task": case["task"], "text": case["input"],
-                       "locale": case["locale"], **({"tone": case["tone"]} if "tone" in case else {})}
-            response, client_ms = sidecar.request(message)
-            row = rows[case["id"]]
-            row["outputs"].append(response.get("text"))
-            row["changes"].append(response.get("changes"))
-            row["errors"].append(response.get("error"))
-            row["passes"].append(score(case, response.get("text")))
-            row["client_ms"].append(round(client_ms, 1))
-            row["sidecar_ms"].append(round(response.get("elapsed_ms", 0), 1))
-    special = special_cases(sidecar, status["context_size"])
+    special, probe_errors, aborted = [], {}, None
+    try:
+        for _ in range(args.passes):
+            for case in cases:
+                message = {"type": "generate", "id": case["id"], "task": case["task"], "text": case["input"],
+                           "locale": case["locale"], **({"tone": case["tone"]} if "tone" in case else {})}
+                response, client_ms = sidecar.request(message, timeout=300)
+                row = rows[case["id"]]
+                row["outputs"].append(response.get("text"))
+                row["changes"].append(response.get("changes"))
+                row["errors"].append(response.get("error"))
+                row["passes"].append(score(case, response.get("text")))
+                row["client_ms"].append(round(client_ms, 1))
+                row["sidecar_ms"].append(round(response.get("elapsed_ms", 0), 1))
+        special, probe_errors = special_cases(sidecar, status["context_size"])
+    except Exception as error:  # still write the report, and fail the run
+        aborted = type(error).__name__
     nettop = subprocess.run(NETTOP + [str(sidecar.proc.pid)], capture_output=True, text=True)
     network = sampler.stop()
     network["nettop"] = {"command": " ".join(NETTOP) + " <sidecar pid>", "exit_code": nettop.returncode,
@@ -253,20 +318,22 @@ def run(args):
         "started_utc": started, "finished_utc": strftime("%Y-%m-%dT%H:%M:%SZ", gmtime()),
         "environment": environment(), "status": status, "passes": args.passes,
         "cases": list(rows.values()), "special": special, "network": network,
-        "sidecar_stderr": sidecar.stderr,
+        "sidecar_stderr": sidecar.stderr, "aborted": aborted,
         "text_in_stderr": any(t in line for t in texts for line in sidecar.stderr),
     }
     result["latency"] = latency(result)
+    result["late_model_calls"] = late_model_calls(sidecar.stderr)
+    result["checks"] = checks(result, probe_errors)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(summary(result))
-    return 0
+    return 0 if result["checks"]["ok"] else 1
 
 
 def latency(result):
     """First request of the process, then warm median and p95 per language over every later request."""
     rows = result["cases"]
-    first = rows[0]["client_ms"][0]
+    first = rows[0]["client_ms"][0] if rows[0]["client_ms"] else None
 
     def warm_ms(keep):
         return [ms for n, r in enumerate(rows) if keep(r) for i, ms in enumerate(r["client_ms"]) if (n, i) != (0, 0)]
@@ -283,7 +350,8 @@ def summary(result):
         rows = [r for r in result["cases"] if r["lang"] == lang]
         for kind in ("error", "clean", "rewrite", "tone"):
             kind_rows = [r for r in rows if r["kind"] == kind]
-            per_pass = [sum(r["passes"][i] for r in kind_rows) for i in range(result["passes"])]
+            ran = min(len(r["passes"]) for r in kind_rows)  # fewer than `passes` if the run aborted
+            per_pass = [sum(r["passes"][i] for r in kind_rows) for i in range(ran)]
             lines.append(f"  {lang} {kind:8} pass per run: {per_pass} of {len(kind_rows)}")
         stable = sum(len({o for o in r["outputs"]}) == 1 for r in rows)
         lines.append(f"  {lang} outputs identical across passes: {stable}/{len(rows)}")
@@ -296,6 +364,14 @@ def summary(result):
     lines.append(f"  lsof samples {net['samples']} exit codes {net['exit_codes']} socket lines {len(net['output_lines'])}; "
                  f"nettop lines {len(net['nettop']['output'])}; sidecar peak RSS {net.get('sidecar_peak_rss_mib')} MiB; "
                  f"text in stderr {result['text_in_stderr']}")
+    for late in result.get("late_model_calls", []):
+        lines.append(f"  late model call req {late['req']}: ended {late['after_reply_ms']} ms after the reply, "
+                     f"code {late['code']}")
+    if "checks" in result:
+        c = result["checks"]
+        failed = [n for n, p in c["probes"].items() if not (p["ran"] and p["pass"])]
+        lines.append(f"  checks ok={c['ok']}: probes failed or not run {failed}, probe errors {c['probe_errors']}, "
+                     f"all cases answered {c['all_cases_answered']}, aborted {c['aborted']}")
     return "\n".join(lines)
 
 

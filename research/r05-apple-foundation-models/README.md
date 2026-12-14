@@ -15,7 +15,7 @@ Research sidecar for [#5](https://github.com/je-martinez/local-writing-assistant
 cd research/r05-apple-foundation-models
 swift build
 swift test                                   # no model needed: availability and generation are injected
-python3 -B eval/test_evaluate.py             # scoring self-checks, no model needed
+python3 -B eval/test_evaluate.py             # scoring and exit-code self-checks against stub sidecars, no model needed
 swift build -c release
 python3 -B eval/evaluate.py run --out results/run-1.json   # live; prints SKIP and exits 0 if the model is unavailable
 python3 -B eval/evaluate.py summary results/run-1.json
@@ -29,7 +29,7 @@ Run the live evaluation only in a host slot with no concurrent builds or inferen
 - `Sources/fm-sidecar/main.swift`: the executable, a stdin loop around `Sidecar`.
 - `Tests/SidecarCoreTests/`: Swift Testing tests against a fake backend.
 - `eval/cases.jsonl`: 20 synthetic cases, 10 English and 10 Spanish, written for this issue.
-- `eval/evaluate.py`: the live evaluation, network sampling and summary.
+- `eval/evaluate.py`: the live evaluation, network and memory sampling, and summary. It always writes the report. It exits 1 if a required probe failed or did not run, a case got no answer, the run aborted, or input or output text appeared in the sidecar's stderr; `checks` in the report says which.
 - `results/`: raw results of the live runs. They hold only the synthetic inputs and the model's outputs for them.
 
 ## Protocol
@@ -41,7 +41,7 @@ One JSON object per line in each direction. Every `generate` and `status` reques
 | `type` | Fields | Effect |
 | --- | --- | --- |
 | `generate` | `id`, `task` (`proofread`, `rewrite` or `tone`), `text`, `locale` (for example `en-US`, `es-ES`); optional `tone` (`formal` or `friendly`, default `formal`) and `timeout_ms` (default 120000) | Runs one task on a new `LanguageModelSession`. |
-| `cancel` | `id` of an in-flight `generate` | Cancels it. That request then answers `cancelled` with no text. An unknown or finished id is ignored and gets no response. |
+| `cancel` | `id` of an in-flight `generate` | That request answers `cancelled` at once, with no text. An unknown or finished id is ignored and gets no response. |
 | `status` | `id`; optional `locales` (list of identifiers) | Reports availability, supported languages, `supportsLocale` for each listed locale and the context size. |
 
 ```json
@@ -76,11 +76,13 @@ A failed request never carries `text` or `changes`. `text` and `changes` come fr
 | `rate_limited`, `timeout`, `concurrent_requests` | The matching SDK errors, and `timeout` also when `timeout_ms` passes. |
 | `decoding_failure` | `GeneratedContent.ParsingError`: the output did not fit the schema. |
 | `cancelled` | A `cancel` message, or Swift task cancellation. |
+
+A `cancel` or an expired `timeout_ms` sends the reply at once, without waiting for the model call to end. The model call is then cancelled cooperatively. A request cancelled before it reaches the model never calls it. If the model call finishes later anyway, its result is discarded and an id-free `event=late` log line records when it ended, so a cancelled or timed-out request never returns text. Until it unwinds, that call still occupies the model. In the live runs the SDK honoured cancellation.
 | `generation_failed` | Any other error. |
 
 ## Privacy
 
 - The sidecar uses only `SystemLanguageModel.default`. It never uses `PrivateCloudComputeLanguageModel`, has no fallback and makes no network calls of its own. Check with `grep -rnE "PrivateCloudCompute|URLSession|Network" Sources`, which finds nothing.
-- stderr gets one line per event with the id, timing and error code only, for example `fm-sidecar id=r1 event=done ms=812 code=ok`. Input and output text are never logged and no files are written. SDK error messages are dropped because they can quote the prompt. Ids should be opaque, because the sidecar logs them.
+- stderr gets one line per event with a sequence number that the sidecar assigns, the timing and the error code only, for example `fm-sidecar req=3 event=done ms=812 code=ok`. Wire ids are never logged, because the caller supplies them and they can carry text. Input and output text are never logged and no files are written. SDK error messages are dropped because they can quote the prompt.
 - User text goes only in the prompt, never in the session instructions.
-- The evaluation set is synthetic. During the run, `evaluate.py` samples the sidecar every 0.2 s with `lsof -nP -i -a -p <pid>` for internet sockets and `ps -o rss= -p <pid>` for resident memory. It takes one `nettop -P -L 1 -x -p <pid>` sample at the end. The model runs outside the sidecar process, so these samples cover the sidecar only.
+- The evaluation set is synthetic. During the run, `evaluate.py` samples the sidecar with `lsof -nP -i -a -p <pid>` for internet sockets and `ps -o rss= -p <pid>` for resident memory. It waits 0.2 s after each sample's two commands finish and records each sample's time. It takes one `nettop -P -L 1 -x -p <pid>` sample at the end. These samples cover the sidecar process only, not the system services that run the model.
