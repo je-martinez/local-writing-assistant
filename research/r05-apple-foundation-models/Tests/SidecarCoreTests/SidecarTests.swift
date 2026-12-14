@@ -10,7 +10,7 @@ struct FakeBackend: ModelBackend {
     var availability: SystemLanguageModel.Availability = .available
     var languages: Set<String> = ["en", "es"]
     var delay: Duration = .zero
-    var ignoresCancellation = false
+    var gate: Gate?  // when set, generate signals entry, then waits for release and ignores cancellation
     var error: (any Error)?
     var output = Edit(text: "Synthetic output.", changes: ["synthetic change"])
     var calls = Calls()
@@ -21,11 +21,9 @@ struct FakeBackend: ModelBackend {
 
     func generate(task: WritingTask, text: String, locale: Locale, tone: Tone) async throws -> Edit {
         calls.count.withLock { $0 += 1 }
-        if ignoresCancellation {
-            let ms = Int(delay / .milliseconds(1))
-            await withCheckedContinuation { done in
-                DispatchQueue.global().asyncAfter(deadline: .now() + .milliseconds(ms)) { done.resume() }
-            }
+        if let gate {
+            gate.entered.signal()
+            await waitFor(gate.release)
         } else {
             try await Task.sleep(for: delay)
         }
@@ -36,6 +34,30 @@ struct FakeBackend: ModelBackend {
 
 final class Calls: Sendable {
     let count = Mutex(0)
+}
+
+final class Gate: Sendable {
+    let entered = DispatchSemaphore(value: 0)
+    let release = DispatchSemaphore(value: 0)
+}
+
+/// Waits for a semaphore without blocking the Swift concurrency pool, and without honouring cancellation.
+func waitFor(_ semaphore: DispatchSemaphore) async {
+    await withCheckedContinuation { done in
+        DispatchQueue.global().async { semaphore.wait(); done.resume() }
+    }
+}
+
+func sidecar(_ backend: FakeBackend, _ capture: Capture, maxRunning: Int = Sidecar.defaultMaxRunning) -> Sidecar {
+    Sidecar(backend: backend, maxRunning: maxRunning,
+            emit: { data in capture.lines.withLock { $0.append(data) } },
+            log: { line in capture.logs.withLock { $0.append(line) } })
+}
+
+/// Polls until `condition` holds, for at most 2 s.
+func eventually(_ condition: () -> Bool) async throws {
+    let deadline = ContinuousClock.now + .seconds(2)
+    while !condition() && ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(5)) }
 }
 
 extension Sidecar {
@@ -156,19 +178,62 @@ func everyUnavailableReasonIsTyped(reason: SystemLanguageModel.Availability.Unav
     (nil, .timeout),
 ])
 func nonCooperativeBackendDoesNotDelayTheReply(cancel: String?, code: ErrorCode) async throws {
-    // The backend ignores cancellation and returns text after 1 s. The reply must not wait for it,
-    // and the late text must never be emitted.
-    let backend = FakeBackend(delay: .seconds(1), ignoresCancellation: true)
+    // The backend is inside generate, ignoring cancellation, until the test releases it.
+    // The reply must not wait for it, and the late text must never be emitted.
+    let gate = Gate()
+    let capture = Capture()
+    let sidecar = sidecar(FakeBackend(gate: gate), capture)
+    await sidecar.handle(generate("r1", extra: cancel == nil ? #","timeout_ms":50"# : ""))
+    await waitFor(gate.entered)
     let started = ContinuousClock.now
-    let request = generate("r1", extra: cancel == nil ? #","timeout_ms":50"# : "")
-    let capture = await run(backend, cancel.map { [request, $0] } ?? [request])
+    if let cancel { await sidecar.handle(cancel) }
+    try await eventually { !capture.responses.isEmpty }
     #expect(ContinuousClock.now - started < .milliseconds(500), "the reply waited for the backend")
     expectError(try #require(capture.responses.first), code)
-    try await Task.sleep(for: .milliseconds(1300))
-    #expect(backend.calls.count.withLock { $0 } == 1, "the backend did run and finish")
+    gate.release.signal()
+    #expect(await sidecar.drain() == 0, "drain waits for the released call")
     #expect(capture.responses.count == 1, "the late result must be discarded")
     let late = capture.logs.withLock { $0 }.filter { $0.contains("event=late") }
-    #expect(late.count == 1 && late[0].hasPrefix("req=1 event=late ms=") && late[0].hasSuffix("code=ok"), "\(late)")
+    #expect(late.count == 1 && late[0].hasPrefix("req=1 event=late after_reply_ms=")
+            && late[0].hasSuffix("entered_model=true code=ok"), "\(late)")
+}
+
+@Test func drainAccountsForASuspendedBackend() async throws {
+    let gate = Gate()
+    let capture = Capture()
+    let sidecar = sidecar(FakeBackend(gate: gate), capture)
+    await sidecar.handle(generate("r1"))
+    await waitFor(gate.entered)
+    await sidecar.handle(#"{"type":"cancel","id":"r1"}"#)
+    // Replied but still running: drain waits for it, then gives up after its grace period.
+    #expect(await sidecar.drain(grace: .milliseconds(100)) == 1)
+    #expect(capture.logs.withLock { $0 }.last == "event=drain abandoned=1")
+    // Released while drain waits: it is no longer abandoned.
+    DispatchQueue.global().asyncAfter(deadline: .now() + .milliseconds(50)) { gate.release.signal() }
+    #expect(await sidecar.drain(grace: .seconds(2)) == 0)
+    expectError(try #require(capture.responses.first), .cancelled)
+    #expect(capture.responses.count == 1)
+}
+
+@Test func cancelledCallsStillCountTowardTheLimit() async throws {
+    let gate = Gate()
+    let capture = Capture()
+    let sidecar = sidecar(FakeBackend(gate: gate), capture, maxRunning: 2)
+    for id in ["r1", "r2"] {
+        await sidecar.handle(generate(id))
+        await waitFor(gate.entered)
+        await sidecar.handle(#"{"type":"cancel","id":"\#(id)"}"#)
+    }
+    await sidecar.handle(generate("r3"))
+    let responses = capture.responses
+    #expect(responses.count == 3)
+    expectError(responses[2], .busy)
+    // Once the stuck calls end, new requests run again.
+    for _ in 0..<3 { gate.release.signal() }
+    #expect(await sidecar.drain() == 0)
+    await sidecar.handle(generate("r4"))
+    #expect(await sidecar.drain() == 0)
+    #expect(capture.responses.last?["ok"] as? Bool == true)
 }
 
 @Test func cancelledRequestNeverEntersTheModel() async throws {
@@ -259,7 +324,7 @@ func sdkErrorsMapToTypedCodes(error: any Error, code: ErrorCode) async throws {
     ])
     #expect(capture.responses.contains { $0["id"] as? String == "SECRET-ID\nfm-sidecar forged line" }, "the id still round-trips")
     let logs = capture.logs.withLock { $0 }
-    #expect(logs.count == 9, "start and done for three requests, two cancels, one late model call: \(logs)")
+    #expect(logs.count == 10, "start and done for three requests, two cancels, one late model call, drain: \(logs)")
     for line in logs {
         #expect(!line.contains("SECRET") && !line.contains("forged") && !line.contains("r1") && !line.contains("r2"),
                 "log line leaks text or an id: \(line)")

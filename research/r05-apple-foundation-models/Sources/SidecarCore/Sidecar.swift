@@ -5,6 +5,8 @@ import FoundationModels
 /// Logs carry only a sidecar-generated sequence number, timings and error codes: never text, never wire ids.
 public actor Sidecar {
     public static let defaultTimeoutMs = 120_000
+    /// Model calls allowed at once, counting cancelled ones that have not unwound yet.
+    public static let defaultMaxRunning = 4
 
     struct Pending {
         let seq: Int
@@ -16,12 +18,17 @@ public actor Sidecar {
     let backend: any ModelBackend
     let emit: @Sendable (Data) -> Void
     let log: @Sendable (String) -> Void
+    let maxRunning: Int
+    /// Requests still waiting for their reply, by wire id.
     var inFlight: [String: Pending] = [:]
+    /// Every model call until it actually ends, by sequence number, with the time its reply went out.
+    var running: [Int: ContinuousClock.Instant?] = [:]
     var nextSeq = 0
-    var drainWaiters: [CheckedContinuation<Void, Never>] = []
 
-    public init(backend: any ModelBackend, emit: @escaping @Sendable (Data) -> Void, log: @escaping @Sendable (String) -> Void) {
+    public init(backend: any ModelBackend, maxRunning: Int = defaultMaxRunning,
+                emit: @escaping @Sendable (Data) -> Void, log: @escaping @Sendable (String) -> Void) {
         self.backend = backend
+        self.maxRunning = maxRunning
         self.emit = emit
         self.log = log
     }
@@ -43,12 +50,16 @@ public actor Sidecar {
         }
     }
 
-    /// Waits until every in-flight request has replied, for a clean exit at end of input.
-    /// It does not wait for a backend that ignores cancellation: its late result is discarded.
-    public func drain() async {
-        while !inFlight.isEmpty {
-            await withCheckedContinuation { drainWaiters.append($0) }
+    /// At end of input: waits up to `grace` for every model call, including cancelled ones still
+    /// unwinding, then returns and logs only how many it abandons.
+    @discardableResult
+    public func drain(grace: Duration = .seconds(10)) async -> Int {
+        let deadline = ContinuousClock.now + grace
+        while !running.isEmpty && ContinuousClock.now < deadline {
+            try? await Task.sleep(for: .milliseconds(10))
         }
+        log("event=drain abandoned=\(running.count)")
+        return running.count
     }
 
     func status(_ request: Request) -> Response {
@@ -72,6 +83,7 @@ public actor Sidecar {
         guard !id.isEmpty, let task = request.task, let text = request.text, !text.isEmpty,
               let localeId = request.locale, !localeId.isEmpty
         else { return send(.failure(id, .invalidRequest)) }
+        guard running.count < maxRunning else { return send(.failure(id, .busy)) }
         let timeoutMs = request.timeout_ms ?? Self.defaultTimeoutMs
         let locale = Locale(identifier: localeId)
         let tone = request.tone ?? .formal
@@ -79,26 +91,30 @@ public actor Sidecar {
         nextSeq += 1
         let seq = nextSeq
         var pending = Pending(seq: seq, started: ContinuousClock.now)
+        running[seq] = .some(nil)
         log("req=\(seq) event=start task=\(task.rawValue)")
         // Both tasks inherit actor isolation, so neither runs before `inFlight[id]` is set below.
         pending.generation = Task {
-            let started = ContinuousClock.now
+            var enteredModel = false
             var response: Response
             do {
                 // Availability and locale are checked before every request: the model can become unavailable at any time.
                 if case .unavailable(let reason) = backend.availability { throw errorCode(for: reason) }
                 guard backend.supportsLocale(locale) else { throw ErrorCode.unsupportedLocale }
                 try Task.checkCancellation()  // never enter the SDK for a request already cancelled
+                enteredModel = true
                 let edit = try await backend.generate(task: task, text: text, locale: locale, tone: tone)
                 response = Response(id: id, ok: true, text: edit.text, changes: edit.changes)
             } catch {
                 let (code, detail) = mapError(error)
                 response = .failure(id, code, detail: detail)
             }
-            if !complete(id, seq, response) {
-                // The reply already went out (cancel or timeout); record when the model call actually ended.
-                log("req=\(seq) event=late ms=\(Int((ContinuousClock.now - started) / .milliseconds(1))) code=\(response.error?.rawValue ?? "ok")")
+            if !complete(id, seq, response), let repliedAt = running[seq] ?? nil {
+                // The reply already went out (cancel or timeout); record how long after it the call ended.
+                let ms = (ContinuousClock.now - repliedAt) / .milliseconds(1)
+                log("req=\(seq) event=late after_reply_ms=\(String(format: "%.1f", ms)) entered_model=\(enteredModel) code=\(response.error?.rawValue ?? "ok")")
             }
+            running[seq] = nil
         }
         // The timeout replies on its own, without waiting for the backend to unwind.
         pending.timer = Task {
@@ -114,6 +130,7 @@ public actor Sidecar {
     func complete(_ id: String, _ seq: Int, _ reply: Response) -> Bool {
         guard let pending = inFlight[id], pending.seq == seq else { return false }
         inFlight[id] = nil
+        running[seq] = ContinuousClock.now
         pending.generation?.cancel()
         pending.timer?.cancel()
         var response = reply
@@ -121,10 +138,6 @@ public actor Sidecar {
         response.elapsed_ms = Double(elapsed.components.seconds) * 1000 + Double(elapsed.components.attoseconds) / 1e15
         log("req=\(seq) event=done ms=\(Int(response.elapsed_ms ?? 0)) code=\(response.error?.rawValue ?? "ok")")
         send(response)
-        if inFlight.isEmpty {
-            drainWaiters.forEach { $0.resume() }
-            drainWaiters.removeAll()
-        }
         return true
     }
 

@@ -1,7 +1,8 @@
 import Foundation
 import SidecarCore
 
-// JSON Lines on stdin and stdout. stderr gets ids, timings and error codes only, never text.
+// JSON Lines on stdin and stdout. stderr gets sequence numbers, timings, error codes and counts only:
+// never text, never wire ids. At end of input, model calls get a bounded wait before exit.
 let stdout = FileHandle.standardOutput
 let stderr = FileHandle.standardError
 let sidecar = Sidecar(

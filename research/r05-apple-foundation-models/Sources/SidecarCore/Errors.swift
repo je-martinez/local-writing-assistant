@@ -12,6 +12,7 @@ public enum ErrorCode: String, Codable, Sendable, Error {
     // Request validation
     case invalidRequest = "invalid_request"
     case duplicateId = "duplicate_id"
+    case busy  // too many model calls still running, counting cancelled ones not yet unwound
     case unsupportedLocale = "unsupported_locale"
     // Generation
     case guardrailViolation = "guardrail_violation"
