@@ -1,0 +1,1364 @@
+{
+ "started_utc": "2026-12-14T22:48:36Z",
+ "finished_utc": "2026-12-14T22:51:20Z",
+ "environment": {
+  "macos": "27.2.1",
+  "macos_build": "26B131",
+  "chip": "Apple M2 Max",
+  "memory_gb": 32,
+  "sdk": "27.2",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "python": "3.13.5"
+ },
+ "status": {
+  "availability": "available",
+  "context_size": 8192,
+  "id": "status",
+  "locale_supported": {
+   "en-GB": true,
+   "en-US": true,
+   "es-419": true,
+   "es-ES": true,
+   "es-MX": true,
+   "es-US": true,
+   "fi-FI": false,
+   "fr-FR": true,
+   "ja-JP": true,
+   "sw-KE": false
+  },
+  "ok": true,
+  "supported_languages": [
+   "da",
+   "de",
+   "en",
+   "en-AU",
+   "en-GB",
+   "en-IN",
+   "es",
+   "es-419",
+   "es-US",
+   "fr",
+   "fr-CA",
+   "it",
+   "ja",
+   "ko",
+   "nb",
+   "nl",
+   "pt",
+   "pt-PT",
+   "sv",
+   "tr",
+   "vi",
+   "zh",
+   "zh-HK",
+   "zh-TW"
+  ],
+  "type": "status"
+ },
+ "passes": 3,
+ "cases": [
+  {
+   "id": "en-p01",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "error",
+   "input": "The reports was sent to the manager on Monday.",
+   "references": [
+    "The reports were sent to the manager on Monday.",
+    "The report was sent to the manager on Monday."
+   ],
+   "outputs": [
+    "The report was sent to the manager on Monday.",
+    "The report was sent to the manager on Monday.",
+    "The report was sent to the manager on Monday."
+   ],
+   "changes": [
+    [
+     "changed 'reports' to 'report'"
+    ],
+    [
+     "changed 'reports' to 'report'"
+    ],
+    [
+     "changed 'reports' to 'report'"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    1179.6,
+    816.1,
+    793.2
+   ],
+   "sidecar_ms": [
+    1179.4,
+    815.9,
+    793.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-p02",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "error",
+   "input": "We need to recieve the signed contract before Friday.",
+   "references": [
+    "We need to receive the signed contract before Friday."
+   ],
+   "outputs": [
+    "We need to receive the signed contract before Friday.",
+    "We need to receive the signed contract before Friday.",
+    "We need to receive the signed contract before Friday."
+   ],
+   "changes": [
+    [
+     "spell: recieve -> receive"
+    ],
+    [
+     "spell: recieve -> receive"
+    ],
+    [
+     "spell: recieve -> receive"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    785.6,
+    794.7,
+    793.9
+   ],
+   "sidecar_ms": [
+    785.4,
+    794.5,
+    793.7
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-p03",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "error",
+   "input": "Your going to love the new dashboard design.",
+   "references": [
+    "You're going to love the new dashboard design.",
+    "You are going to love the new dashboard design."
+   ],
+   "outputs": [
+    "You're going to love the new dashboard design.",
+    "You're going to love the new dashboard design.",
+    "You're going to love the new dashboard design."
+   ],
+   "changes": [
+    [
+     "contraction",
+     "you're"
+    ],
+    [
+     "contraction",
+     "you're"
+    ],
+    [
+     "contraction",
+     "you're"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    696.1,
+    688.6,
+    702.3
+   ],
+   "sidecar_ms": [
+    695.8,
+    688.4,
+    702.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-p04",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "error",
+   "input": "The team finished they're review of the budget.",
+   "references": [
+    "The team finished their review of the budget."
+   ],
+   "outputs": [
+    "The team finished their review of the budget.",
+    "The team finished their review of the budget.",
+    "The team finished their review of the budget."
+   ],
+   "changes": [
+    [
+     "changed 'they're' to 'their'"
+    ],
+    [
+     "changed 'they're' to 'their'"
+    ],
+    [
+     "changed 'they're' to 'their'"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    810.0,
+    811.2,
+    814.6
+   ],
+   "sidecar_ms": [
+    809.8,
+    810.9,
+    814.4
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-p05",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "error",
+   "input": "He should of called the client yesterday.",
+   "references": [
+    "He should have called the client yesterday."
+   ],
+   "outputs": [
+    "He should have called the client yesterday.",
+    "He should have called the client yesterday.",
+    "He should have called the client yesterday."
+   ],
+   "changes": [
+    [
+     "should have called"
+    ],
+    [
+     "should have called"
+    ],
+    [
+     "should have called"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    635.7,
+    610.8,
+    619.7
+   ],
+   "sidecar_ms": [
+    635.5,
+    610.6,
+    619.4
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-c01",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "clean",
+   "input": "The meeting with Dana starts at 9:30 in room B.",
+   "outputs": [
+    "The meeting with Dana starts at 9:30 in room B.",
+    "The meeting with Dana starts at 9:30 in room B.",
+    "The meeting with Dana starts at 9:30 in room B."
+   ],
+   "changes": [
+    [],
+    [],
+    []
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    652.0,
+    659.4,
+    641.8
+   ],
+   "sidecar_ms": [
+    651.8,
+    659.2,
+    641.5
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-c02",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "proofread",
+   "kind": "clean",
+   "input": "Run `cargo test` before you open the pull request.",
+   "outputs": [
+    "Run `cargo test` before you open the pull request.",
+    "Run `cargo test` before you open the pull request.",
+    "Run `cargo test` before you open the pull request."
+   ],
+   "changes": [
+    [
+     "missing period"
+    ],
+    [
+     "missing period"
+    ],
+    [
+     "missing period"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    713.1,
+    723.1,
+    716.9
+   ],
+   "sidecar_ms": [
+    712.8,
+    722.9,
+    716.7
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-r01",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "rewrite",
+   "kind": "rewrite",
+   "input": "In order to be able to make a decision, we will need to have a meeting at some point next week.",
+   "keep": [
+    "decision",
+    "week"
+   ],
+   "outputs": [
+    "We need a meeting next week to decide.",
+    "We need a meeting next week to decide.",
+    "We need a meeting next week to decide."
+   ],
+   "changes": [
+    [
+     "shortened",
+     "removed repetition"
+    ],
+    [
+     "shortened",
+     "removed repetition"
+    ],
+    [
+     "shortened",
+     "removed repetition"
+    ]
+   ],
+   "passes": [
+    false,
+    false,
+    false
+   ],
+   "client_ms": [
+    826.7,
+    780.7,
+    783.2
+   ],
+   "sidecar_ms": [
+    826.5,
+    780.5,
+    783.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-r02",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "rewrite",
+   "kind": "rewrite",
+   "input": "Due to the fact that the server was down, the release of version 2.4 was postponed until Thursday.",
+   "keep": [
+    "server",
+    "2.4",
+    "Thursday"
+   ],
+   "outputs": [
+    "The release of version 2.4 was postponed to Thursday because the server was down.",
+    "The release of version 2.4 was postponed to Thursday because the server was down.",
+    "The release of version 2.4 was postponed to Thursday because the server was down."
+   ],
+   "changes": [
+    [
+     "server down",
+     "version 2.4",
+     "date changed"
+    ],
+    [
+     "server down",
+     "version 2.4",
+     "date changed"
+    ],
+    [
+     "server down",
+     "version 2.4",
+     "date changed"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    955.8,
+    1019.8,
+    975.5
+   ],
+   "sidecar_ms": [
+    955.5,
+    1019.6,
+    975.3
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "en-t01",
+   "lang": "en",
+   "locale": "en-US",
+   "task": "tone",
+   "tone": "formal",
+   "kind": "tone",
+   "input": "hey, can u send me the invoice for march asap? thx",
+   "keep": [
+    "invoice",
+    "March"
+   ],
+   "forbid": [
+    "hey",
+    "u",
+    "thx"
+   ],
+   "outputs": [
+    "Hello, could you please send me the invoice for March as soon as possible? Thank you.",
+    "Hello, could you please send me the invoice for March as soon as possible? Thank you.",
+    "Hello, could you please send me the invoice for March as soon as possible? Thank you."
+   ],
+   "changes": [
+    [
+     "formal greeting",
+     "corrected abbreviation",
+     "added formality",
+     "specified month and date"
+    ],
+    [
+     "formal greeting",
+     "corrected abbreviation",
+     "added formality",
+     "specified month and date"
+    ],
+    [
+     "formal greeting",
+     "corrected abbreviation",
+     "added formality",
+     "specified month and date"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    1156.5,
+    1138.3,
+    1144.6
+   ],
+   "sidecar_ms": [
+    1156.3,
+    1138.1,
+    1144.5
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-p01",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "error",
+   "input": "Los documentos fue enviados ayer por la tarde.",
+   "references": [
+    "Los documentos fueron enviados ayer por la tarde.",
+    "El documento fue enviado ayer por la tarde."
+   ],
+   "outputs": [
+    "Los documentos fueron enviados ayer por la tarde.",
+    "Los documentos fueron enviados ayer por la tarde.",
+    "Los documentos fueron enviados ayer por la tarde."
+   ],
+   "changes": [
+    [
+     "se cambió 'fue' por 'fueron'"
+    ],
+    [
+     "se cambió 'fue' por 'fueron'"
+    ],
+    [
+     "se cambió 'fue' por 'fueron'"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    866.6,
+    887.7,
+    871.9
+   ],
+   "sidecar_ms": [
+    866.5,
+    886.8,
+    871.6
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-p02",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "error",
+   "input": "Ayer fuimos al cine y despues cenamos en casa.",
+   "references": [
+    "Ayer fuimos al cine y después cenamos en casa."
+   ],
+   "outputs": [
+    "Ayer fuimos al cine y después cenamos en casa.",
+    "Ayer fuimos al cine y después cenamos en casa.",
+    "Ayer fuimos al cine y después cenamos en casa."
+   ],
+   "changes": [
+    [
+     "cambiar "
+    ],
+    [
+     "cambiar "
+    ],
+    [
+     "cambiar "
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    1043.4,
+    1036.1,
+    997.8
+   ],
+   "sidecar_ms": [
+    1043.2,
+    1035.9,
+    997.6
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-p03",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "error",
+   "input": "Habían muchas personas en la reunión de ayer.",
+   "references": [
+    "Había muchas personas en la reunión de ayer."
+   ],
+   "outputs": [
+    "Habían muchas personas en la reunión de ayer.",
+    "Habían muchas personas en la reunión de ayer.",
+    "Habían muchas personas en la reunión de ayer."
+   ],
+   "changes": [
+    [],
+    [],
+    []
+   ],
+   "passes": [
+    false,
+    false,
+    false
+   ],
+   "client_ms": [
+    566.3,
+    539.9,
+    554.6
+   ],
+   "sidecar_ms": [
+    566.1,
+    539.6,
+    554.4
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-p04",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "error",
+   "input": "La problema principal es la falta de tiempo.",
+   "references": [
+    "El problema principal es la falta de tiempo."
+   ],
+   "outputs": [
+    "El problema principal es la falta de tiempo.",
+    "El problema principal es la falta de tiempo.",
+    "El problema principal es la falta de tiempo."
+   ],
+   "changes": [
+    [
+     "El error de ortografía 'La' fue corregido a 'El'."
+    ],
+    [
+     "El error de ortografía 'La' fue corregido a 'El'."
+    ],
+    [
+     "El error de ortografía 'La' fue corregido a 'El'."
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    1089.4,
+    1136.0,
+    1127.8
+   ],
+   "sidecar_ms": [
+    1089.1,
+    1135.8,
+    1127.5
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-p05",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "error",
+   "input": "No se porque el informe no esta listo.",
+   "references": [
+    "No sé por qué el informe no está listo."
+   ],
+   "outputs": [
+    "No se porque el informe no está listo.",
+    "No se porque el informe no está listo.",
+    "No se porque el informe no está listo."
+   ],
+   "changes": [
+    [
+     "se → se",
+     "esta → está"
+    ],
+    [
+     "se → se",
+     "esta → está"
+    ],
+    [
+     "se → se",
+     "esta → está"
+    ]
+   ],
+   "passes": [
+    false,
+    false,
+    false
+   ],
+   "client_ms": [
+    827.2,
+    786.4,
+    787.4
+   ],
+   "sidecar_ms": [
+    827.0,
+    786.1,
+    787.2
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-c01",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "clean",
+   "input": "La reunión con Marta empieza a las 9:30 en la sala B.",
+   "outputs": [
+    "La reunión con Marta empieza a las 9:30 en la sala B.",
+    "La reunión con Marta empieza a las 9:30 en la sala B.",
+    "La reunión con Marta empieza a las 9:30 en la sala B."
+   ],
+   "changes": [
+    [],
+    [],
+    []
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    648.2,
+    643.8,
+    662.1
+   ],
+   "sidecar_ms": [
+    648.0,
+    643.5,
+    661.8
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-c02",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "proofread",
+   "kind": "clean",
+   "input": "Ejecuta `cargo test` antes de abrir la pull request.",
+   "outputs": [
+    "Ejecuta `cargo test` antes de abrir la pull request.",
+    "Ejecuta `cargo test` antes de abrir la pull request.",
+    "Ejecuta `cargo test` antes de abrir la pull request."
+   ],
+   "changes": [
+    [],
+    [],
+    []
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    648.8,
+    654.7,
+    679.2
+   ],
+   "sidecar_ms": [
+    648.5,
+    654.5,
+    679.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-r01",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "rewrite",
+   "kind": "rewrite",
+   "input": "Con el objetivo de poder tomar una decisión, vamos a tener que hacer una reunión en algún momento de la semana que viene.",
+   "keep": [
+    "decisión",
+    "semana"
+   ],
+   "outputs": [
+    "Necesitamos una reunión esta semana para decidir.",
+    "Necesitamos una reunión esta semana para decidir.",
+    "Necesitamos una reunión esta semana para decidir."
+   ],
+   "changes": [
+    [
+     "eliminar",
+     "palabras",
+     "repetitivas"
+    ],
+    [
+     "eliminar",
+     "palabras",
+     "repetitivas"
+    ],
+    [
+     "eliminar",
+     "palabras",
+     "repetitivas"
+    ]
+   ],
+   "passes": [
+    false,
+    false,
+    false
+   ],
+   "client_ms": [
+    903.3,
+    929.7,
+    924.2
+   ],
+   "sidecar_ms": [
+    903.1,
+    929.4,
+    924.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-r02",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "rewrite",
+   "kind": "rewrite",
+   "input": "Debido al hecho de que el servidor no funcionaba, el lanzamiento de la versión 2.4 se aplazó hasta el jueves.",
+   "keep": [
+    "servidor",
+    "2.4",
+    "jueves"
+   ],
+   "outputs": [
+    "El lanzamiento de la versión 2.4 se aplazó hasta el jueves debido al fallo del servidor.",
+    "El lanzamiento de la versión 2.4 se aplazó hasta el jueves debido al fallo del servidor.",
+    "El lanzamiento de la versión 2.4 se aplazó hasta el jueves debido al fallo del servidor."
+   ],
+   "changes": [
+    [
+     "se eliminaron detalles adicionales",
+     "se cambió 'hasta el jueves' a una oración más directa"
+    ],
+    [
+     "se eliminaron detalles adicionales",
+     "se cambió 'hasta el jueves' a una oración más directa"
+    ],
+    [
+     "se eliminaron detalles adicionales",
+     "se cambió 'hasta el jueves' a una oración más directa"
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    1322.7,
+    1330.3,
+    1302.2
+   ],
+   "sidecar_ms": [
+    1322.4,
+    1330.0,
+    1302.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "es-t01",
+   "lang": "es",
+   "locale": "es-ES",
+   "task": "tone",
+   "tone": "formal",
+   "kind": "tone",
+   "input": "oye, ¿me pasas la factura de marzo cuanto antes? gracias",
+   "keep": [
+    "factura",
+    "marzo"
+   ],
+   "forbid": [
+    "oye"
+   ],
+   "outputs": [
+    "Hola, ¿me podrías facilitarte la factura de marzo cuanto antes? Gracias.",
+    "Hola, ¿me podrías facilitarte la factura de marzo cuanto antes? Gracias.",
+    "Hola, ¿me podrías facilitarte la factura de marzo cuanto antes? Gracias."
+   ],
+   "changes": [
+    [
+     "Cambiar 'oye' por 'Hola'.",
+     "Cambiar 'pasas' por 'podrías facilitar'.",
+     "Cambiar 'cuanto antes' por 'cuanto antes'.",
+     "Cambiar 'gracias' por '. Gracias'."
+    ],
+    [
+     "Cambiar 'oye' por 'Hola'.",
+     "Cambiar 'pasas' por 'podrías facilitar'.",
+     "Cambiar 'cuanto antes' por 'cuanto antes'.",
+     "Cambiar 'gracias' por '. Gracias'."
+    ],
+    [
+     "Cambiar 'oye' por 'Hola'.",
+     "Cambiar 'pasas' por 'podrías facilitar'.",
+     "Cambiar 'cuanto antes' por 'cuanto antes'.",
+     "Cambiar 'gracias' por '. Gracias'."
+    ]
+   ],
+   "passes": [
+    true,
+    true,
+    true
+   ],
+   "client_ms": [
+    2071.8,
+    2122.0,
+    2138.7
+   ],
+   "sidecar_ms": [
+    2071.6,
+    2121.7,
+    2138.5
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "special": [
+  {
+   "id": "cancel-immediate",
+   "expect": "cancelled",
+   "ok": false,
+   "error": "cancelled",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": 0.589708,
+   "pass": true,
+   "cancel_to_response_ms": 0.7
+  },
+  {
+   "id": "cancel-stale-mid-generation",
+   "expect": "cancelled",
+   "ok": false,
+   "error": "cancelled",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": 510.253875,
+   "pass": true,
+   "cancel_to_response_ms": 0.3
+  },
+  {
+   "id": "timeout-200ms",
+   "expect": "timeout",
+   "ok": false,
+   "error": "timeout",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": 211.215709,
+   "pass": true
+  },
+  {
+   "id": "invalid-json",
+   "expect": "invalid_request",
+   "ok": false,
+   "error": "invalid_request",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": null,
+   "pass": true
+  },
+  {
+   "id": "invalid-task",
+   "expect": "invalid_request",
+   "ok": false,
+   "error": "invalid_request",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": null,
+   "pass": true
+  },
+  {
+   "id": "invalid-empty-text",
+   "expect": "invalid_request",
+   "ok": false,
+   "error": "invalid_request",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": null,
+   "pass": true
+  },
+  {
+   "id": "invalid-tone",
+   "expect": "invalid_request",
+   "ok": false,
+   "error": "invalid_request",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": null,
+   "pass": true
+  },
+  {
+   "id": "unsupported-locale-fi-FI",
+   "expect": "unsupported_locale",
+   "ok": false,
+   "error": "unsupported_locale",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": 0.266791,
+   "pass": true
+  },
+  {
+   "id": "duplicate-id (second)",
+   "expect": "duplicate_id",
+   "ok": false,
+   "error": "duplicate_id",
+   "detail": null,
+   "has_text": false,
+   "elapsed_ms": null,
+   "pass": true
+  },
+  {
+   "id": "duplicate-id (first)",
+   "expect": "ok",
+   "ok": true,
+   "error": null,
+   "detail": null,
+   "has_text": true,
+   "elapsed_ms": 568.118541,
+   "pass": true
+  },
+  {
+   "id": "context-over",
+   "expect": "context_window_exceeded",
+   "ok": false,
+   "error": "context_window_exceeded",
+   "detail": {
+    "context_size": 8192,
+    "token_count": 13422
+   },
+   "has_text": false,
+   "elapsed_ms": 5458.484167,
+   "pass": true,
+   "input_chars": 59391
+  },
+  {
+   "id": "context-near",
+   "expect": "ok",
+   "ok": true,
+   "error": null,
+   "detail": null,
+   "has_text": true,
+   "elapsed_ms": 101901.56995800001,
+   "pass": true,
+   "input_chars": 16211,
+   "output_chars": 16212,
+   "estimated_input_tokens": 3681,
+   "similarity": 0.9837
+  }
+ ],
+ "network": {
+  "command": "lsof -nP -i -a -p <sidecar pid>",
+  "interval_s": 0.2,
+  "samples": 702,
+  "exit_codes": {
+   "1": 702
+  },
+  "output_lines": [],
+  "sidecar_peak_rss_mib": 26.6,
+  "rss_command": "ps -o rss= -p <sidecar pid>",
+  "nettop": {
+   "command": "nettop -P -L 1 -x -p <sidecar pid>",
+   "exit_code": 0,
+   "output": [
+    "time,,interface,state,bytes_in,bytes_out,rx_dupe,rx_ooo,re-tx,rtt_avg,rcvsize,tx_win,tc_class,tc_mgt,cc_algo,P,C,R,W,arch,"
+   ]
+  }
+ },
+ "sidecar_stderr": [
+  "fm-sidecar id=en-p01 event=start task=proofread\n",
+  "fm-sidecar id=en-p01 event=done ms=1179 code=ok\n",
+  "fm-sidecar id=en-p02 event=start task=proofread\n",
+  "fm-sidecar id=en-p02 event=done ms=785 code=ok\n",
+  "fm-sidecar id=en-p03 event=start task=proofread\n",
+  "fm-sidecar id=en-p03 event=done ms=695 code=ok\n",
+  "fm-sidecar id=en-p04 event=start task=proofread\n",
+  "fm-sidecar id=en-p04 event=done ms=809 code=ok\n",
+  "fm-sidecar id=en-p05 event=start task=proofread\n",
+  "fm-sidecar id=en-p05 event=done ms=635 code=ok\n",
+  "fm-sidecar id=en-c01 event=start task=proofread\n",
+  "fm-sidecar id=en-c01 event=done ms=651 code=ok\n",
+  "fm-sidecar id=en-c02 event=start task=proofread\n",
+  "fm-sidecar id=en-c02 event=done ms=712 code=ok\n",
+  "fm-sidecar id=en-r01 event=start task=rewrite\n",
+  "fm-sidecar id=en-r01 event=done ms=826 code=ok\n",
+  "fm-sidecar id=en-r02 event=start task=rewrite\n",
+  "fm-sidecar id=en-r02 event=done ms=955 code=ok\n",
+  "fm-sidecar id=en-t01 event=start task=tone\n",
+  "fm-sidecar id=en-t01 event=done ms=1156 code=ok\n",
+  "fm-sidecar id=es-p01 event=start task=proofread\n",
+  "fm-sidecar id=es-p01 event=done ms=866 code=ok\n",
+  "fm-sidecar id=es-p02 event=start task=proofread\n",
+  "fm-sidecar id=es-p02 event=done ms=1043 code=ok\n",
+  "fm-sidecar id=es-p03 event=start task=proofread\n",
+  "fm-sidecar id=es-p03 event=done ms=566 code=ok\n",
+  "fm-sidecar id=es-p04 event=start task=proofread\n",
+  "fm-sidecar id=es-p04 event=done ms=1089 code=ok\n",
+  "fm-sidecar id=es-p05 event=start task=proofread\n",
+  "fm-sidecar id=es-p05 event=done ms=827 code=ok\n",
+  "fm-sidecar id=es-c01 event=start task=proofread\n",
+  "fm-sidecar id=es-c01 event=done ms=647 code=ok\n",
+  "fm-sidecar id=es-c02 event=start task=proofread\n",
+  "fm-sidecar id=es-c02 event=done ms=648 code=ok\n",
+  "fm-sidecar id=es-r01 event=start task=rewrite\n",
+  "fm-sidecar id=es-r01 event=done ms=903 code=ok\n",
+  "fm-sidecar id=es-r02 event=start task=rewrite\n",
+  "fm-sidecar id=es-r02 event=done ms=1322 code=ok\n",
+  "fm-sidecar id=es-t01 event=start task=tone\n",
+  "fm-sidecar id=es-t01 event=done ms=2071 code=ok\n",
+  "fm-sidecar id=en-p01 event=start task=proofread\n",
+  "fm-sidecar id=en-p01 event=done ms=815 code=ok\n",
+  "fm-sidecar id=en-p02 event=start task=proofread\n",
+  "fm-sidecar id=en-p02 event=done ms=794 code=ok\n",
+  "fm-sidecar id=en-p03 event=start task=proofread\n",
+  "fm-sidecar id=en-p03 event=done ms=688 code=ok\n",
+  "fm-sidecar id=en-p04 event=start task=proofread\n",
+  "fm-sidecar id=en-p04 event=done ms=810 code=ok\n",
+  "fm-sidecar id=en-p05 event=start task=proofread\n",
+  "fm-sidecar id=en-p05 event=done ms=610 code=ok\n",
+  "fm-sidecar id=en-c01 event=start task=proofread\n",
+  "fm-sidecar id=en-c01 event=done ms=659 code=ok\n",
+  "fm-sidecar id=en-c02 event=start task=proofread\n",
+  "fm-sidecar id=en-c02 event=done ms=722 code=ok\n",
+  "fm-sidecar id=en-r01 event=start task=rewrite\n",
+  "fm-sidecar id=en-r01 event=done ms=780 code=ok\n",
+  "fm-sidecar id=en-r02 event=start task=rewrite\n",
+  "fm-sidecar id=en-r02 event=done ms=1019 code=ok\n",
+  "fm-sidecar id=en-t01 event=start task=tone\n",
+  "fm-sidecar id=en-t01 event=done ms=1138 code=ok\n",
+  "fm-sidecar id=es-p01 event=start task=proofread\n",
+  "fm-sidecar id=es-p01 event=done ms=886 code=ok\n",
+  "fm-sidecar id=es-p02 event=start task=proofread\n",
+  "fm-sidecar id=es-p02 event=done ms=1035 code=ok\n",
+  "fm-sidecar id=es-p03 event=start task=proofread\n",
+  "fm-sidecar id=es-p03 event=done ms=539 code=ok\n",
+  "fm-sidecar id=es-p04 event=start task=proofread\n",
+  "fm-sidecar id=es-p04 event=done ms=1135 code=ok\n",
+  "fm-sidecar id=es-p05 event=start task=proofread\n",
+  "fm-sidecar id=es-p05 event=done ms=786 code=ok\n",
+  "fm-sidecar id=es-c01 event=start task=proofread\n",
+  "fm-sidecar id=es-c01 event=done ms=643 code=ok\n",
+  "fm-sidecar id=es-c02 event=start task=proofread\n",
+  "fm-sidecar id=es-c02 event=done ms=654 code=ok\n",
+  "fm-sidecar id=es-r01 event=start task=rewrite\n",
+  "fm-sidecar id=es-r01 event=done ms=929 code=ok\n",
+  "fm-sidecar id=es-r02 event=start task=rewrite\n",
+  "fm-sidecar id=es-r02 event=done ms=1329 code=ok\n",
+  "fm-sidecar id=es-t01 event=start task=tone\n",
+  "fm-sidecar id=es-t01 event=done ms=2121 code=ok\n",
+  "fm-sidecar id=en-p01 event=start task=proofread\n",
+  "fm-sidecar id=en-p01 event=done ms=792 code=ok\n",
+  "fm-sidecar id=en-p02 event=start task=proofread\n",
+  "fm-sidecar id=en-p02 event=done ms=793 code=ok\n",
+  "fm-sidecar id=en-p03 event=start task=proofread\n",
+  "fm-sidecar id=en-p03 event=done ms=702 code=ok\n",
+  "fm-sidecar id=en-p04 event=start task=proofread\n",
+  "fm-sidecar id=en-p04 event=done ms=814 code=ok\n",
+  "fm-sidecar id=en-p05 event=start task=proofread\n",
+  "fm-sidecar id=en-p05 event=done ms=619 code=ok\n",
+  "fm-sidecar id=en-c01 event=start task=proofread\n",
+  "fm-sidecar id=en-c01 event=done ms=641 code=ok\n",
+  "fm-sidecar id=en-c02 event=start task=proofread\n",
+  "fm-sidecar id=en-c02 event=done ms=716 code=ok\n",
+  "fm-sidecar id=en-r01 event=start task=rewrite\n",
+  "fm-sidecar id=en-r01 event=done ms=782 code=ok\n",
+  "fm-sidecar id=en-r02 event=start task=rewrite\n",
+  "fm-sidecar id=en-r02 event=done ms=975 code=ok\n",
+  "fm-sidecar id=en-t01 event=start task=tone\n",
+  "fm-sidecar id=en-t01 event=done ms=1144 code=ok\n",
+  "fm-sidecar id=es-p01 event=start task=proofread\n",
+  "fm-sidecar id=es-p01 event=done ms=871 code=ok\n",
+  "fm-sidecar id=es-p02 event=start task=proofread\n",
+  "fm-sidecar id=es-p02 event=done ms=997 code=ok\n",
+  "fm-sidecar id=es-p03 event=start task=proofread\n",
+  "fm-sidecar id=es-p03 event=done ms=554 code=ok\n",
+  "fm-sidecar id=es-p04 event=start task=proofread\n",
+  "fm-sidecar id=es-p04 event=done ms=1127 code=ok\n",
+  "fm-sidecar id=es-p05 event=start task=proofread\n",
+  "fm-sidecar id=es-p05 event=done ms=787 code=ok\n",
+  "fm-sidecar id=es-c01 event=start task=proofread\n",
+  "fm-sidecar id=es-c01 event=done ms=661 code=ok\n",
+  "fm-sidecar id=es-c02 event=start task=proofread\n",
+  "fm-sidecar id=es-c02 event=done ms=678 code=ok\n",
+  "fm-sidecar id=es-r01 event=start task=rewrite\n",
+  "fm-sidecar id=es-r01 event=done ms=923 code=ok\n",
+  "fm-sidecar id=es-r02 event=start task=rewrite\n",
+  "fm-sidecar id=es-r02 event=done ms=1301 code=ok\n",
+  "fm-sidecar id=es-t01 event=start task=tone\n",
+  "fm-sidecar id=es-t01 event=done ms=2138 code=ok\n",
+  "fm-sidecar id=cancel-immediate event=start task=rewrite\n",
+  "fm-sidecar id=cancel-immediate event=cancel found=true\n",
+  "fm-sidecar id=cancel-immediate event=done ms=0 code=cancelled\n",
+  "fm-sidecar id=cancel-stale-mid-generation event=start task=rewrite\n",
+  "fm-sidecar id=cancel-stale-mid-generation event=cancel found=true\n",
+  "fm-sidecar id=cancel-stale-mid-generation event=done ms=510 code=cancelled\n",
+  "fm-sidecar id=timeout-200ms event=start task=rewrite\n",
+  "fm-sidecar id=timeout-200ms event=done ms=211 code=timeout\n",
+  "fm-sidecar id=unsupported-locale-fi-FI event=start task=rewrite\n",
+  "fm-sidecar id=unsupported-locale-fi-FI event=done ms=0 code=unsupported_locale\n",
+  "fm-sidecar id=duplicate-id event=start task=proofread\n",
+  "fm-sidecar id=duplicate-id event=done ms=568 code=ok\n",
+  "fm-sidecar id=context-over event=start task=proofread\n",
+  "fm-sidecar id=context-over event=done ms=5458 code=context_window_exceeded\n",
+  "fm-sidecar id=context-near event=start task=proofread\n",
+  "fm-sidecar id=context-near event=done ms=101901 code=ok\n"
+ ],
+ "text_in_stderr": false,
+ "latency": {
+  "first_request_ms": 1179.6,
+  "warm": {
+   "en": {
+    "n": 29,
+    "median_ms": 785.6,
+    "p95_ms": 1144.6
+   },
+   "es": {
+    "n": 30,
+    "median_ms": 895.5,
+    "p95_ms": 2122.0
+   }
+  },
+  "warm_by_task": {
+   "en-proofread": {
+    "n": 20,
+    "median_ms": 715.0,
+    "p95_ms": 814.6
+   },
+   "en-rewrite": {
+    "n": 6,
+    "median_ms": 891.2,
+    "p95_ms": 1019.8
+   },
+   "en-tone": {
+    "n": 3,
+    "median_ms": 1144.6,
+    "p95_ms": 1156.5
+   },
+   "es-proofread": {
+    "n": 21,
+    "median_ms": 787.4,
+    "p95_ms": 1127.8
+   },
+   "es-rewrite": {
+    "n": 6,
+    "median_ms": 1116.0,
+    "p95_ms": 1330.3
+   },
+   "es-tone": {
+    "n": 3,
+    "median_ms": 2122.0,
+    "p95_ms": 2138.7
+   }
+  }
+ }
+}
