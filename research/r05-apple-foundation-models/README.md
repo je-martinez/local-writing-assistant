@@ -29,7 +29,7 @@ Run the live evaluation only in a host slot with no concurrent builds or inferen
 - `Sources/fm-sidecar/main.swift`: the executable, a stdin loop around `Sidecar`.
 - `Tests/SidecarCoreTests/`: Swift Testing tests against a fake backend.
 - `eval/cases.jsonl`: 20 synthetic cases, 10 English and 10 Spanish, written for this issue.
-- `eval/evaluate.py`: the live evaluation, network and memory sampling, and summary. It always writes the report. It exits 1 if a required probe failed or did not run, a case got no answer, the run aborted, or input or output text appeared in the sidecar's stderr; `checks` in the report says which.
+- `eval/evaluate.py`: the live evaluation, network and memory sampling, and summary. It always writes the report. It exits 1 if a required probe failed or did not run, a case got no valid answer, a reply was malformed, the run aborted, the sidecar exited nonzero, or input or output text appeared in the sidecar's stderr; `checks` in the report says which. A reply is valid when `ok:true` comes with `text` and `changes`, or `ok:false` with an `error` and no text.
 - `results/`: raw results of the live runs. They hold only the synthetic inputs and the model's outputs for them.
 
 ## Protocol
@@ -71,13 +71,14 @@ A failed request never carries `text` or `changes`. `text` and `changes` come fr
 | `unsupported_locale` | `supportsLocale` is false for the request locale, or `LanguageModelError.unsupportedLanguageOrLocale`. |
 | `invalid_request` | Unparseable JSON, unknown `type`, `task` or `tone`, or a missing or empty `id`, `text` or `locale`. |
 | `duplicate_id` | A `generate` reused the id of a request still in flight. |
+| `busy` | Four model calls are already running, counting cancelled or timed-out calls that have not ended yet. |
 | `guardrail_violation`, `refusal` | `LanguageModelError.guardrailViolation` and `.refusal`. |
 | `context_window_exceeded` | `LanguageModelError.contextSizeExceeded`. `detail` holds the context size and token count. |
 | `rate_limited`, `timeout`, `concurrent_requests` | The matching SDK errors, and `timeout` also when `timeout_ms` passes. |
 | `decoding_failure` | `GeneratedContent.ParsingError`: the output did not fit the schema. |
 | `cancelled` | A `cancel` message, or Swift task cancellation. |
 
-A `cancel` or an expired `timeout_ms` sends the reply at once, without waiting for the model call to end. The model call is then cancelled cooperatively. A request cancelled before it reaches the model never calls it. If the model call finishes later anyway, its result is discarded and an id-free `event=late` log line records when it ended, so a cancelled or timed-out request never returns text. Until it unwinds, that call still occupies the model. In the live runs the SDK honoured cancellation.
+A `cancel` or an expired `timeout_ms` sends the reply at once, without waiting for the model call to end. The model call is then cancelled cooperatively. A request cancelled before it reaches the model never calls it. If the model call finishes later anyway, its result is discarded, so a cancelled or timed-out request never returns text. An id-free line such as `fm-sidecar req=61 event=late after_reply_ms=0.4 entered_model=true code=cancelled` records how long after the reply the call ended, from the same clock, and whether it entered the model. Until it ends, the call still counts toward the four-call `busy` limit. At end of input the sidecar waits up to 10 s for running calls, then exits and logs only their count, such as `event=drain abandoned=0`.
 | `generation_failed` | Any other error. |
 
 ## Privacy
