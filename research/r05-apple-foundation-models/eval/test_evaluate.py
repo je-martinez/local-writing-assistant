@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Self-checks for the evaluation scoring. No model or sidecar needed."""
 
+import argparse
+from contextlib import redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -8,6 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+import evaluate
 from evaluate import lang_of, late_model_calls, load_cases, normalize, p95, score, valid_reply
 
 error = {"kind": "error", "input": "He should of called.", "references": ["He should have called."]}
@@ -218,4 +222,22 @@ for status, exit_code in [
     assert result.returncode == 1 and "SKIP" not in result.stdout, (status, exit_code, result)
     assert report["checks"]["ok"] is False and report["checks"]["aborted"], (status, report)
     assert report["checks"]["sidecar_exit_code"] == exit_code, (status, report["checks"])
+
+# A valid unavailable status, then no exit at end of input: with the shutdown timeout lowered to 1 s the
+# sidecar is killed, and the report must name the timeout, record no exit status, keep the network samples
+# taken before the close, and exit 1. `exec` makes the kill reach the process that holds the pipes.
+evaluate.CLOSE_TIMEOUT_S = 1
+with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as printed:
+    stub = Path(tmp) / "stub-sidecar"
+    stub.write_text("#!/bin/sh\nread line\n"
+                    "echo '{\"type\":\"status\",\"id\":\"status\",\"ok\":true,\"availability\":\"model_not_ready\"}'\n"
+                    "exec sleep 120\n")  # outlasts the default 60 s, so only the lowered timeout can end it
+    os.chmod(stub, 0o755)
+    out = Path(tmp) / "run.json"
+    code = evaluate.run(argparse.Namespace(bin=str(stub), passes=3, out=str(out)))
+    report = json.loads(out.read_text(encoding="utf-8"))
+assert code == 1 and "SKIP" not in printed.getvalue(), printed.getvalue()
+assert report["aborted"] == "unavailable status, then no exit within 1 s at shutdown, killed", report["aborted"]
+assert report["sidecar_exit_code"] is None and report["checks"]["sidecar_exit_code"] is None, report["checks"]
+assert report["checks"]["ok"] is False and report["network"]["samples"] > 0 and "nettop" in report["network"]
 print("ok")

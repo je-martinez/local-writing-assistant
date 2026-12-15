@@ -77,7 +77,6 @@ A failed request never carries `text` or `changes`. `text` and `changes` come fr
 | `rate_limited`, `timeout`, `concurrent_requests` | The matching SDK errors, and `timeout` also when `timeout_ms` passes. |
 | `decoding_failure` | `GeneratedContent.ParsingError`: the output did not fit the schema. |
 | `cancelled` | A `cancel` message, or Swift task cancellation. |
-
 | `generation_failed` | Any other error. |
 
 A `cancel` or an expired `timeout_ms` sends the reply at once, without waiting for the model call to end. The model call is then cancelled cooperatively. A request cancelled before it enters the backend path never calls the backend. If the model call finishes later anyway, its result is discarded, so a cancelled or timed-out request never returns text. An id-free line such as `fm-sidecar req=61 event=late after_reply_ms=0.4 entered_model=true code=cancelled` then records the rounded, sidecar-observed cancellation completion time. It runs, on one monotonic clock, from the moment the actor starts handling the reply, before it logs and writes it, to the moment the actor handles the call's completion. `entered_model=true` means the call entered the backend path. Neither value times the SDK call itself, which would need instrumentation around that call. Until it ends, the call still counts toward the four-call `busy` limit. At end of input the sidecar waits up to 10 s for running calls, then exits and logs only their count, such as `event=drain abandoned=0`.

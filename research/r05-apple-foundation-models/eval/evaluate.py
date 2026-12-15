@@ -43,6 +43,7 @@ UNAVAILABLE = ("device_not_eligible", "apple_intelligence_not_enabled", "model_n
 LSOF = ["lsof", "-nP", "-i", "-a", "-p"]
 NETTOP = ["nettop", "-P", "-L", "1", "-x", "-p"]
 PS_RSS = ["ps", "-o", "rss=", "-p"]
+CLOSE_TIMEOUT_S = 60  # how long close() waits for the sidecar to exit before killing it; the self-tests lower it
 
 
 def load_cases():
@@ -163,7 +164,7 @@ class Sidecar:
         except OSError:
             pass  # the sidecar already exited
         try:
-            code = self.proc.wait(timeout=60)
+            code = self.proc.wait(timeout=CLOSE_TIMEOUT_S)
         except subprocess.TimeoutExpired:
             self.proc.kill()
             self.proc.wait()
@@ -325,7 +326,7 @@ def run(args):
     cases = load_cases()
     sidecar = Sidecar(args.bin)
     sampler = NetworkSampler(sidecar.proc.pid)
-    status, special, probe_errors, aborted = {}, [], {}, None
+    status, special, probe_errors, aborted, network, exit_code = {}, [], {}, None, None, None
     try:
         status, _ = sidecar.request({"type": "status", "id": "status", "locales": LOCALES}, timeout=60)
         if status.get("type") != "status" or status.get("ok") is not True \
@@ -334,12 +335,12 @@ def run(args):
     except Exception as error:  # a sidecar that dies or answers garbage gives an aborted report
         aborted = type(error).__name__
     if not aborted and status["availability"] != "available":
-        sampler.stop()
-        code = sidecar.close()
-        if code == 0:
+        network, exit_code = sampler.stop(), sidecar.close()  # kept for the report: a second close() would differ
+        if exit_code == 0:
             print(f"SKIP: on-device model unavailable ({status['availability']})")
             return 0
-        aborted = f"exit {code} after unavailable status"
+        aborted = "unavailable status, then " + (f"exit {exit_code}" if exit_code is not None
+                                                  else f"no exit within {CLOSE_TIMEOUT_S} s at shutdown, killed")
     started = strftime("%Y-%m-%dT%H:%M:%SZ", gmtime())
     rows = {c["id"]: {**c, "outputs": [], "changes": [], "passes": [], "client_ms": [], "sidecar_ms": [], "errors": []}
             for c in cases}
@@ -366,9 +367,9 @@ def run(args):
         nettop = {"exit_code": nettop.returncode, "output": nettop.stdout.splitlines()}
     except subprocess.TimeoutExpired:
         nettop = {"exit_code": None, "output": []}
-    network = sampler.stop()
+    if network is None:  # the unavailable path above already stopped the sampler and closed the sidecar
+        network, exit_code = sampler.stop(), sidecar.close()
     network["nettop"] = {"command": " ".join(NETTOP) + " <sidecar pid>", **nettop}
-    exit_code = sidecar.close()
     texts = [PARAGRAPH] + [c["input"] for c in cases] + [o for r in rows.values() for o in r["outputs"] if o]
     result = {
         "started_utc": started, "finished_utc": strftime("%Y-%m-%dT%H:%M:%SZ", gmtime()),
