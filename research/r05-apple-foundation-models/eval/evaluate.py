@@ -4,8 +4,9 @@
   evaluate.py run [--bin .build/release/fm-sidecar] [--passes 3] [--out results/run-1.json]
   evaluate.py summary results/run-1.json [results/run-2.json ...]
 
-`run` exits 0 with a SKIP line when the on-device model is unavailable. Otherwise it always writes
-the report, and exits 1 if a required probe failed or did not run, a case got no valid answer, a
+`run` exits 0 with a SKIP line, and no report, only when the status reply is well formed, names a
+known unavailable reason, and the sidecar then exits 0. Otherwise it always writes the report, and
+exits 1 if a required probe failed or did not run, a case got no valid answer, a
 reply was malformed, the run aborted, the sidecar exited nonzero, or input or output text appeared
 in the sidecar's stderr. While the sidecar runs,
 `lsof -nP -i -a -p <pid>` samples its internet sockets and `ps -o rss= -p <pid>` its resident
@@ -38,6 +39,7 @@ PARAGRAPH = " ".join(["The quarterly report was prepared by the operations team,
 REQUIRED_PROBES = ("cancel-immediate", "cancel-mid-generation", "timeout-200ms", "invalid-json", "invalid-task",
                    "invalid-empty-text", "invalid-tone", "unsupported-locale-fi-FI", "duplicate-id (second)",
                    "duplicate-id (first)", "context-over", "context-near")
+UNAVAILABLE = ("device_not_eligible", "apple_intelligence_not_enabled", "model_not_ready", "model_unavailable")
 LSOF = ["lsof", "-nP", "-i", "-a", "-p"]
 NETTOP = ["nettop", "-P", "-L", "1", "-x", "-p"]
 PS_RSS = ["ps", "-o", "rss=", "-p"]
@@ -286,7 +288,9 @@ def special_cases(sidecar, context_size):
 
 
 def late_model_calls(stderr):
-    """Model calls that ended after their reply (cancel or timeout), from the sidecar's id-free log lines."""
+    """Calls whose reply went out first (cancel or timeout), from the sidecar's id-free log lines. `after_reply_ms`
+    is the rounded time the sidecar observed from starting to handle the reply to handling the call's completion;
+    `entered_model` means the call entered the backend path. Neither times the SDK call itself."""
     pattern = r"fm-sidecar req=(\d+) event=late after_reply_ms=([\d.]+) entered_model=(true|false) code=(\S+)"
     return [{"req": int(m[1]), "after_reply_ms": float(m[2]), "entered_model": m[3] == "true", "code": m[4]}
             for m in (re.match(pattern, line) for line in stderr) if m]
@@ -324,15 +328,18 @@ def run(args):
     status, special, probe_errors, aborted = {}, [], {}, None
     try:
         status, _ = sidecar.request({"type": "status", "id": "status", "locales": LOCALES}, timeout=60)
-        if not isinstance(status.get("availability"), str):
+        if status.get("type") != "status" or status.get("ok") is not True \
+                or status.get("availability") not in ("available", *UNAVAILABLE):
             raise ValueError("malformed status reply")
     except Exception as error:  # a sidecar that dies or answers garbage gives an aborted report
         aborted = type(error).__name__
     if not aborted and status["availability"] != "available":
         sampler.stop()
-        sidecar.close()
-        print(f"SKIP: on-device model unavailable ({status['availability']})")
-        return 0
+        code = sidecar.close()
+        if code == 0:
+            print(f"SKIP: on-device model unavailable ({status['availability']})")
+            return 0
+        aborted = f"exit {code} after unavailable status"
     started = strftime("%Y-%m-%dT%H:%M:%SZ", gmtime())
     rows = {c["id"]: {**c, "outputs": [], "changes": [], "passes": [], "client_ms": [], "sidecar_ms": [], "errors": []}
             for c in cases}
@@ -415,8 +422,8 @@ def summary(result):
                  f"nettop lines {len(net['nettop']['output'])}; sidecar peak RSS {net.get('sidecar_peak_rss_mib')} MiB; "
                  f"text in stderr {result['text_in_stderr']}")
     for late in result.get("late_model_calls", []):
-        lines.append(f"  late model call req {late.get('req')}: ended {late.get('after_reply_ms')} ms after the reply, "
-                     f"entered model {late.get('entered_model')}, code {late.get('code')}")
+        lines.append(f"  late model call req {late.get('req')}: completed {late.get('after_reply_ms')} ms after reply "
+                     f"handling (sidecar-observed), entered backend path {late.get('entered_model')}, code {late.get('code')}")
     if "checks" in result:
         c = result["checks"]
         failed = [n for n, p in c["probes"].items() if not (p["ran"] and p["pass"])]

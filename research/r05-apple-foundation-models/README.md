@@ -17,7 +17,7 @@ swift build
 swift test                                   # no model needed: availability and generation are injected
 python3 -B eval/test_evaluate.py             # scoring and exit-code self-checks against stub sidecars, no model needed
 swift build -c release
-python3 -B eval/evaluate.py run --out results/run-1.json   # live; prints SKIP and exits 0 if the model is unavailable
+python3 -B eval/evaluate.py run --out results/run-1.json   # live; SKIP and exit 0 only for a clean unavailable status
 python3 -B eval/evaluate.py summary results/run-1.json
 ```
 
@@ -29,7 +29,7 @@ Run the live evaluation only in a host slot with no concurrent builds or inferen
 - `Sources/fm-sidecar/main.swift`: the executable, a stdin loop around `Sidecar`.
 - `Tests/SidecarCoreTests/`: Swift Testing tests against a fake backend.
 - `eval/cases.jsonl`: 20 synthetic cases, 10 English and 10 Spanish, written for this issue.
-- `eval/evaluate.py`: the live evaluation, network and memory sampling, and summary. It always writes the report. It exits 1 if a required probe failed or did not run, a case got no valid answer, a reply was malformed, the run aborted, the sidecar exited nonzero, or input or output text appeared in the sidecar's stderr; `checks` in the report says which. A reply is valid when `ok:true` comes with `text` and `changes`, or `ok:false` with an `error` and no text.
+- `eval/evaluate.py`: the live evaluation, network and memory sampling, and summary. It prints `SKIP`, exits 0 and writes no report only when the status reply has `type:"status"` and `ok:true`, names a known unavailable reason (`device_not_eligible`, `apple_intelligence_not_enabled`, `model_not_ready` or `model_unavailable`), and the sidecar then exits 0. Otherwise it always writes the report. It exits 1 if a required probe failed or did not run, a case got no valid answer, a reply was malformed, the run aborted, the sidecar exited nonzero, or input or output text appeared in the sidecar's stderr; `checks` in the report says which. A reply is valid when `ok:true` comes with `text` and `changes`, or `ok:false` with an `error` and no text.
 - `results/`: raw results of the live runs. They hold only the synthetic inputs and the model's outputs for them.
 
 ## Protocol
@@ -78,8 +78,9 @@ A failed request never carries `text` or `changes`. `text` and `changes` come fr
 | `decoding_failure` | `GeneratedContent.ParsingError`: the output did not fit the schema. |
 | `cancelled` | A `cancel` message, or Swift task cancellation. |
 
-A `cancel` or an expired `timeout_ms` sends the reply at once, without waiting for the model call to end. The model call is then cancelled cooperatively. A request cancelled before it reaches the model never calls it. If the model call finishes later anyway, its result is discarded, so a cancelled or timed-out request never returns text. An id-free line such as `fm-sidecar req=61 event=late after_reply_ms=0.4 entered_model=true code=cancelled` records how long after the reply the call ended, from the same clock, and whether it entered the model. Until it ends, the call still counts toward the four-call `busy` limit. At end of input the sidecar waits up to 10 s for running calls, then exits and logs only their count, such as `event=drain abandoned=0`.
 | `generation_failed` | Any other error. |
+
+A `cancel` or an expired `timeout_ms` sends the reply at once, without waiting for the model call to end. The model call is then cancelled cooperatively. A request cancelled before it enters the backend path never calls the backend. If the model call finishes later anyway, its result is discarded, so a cancelled or timed-out request never returns text. An id-free line such as `fm-sidecar req=61 event=late after_reply_ms=0.4 entered_model=true code=cancelled` then records the rounded, sidecar-observed cancellation completion time. It runs, on one monotonic clock, from the moment the actor starts handling the reply, before it logs and writes it, to the moment the actor handles the call's completion. `entered_model=true` means the call entered the backend path. Neither value times the SDK call itself, which would need instrumentation around that call. Until it ends, the call still counts toward the four-call `busy` limit. At end of input the sidecar waits up to 10 s for running calls, then exits and logs only their count, such as `event=drain abandoned=0`.
 
 ## Privacy
 

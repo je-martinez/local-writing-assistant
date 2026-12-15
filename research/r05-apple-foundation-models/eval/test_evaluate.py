@@ -205,4 +205,17 @@ result, report = run_stub("#!/bin/sh\nread line\n"
                           "exit 3\n")
 assert result.returncode == 1, result
 assert report["checks"]["aborted"] and report["checks"]["sidecar_exit_code"] == 3, report["checks"]
+
+# Only a well-formed status naming a known unavailable reason, then exit 0, is a skip (the first stub above).
+# An unknown availability, a malformed envelope or a nonzero exit gives an aborted report and exit 1.
+for status, exit_code in [
+    ('{"type":"status","id":"status","ok":true,"availability":"model_sleeping"}', 0),
+    ('{"type":"result","id":"status","ok":false,"availability":"apple_intelligence_not_enabled"}', 0),
+    ('{"type":"status","id":"status","ok":true,"availability":"apple_intelligence_not_enabled"}', 7),
+    ('{"type":"result","id":"status","ok":false,"availability":"model_sleeping"}', 7),  # #129 review reproduction
+]:
+    result, report = run_stub(f"#!/bin/sh\nread line\necho '{status}'\nexit {exit_code}\n")
+    assert result.returncode == 1 and "SKIP" not in result.stdout, (status, exit_code, result)
+    assert report["checks"]["ok"] is False and report["checks"]["aborted"], (status, report)
+    assert report["checks"]["sidecar_exit_code"] == exit_code, (status, report["checks"])
 print("ok")
