@@ -1,0 +1,1 @@
+r02-probe watch: trusted_at_start=false events=2 apps=1 non_allowlisted_activations=0 secure_skipped=0

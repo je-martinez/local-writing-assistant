@@ -1,0 +1,76 @@
+{
+  "apps" : {
+    "com.apple.TextEdit" : {
+      "enablement" : [
+
+      ],
+      "flagsRestored" : {
+
+      },
+      "registrations" : {
+
+      },
+      "version" : "1.21"
+    }
+  },
+  "denied" : {
+    "allowlisted_app_used" : "com.tinyspeck.slackmacgap",
+    "app_focused_ui_element" : "error -25211 api_disabled",
+    "observer_add_notification" : "error -25211 api_disabled",
+    "observer_create" : "ok",
+    "system_wide_focused_application" : "error -25204 cannot_complete"
+  },
+  "elementKinds" : {
+
+  },
+  "endedAtMs" : 10071,
+  "events" : [
+    {
+      "kind" : "trust",
+      "status" : "error -25204 cannot_complete",
+      "tMs" : 44,
+      "trusted" : false
+    },
+    {
+      "app" : "com.apple.TextEdit",
+      "kind" : "activation",
+      "tMs" : 64
+    }
+  ],
+  "fixtureWordOffsets" : {
+    "en-input" : {
+      "graphemes" : 60,
+      "scalars" : 63,
+      "utf16" : 66
+    },
+    "es-textarea" : {
+      "graphemes" : 54,
+      "scalars" : 54,
+      "utf16" : 55
+    },
+    "guided" : {
+      "graphemes" : 40,
+      "scalars" : 41,
+      "utf16" : 43
+    },
+    "mix-editable" : {
+      "graphemes" : 62,
+      "scalars" : 64,
+      "utf16" : 66
+    },
+    "textedit" : {
+      "graphemes" : 78,
+      "scalars" : 79,
+      "utf16" : 80
+    }
+  },
+  "mode" : "watch",
+  "nonAllowlistedActivations" : 0,
+  "nonAllowlistedEvents" : 0,
+  "osVersion" : "Version 27.2.1 (Build 26B131)",
+  "plannedSeconds" : 10,
+  "probe" : "r02-probe",
+  "secureSkipped" : 0,
+  "startedAt" : "2026-12-15T03:52:39Z",
+  "trustedAtStart" : false
+}

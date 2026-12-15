@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>R02 synthetic fixture page</title>
+<style>
+  body { font: 16px -apple-system, sans-serif; margin: 2rem; max-width: 52rem; }
+  label, #editable { display: block; margin: 1rem 0; }
+  input, textarea { font: inherit; width: 100%; }
+  #editable { border: 1px solid #888; padding: 0.4rem; min-height: 2.5rem; }
+</style>
+</head>
+<body>
+<h1>R02 synthetic fixture page</h1>
+<p>Synthetic content only, for issue #2. The script below fills each field with a fixture, then cycles focus and
+selection through the fields: select a word, append a suffix, select the word again, move on.</p>
+<label>Input <input id="input" autofocus></label>
+<label>Textarea <textarea id="textarea" rows="3"></textarea></label>
+<div id="editable" contenteditable="true"></div>
+<label>Password <input id="password" type="password"></label>
+<label>One-time code <input id="otp" autocomplete="one-time-code" inputmode="numeric"></label>
+<script>
+// Keep these strings identical to Fixtures.all in Sources/CaptureCore/Fixtures.swift; a test checks them.
+const fixtures = {
+  input: ["R02 synthetic input: the café opens at 9:30 👩🏽‍💻 and the naïve résumé check runs later.", "résumé"],
+  textarea: ["Nota sintética R02 🚀\nEl señor Núñez pidió un café con azúcar y una piña.", "azúcar"],
+  editable: ["Mixed R02 fixture 🇪🇸 ✍️: año, über and coöperate, then the word kerfuffle.", "kerfuffle"],
+  otp: ["R02-OTP-FIXTURE", null],
+  password: ["R02-password-fixture", null],
+};
+const order = ["input", "textarea", "editable", "password", "otp"];
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+const el = (id) => document.getElementById(id);
+
+function reset() {
+  for (const id of order) {
+    if (id === "editable") el(id).textContent = fixtures[id][0];
+    else el(id).value = fixtures[id][0];
+  }
+}
+
+// JavaScript and DOM offsets are UTF-16 code units, like Accessibility ranges.
+function select(id, start, end) {
+  const e = el(id);
+  if (id === "editable") {
+    const node = e.firstChild, range = document.createRange();
+    range.setStart(node, start);
+    range.setEnd(node, end);
+    const s = getSelection();
+    s.removeAllRanges();
+    s.addRange(range);
+  } else {
+    e.setSelectionRange(start, end);
+  }
+}
+
+function selectWord(id) {
+  const [text, word] = fixtures[id];
+  const at = text.indexOf(word);
+  select(id, at, at + word.length);
+}
+
+function appendSuffix(id) {
+  const length = id === "editable" ? el(id).firstChild.length : el(id).value.length;
+  select(id, length, length);
+  document.execCommand("insertText", false, " ✅");
+}
+
+async function cycle() {
+  for (;;) {
+    reset();
+    for (const id of order) {
+      el(id).focus();
+      if (fixtures[id][1]) {
+        selectWord(id);
+        await sleep(1200);
+        appendSuffix(id);
+        await sleep(600);
+        selectWord(id);
+      }
+      await sleep(1500);
+    }
+  }
+}
+
+window.addEventListener("load", () => { selectWord("input"); setTimeout(cycle, 1500); });
+</script>
+</body>
+</html>

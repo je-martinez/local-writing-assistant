@@ -1,0 +1,10 @@
+{
+  "bundleID" : "dev.lwa.r02-probe",
+  "checkedAt" : "2026-12-15T03:52:39Z",
+  "mode" : "status",
+  "osVersion" : "Version 27.2.1 (Build 26B131)",
+  "probe" : "r02-probe",
+  "runningFromAppBundle" : true,
+  "trusted" : false,
+  "trustedWithNoPromptOption" : false
+}
