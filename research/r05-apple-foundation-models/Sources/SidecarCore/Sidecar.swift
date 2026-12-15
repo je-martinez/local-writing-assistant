@@ -21,7 +21,8 @@ public actor Sidecar {
     let maxRunning: Int
     /// Requests still waiting for their reply, by wire id.
     var inFlight: [String: Pending] = [:]
-    /// Every model call until it actually ends, by sequence number, with the time its reply went out.
+    /// Every model call until it actually ends, by sequence number, with the time the actor started handling
+    /// its reply, before logging and writing it.
     var running: [Int: ContinuousClock.Instant?] = [:]
     var nextSeq = 0
 
@@ -101,8 +102,8 @@ public actor Sidecar {
                 // Availability and locale are checked before every request: the model can become unavailable at any time.
                 if case .unavailable(let reason) = backend.availability { throw errorCode(for: reason) }
                 guard backend.supportsLocale(locale) else { throw ErrorCode.unsupportedLocale }
-                try Task.checkCancellation()  // never enter the SDK for a request already cancelled
-                enteredModel = true
+                try Task.checkCancellation()  // never enter the backend path for a request already cancelled
+                enteredModel = true  // entry into the backend path, set before the backend wrapper is called
                 let edit = try await backend.generate(task: task, text: text, locale: locale, tone: tone)
                 response = Response(id: id, ok: true, text: edit.text, changes: edit.changes)
             } catch {
@@ -110,7 +111,8 @@ public actor Sidecar {
                 response = .failure(id, code, detail: detail)
             }
             if !complete(id, seq, response), let repliedAt = running[seq] ?? nil {
-                // The reply already went out (cancel or timeout); record how long after it the call ended.
+                // The reply was handled first (cancel or timeout). Log the rounded, sidecar-observed time from the
+                // actor's reply handling to its handling of this completion. It does not time the SDK call itself.
                 let ms = (ContinuousClock.now - repliedAt) / .milliseconds(1)
                 log("req=\(seq) event=late after_reply_ms=\(String(format: "%.1f", ms)) entered_model=\(enteredModel) code=\(response.error?.rawValue ?? "ok")")
             }
